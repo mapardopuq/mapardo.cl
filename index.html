@@ -507,13 +507,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var root = document.documentElement, btn = document.getElementById('theme-btn');
   function isDark(){ var t=root.getAttribute('data-theme'); return t ? t==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
   function label(){ btn.textContent = isDark() ? 'Cuaderno' : 'Pizarra'; }
-  try{ var saved = localStorage.getItem('tema'); if(saved) root.setAttribute('data-theme', saved); }catch(e){}
+  /* Siempre parte en modo pizarra; se borra cualquier elección antigua guardada. */
+  root.setAttribute('data-theme', 'dark');
+  try{ localStorage.removeItem('tema'); }catch(e){}
   label();
   try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label); }catch(e){}
   btn.addEventListener('click', function(){
     var next = isDark() ? 'light' : 'dark';
     root.setAttribute('data-theme', next); label();
-    try{ localStorage.setItem('tema', next); }catch(e){}
   });
 
   /* Formulario de contacto: FormSubmit reenvía cada mensaje al correo personal.
