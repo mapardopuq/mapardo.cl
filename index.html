@@ -9,25 +9,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Concepto: pizarra con tiza (único modo). El profe corrige con lápiz rojo a mano;
-   el código aparece en monoespaciada. */
+/* Concepto: cuaderno de cuadros con margen rojo (único modo, decidido por Miguel; no cambiar).
+   El profe corrige con lápiz rojo a mano; el código aparece en monoespaciada. */
 :root{
-  --paper:#1b2a26;      /* pizarra */
-  --grid:#243631;       /* cuadrícula tenue */
-  --ink:#eef1e8;        /* tiza: texto */
-  --ink-soft:#b5c0b6;
-  --pen:#8fb8ff;        /* tiza azul: acento principal */
-  --red:#ff8a73;        /* tiza roja del profe */
-  --band:#0f1a17;       /* franjas de color */
-  --band-fg:#eef1e8;
-  --band-soft:#93a39a;
-  --card:#22332e;
-  --line:#30443e;
+  --paper:#f7f8f4;      /* hoja */
+  --grid:#d9e3ea;       /* cuadros del cuaderno */
+  --ink:#16244f;        /* bolígrafo azul oscuro: texto */
+  --ink-soft:#4a5577;
+  --pen:#2346d6;        /* bolígrafo azul: acento principal */
+  --red:#d33a2c;        /* lápiz rojo del profe */
+  --band:#16244f;       /* franjas de color */
+  --band-fg:#f3f5fb;
+  --band-soft:#aab4d6;
+  --card:#ffffff;
+  --line:#d6dce6;
   --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --f-hand:"Caveat", "Comic Sans MS", cursive;
   --f-code:"JetBrains Mono", Consolas, monospace;
-  color-scheme:dark;
+  color-scheme:light;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -197,7 +197,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:62px;ga
 .tram-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--red)}
 .tram-pillars{list-style:none;display:grid;gap:14px}
 .tram-pillars li{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.tram-ico{grid-row:1/3;width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:var(--band);color:var(--pen);font:700 18px var(--f-code)}
+.tram-ico{grid-row:1/3;width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:var(--band);color:var(--band-fg);font:700 18px var(--f-code)}
 .tram-pillars b{font:700 20px var(--f-display)}
 .tram-pillars small{color:var(--ink-soft);font-size:14px;line-height:1.4}
 @media(max-width:860px){.tram-card{grid-template-columns:1fr;padding:28px 22px}}
@@ -534,7 +534,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     }, 1800);
   }
 
-  /* El sitio tiene un solo modo (pizarra). Se borra la elección antigua que guardaban algunas visitas. */
+  /* El sitio tiene un solo modo (cuaderno). Se borra la elección antigua que guardaban algunas visitas. */
   try{ localStorage.removeItem('tema'); }catch(e){}
 
   /* Formulario de contacto: FormSubmit reenvía cada mensaje al correo personal.
