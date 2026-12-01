@@ -453,7 +453,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
         </div>
 
-        <!-- Formulario: por ahora es una maqueta. Más adelante se conecta a un servicio (por ejemplo Formspree) para que llegue a tu correo. -->
+        <!-- Formulario: se envía con FormSubmit (código secreto en FORM_ENDPOINT, más abajo), que reenvía cada mensaje al correo personal sin mostrarlo en la página. -->
         <form class="form" id="contact-form" novalidate>
           <fieldset class="topics">
             <legend>¿Sobre qué quieres hablar?</legend>
@@ -473,7 +473,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <button class="btn btn-solid" type="submit">Enviar mensaje →</button>
           <div class="form-ok" id="form-ok" hidden>
             <span class="hand">¡Recibido! ✓</span>
-            <p>Esto es una vista previa: el formulario todavía no envía correos. Cuando lo conectemos, tu mensaje llegará directo a mi bandeja.</p>
+            <p>Tu mensaje me llegó. Te respondo personalmente lo antes posible.</p>
           </div>
         </form>
       </div>
@@ -516,17 +516,52 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     try{ localStorage.setItem('tema', next); }catch(e){}
   });
 
-  /* Formulario de contacto (maqueta: no envía nada todavía) */
+  /* Formulario de contacto: FormSubmit reenvía cada mensaje al correo personal.
+     FORM_ENDPOINT usa el código secreto de FormSubmit, nunca el correo. */
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/5c151bd8d40243c734d809d1bd3f49e9';
   var form = document.getElementById('contact-form');
+  var sendBtn = form.querySelector('button[type=submit]');
+  var errBox = document.getElementById('form-error');
+  var sending = false;
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if(sending) return;
     var ok = true;
     ['f-nombre','f-correo','f-msg'].forEach(function(id){
       var f = document.getElementById(id), good = f.value.trim() !== '' && f.checkValidity();
       f.parentElement.classList.toggle('bad', !good); if(!good) ok = false;
     });
-    document.getElementById('form-error').hidden = ok;
-    if(ok){ document.getElementById('form-ok').hidden = false; form.querySelector('button[type=submit]').textContent = 'Enviado ✓'; }
+    errBox.textContent = 'Completa tu nombre, un correo válido y tu mensaje.';
+    errBox.hidden = ok;
+    if(!ok) return;
+    if(form.elements._gotcha.value){ return; } /* robot: no enviar */
+
+    var d = new FormData(form);
+    var payload = {
+      _subject: 'Nuevo mensaje desde mapardo.cl: ' + d.get('motivo'),
+      _replyto: d.get('correo'),
+      _template: 'table',
+      _captcha: 'false',
+      'Tema': d.get('motivo'),
+      'Nombre': d.get('nombre'),
+      'Correo': d.get('correo'),
+      'Institución': d.get('institucion') || '—',
+      'Mensaje': d.get('mensaje')
+    };
+    sending = true; sendBtn.disabled = true; sendBtn.textContent = 'Enviando…';
+    fetch(FORM_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok || String(j.success) !== 'true') throw new Error(); }); })
+      .then(function(){
+        document.getElementById('form-ok').hidden = false;
+        sendBtn.textContent = 'Enviado ✓';
+        form.reset();
+      })
+      .catch(function(){
+        errBox.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos.';
+        errBox.hidden = false;
+        sendBtn.disabled = false; sendBtn.textContent = 'Enviar mensaje →';
+      })
+      .finally(function(){ sending = false; });
   });
 
   /* Atlas: ondas sonoras que reaccionan al mouse */
