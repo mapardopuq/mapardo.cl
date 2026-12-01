@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,32 +9,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Concepto: claro = cuaderno de cuadros con margen rojo; oscuro = pizarra con tiza.
-   El profe corrige con lápiz rojo a mano; el código aparece en monoespaciada. */
+/* Concepto: pizarra con tiza (único modo). El profe corrige con lápiz rojo a mano;
+   el código aparece en monoespaciada. */
 :root{
-  --paper:#f7f8f4;      /* hoja */
-  --grid:#d9e3ea;       /* cuadros del cuaderno */
-  --ink:#16244f;        /* bolígrafo azul oscuro: texto */
-  --ink-soft:#4a5577;
-  --pen:#2346d6;        /* bolígrafo azul: acento principal */
-  --red:#d33a2c;        /* lápiz rojo del profe */
-  --band:#16244f;       /* franjas de color */
-  --band-fg:#f3f5fb;
-  --band-soft:#aab4d6;
-  --card:#ffffff;
-  --line:#d6dce6;
+  --paper:#1b2a26;      /* pizarra */
+  --grid:#243631;       /* cuadrícula tenue */
+  --ink:#eef1e8;        /* tiza: texto */
+  --ink-soft:#b5c0b6;
+  --pen:#8fb8ff;        /* tiza azul: acento principal */
+  --red:#ff8a73;        /* tiza roja del profe */
+  --band:#0f1a17;       /* franjas de color */
+  --band-fg:#eef1e8;
+  --band-soft:#93a39a;
+  --card:#22332e;
+  --line:#30443e;
   --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --f-hand:"Caveat", "Comic Sans MS", cursive;
   --f-code:"JetBrains Mono", Consolas, monospace;
-  color-scheme:light;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#1b2a26; --grid:#243631; --ink:#eef1e8; --ink-soft:#b5c0b6; --pen:#8fb8ff; --red:#ff8a73;
-  --band:#0f1a17; --band-fg:#eef1e8; --band-soft:#93a39a; --card:#22332e; --line:#30443e; color-scheme:dark }}
-:root[data-theme="dark"]{
-  --paper:#1b2a26; --grid:#243631; --ink:#eef1e8; --ink-soft:#b5c0b6; --pen:#8fb8ff; --red:#ff8a73;
-  --band:#0f1a17; --band-fg:#eef1e8; --band-soft:#93a39a; --card:#22332e; --line:#30443e; color-scheme:dark }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -61,7 +55,6 @@ nav{display:flex;align-items:center;justify-content:space-between;height:62px;ga
 .menu{display:flex;gap:24px;list-style:none;align-items:center}
 .menu a{text-decoration:none;font-weight:500;font-size:15px;color:var(--ink-soft)}
 .menu a:hover{color:var(--pen)}
-.theme-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 13px var(--f-body);cursor:pointer}
 @media(max-width:820px){.menu li.hide-sm{display:none}}
 
 /* ---------- Portada ---------- */
@@ -258,9 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <li class="hide-sm"><a href="#click">Click Educativo</a></li>
       <li class="hide-sm"><a href="#atlas">Atlas sonoro</a></li>
       <li class="hide-sm"><a href="#trayectoria">Trayectoria</a></li>
-      <li class="hide-sm"><a href="#contacto">Contacto</a></li>
-      <li><button class="theme-btn" id="theme-btn" type="button">Pizarra</button></li>
-    </ul>
+      <li class="hide-sm"><a href="#contacto">Contacto</a></li>    </ul>
   </nav>
 </header>
 
@@ -503,19 +494,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     }, 1800);
   }
 
-  /* Modo cuaderno / pizarra */
-  var root = document.documentElement, btn = document.getElementById('theme-btn');
-  function isDark(){ var t=root.getAttribute('data-theme'); return t ? t==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
-  function label(){ btn.textContent = isDark() ? 'Cuaderno' : 'Pizarra'; }
-  /* Siempre parte en modo pizarra; se borra cualquier elección antigua guardada. */
-  root.setAttribute('data-theme', 'dark');
+  /* El sitio tiene un solo modo (pizarra). Se borra la elección antigua que guardaban algunas visitas. */
   try{ localStorage.removeItem('tema'); }catch(e){}
-  label();
-  try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label); }catch(e){}
-  btn.addEventListener('click', function(){
-    var next = isDark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next); label();
-  });
 
   /* Formulario de contacto: FormSubmit reenvía cada mensaje al correo personal.
      FORM_ENDPOINT usa el código secreto de FormSubmit, nunca el correo. */
