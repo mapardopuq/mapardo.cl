@@ -226,6 +226,18 @@ nav{display:flex;align-items:center;justify-content:space-between;height:62px;ga
 .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
 .skills span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font-size:14px}
 
+/* ---------- Blog ---------- */
+.blog{padding-block:0 96px}
+.blog-top{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.blog-top h2{font-size:clamp(34px,5vw,56px);margin-top:10px}
+.blog-top > a{font-weight:600;color:var(--pen)}
+.blog-post{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:30px;text-decoration:none;transition:transform .15s}
+.blog-post:hover{transform:translate(-2px,-2px)}
+.blog-post h3{font-size:clamp(23px,3vw,30px);line-height:1.12;margin:10px 0 12px}
+.blog-post p{color:var(--ink-soft);max-width:720px}
+.blog-post .mono{font-size:13px}
+.blog-post .more{display:inline-block;margin-top:16px;font-weight:600;color:var(--pen)}
+
 /* ---------- Contacto ---------- */
 .contact{padding-block:20px 100px}
 .contact-box{background:var(--card);border:2px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--red);padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
@@ -276,7 +288,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <li class="hide-sm"><a href="#atlas">Atlas sonoro</a></li>
       <li class="hide-sm"><a href="#tramante">Tramante</a></li>
       <li class="hide-sm"><a href="#trayectoria">Trayectoria</a></li>
-      <li class="hide-sm"><a href="#contacto">Contacto</a></li>    </ul>
+      <li><a href="blog/">Blog</a></li>
+      <li class="hide-sm"><a href="#contacto">Contacto</a></li>
+    </ul>
   </nav>
 </header>
 
@@ -476,6 +490,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="skills">
         <span>Planificación y evaluación</span><span>Retroalimentación formativa</span><span>Robótica educativa</span><span>IA generativa en educación</span><span>Google Workspace</span><span>Canva</span><span>Aulas virtuales</span><span>Trabajo interdisciplinario</span>
       </div>
+    </div>
+  </section>
+
+  <!-- BLOG: al publicar un artículo nuevo, cambiar aquí el más reciente -->
+  <section class="blog" id="blog">
+    <div class="wrap">
+      <div class="blog-top">
+        <div><p class="eyebrow">Blog</p><h2>Apuntes de profe</h2></div>
+        <a href="blog/">Ver todos los artículos →</a>
+      </div>
+      <a class="blog-post" href="blog/planificacion-anual-con-ia.html">
+        <p class="mono">16 de diciembre de 2026</p>
+        <h3>Planifiqué un año completo de Lenguaje con IA, de 5.º a 8.º básico. Necesité nueve versiones</h3>
+        <p>Cómo preparé con IA la planificación anual de Lenguaje de cuatro cursos: el proceso, los errores que aparecieron y el prompt que usaría hoy.</p>
+        <span class="more">Leer el artículo →</span>
+      </a>
     </div>
   </section>
 

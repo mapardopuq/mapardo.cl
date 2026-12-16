@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planifiqué un año completo de Lenguaje con IA, de 5.º a 8.º básico. Necesité nueve versiones · Miguel Ángel Pardo</title>
+<meta name="description" content="Cómo preparé con IA la planificación anual de Lenguaje de cuatro cursos: el proceso, los errores que aparecieron y el prompt que usaría hoy.">
+<link rel="canonical" href="https://mapardo.cl/blog/planificacion-anual-con-ia.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Planifiqué un año completo de Lenguaje con IA, de 5.º a 8.º básico. Necesité nueve versiones">
+<meta property="og:description" content="Cómo preparé con IA la planificación anual de Lenguaje de cuatro cursos: el proceso, los errores que aparecieron y el prompt que usaría hoy.">
+<meta property="og:url" content="https://mapardo.cl/blog/planificacion-anual-con-ia.html">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css?v=1">
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="logo" href="../"><b>MP</b>Miguel Ángel Pardo</a>
+    <ul class="menu"><li><a href="../">Inicio</a></li><li><a href="./">Blog</a></li></ul>
+  </nav>
+</header>
+<main class="wrap narrow">
+<article class="hoja">
+<p class="eyebrow">IA en educación</p>
+<h1>Planifiqué un año completo de Lenguaje con IA, de 5.º a 8.º básico. Necesité nueve versiones</h1>
+<p class="meta"><time datetime="2026-12-16">16 de diciembre de 2026</time> · 5 min de lectura</p>
+<p>Cuatro cursos, cuatro unidades por curso y más de 430 clases de 90 minutos. Esa es la planificación anual de Lenguaje 2027 que preparé con apoyo de inteligencia artificial.</p>
+<p>La primera versión se veía ordenada y terminada. No lo estaba: 93 clases no tenían ningún objetivo de aprendizaje asignado.</p>
+<p>Cuento el proceso completo porque la parte útil no fue pedirle una planificación a la IA. Fue todo lo que vino después.</p>
+<h2>Lo que había antes del primer mensaje</h2>
+<p>No partí de cero ni de una frase suelta. Ya tenía reunidos las Bases Curriculares, los Programas de Estudio, los textos escolares, mi horario, el calendario escolar de Magallanes y la lista de lecturas del año. También había trabajado unas primeras matrices con ChatGPT. La planilla la construí después con Claude.</p>
+<p>Ese material define el resultado. Sin él, la IA completa los espacios con lo que le parece probable.</p>
+<h2>Las preguntas que mejoraron el trabajo</h2>
+<p>La planilla pasó por nueve versiones. Casi todos los cambios nacieron de una pregunta de profesor:</p>
+<ul class="preguntas">
+  <li><b>“Hay días sin objetivo, ¿por qué?”</b>Ahí aparecieron las clases vacías. Hoy todas las clases tienen el suyo.</li>
+  <li><b>“¿Por qué hay unidades que no usan el libro del estudiante?”</b>Se revisó la relación entre cada lección y las páginas del texto.</li>
+  <li><b>“¿Revisaste el reglamento de evaluación?”</b>Se ajustaron los plazos para enviar, corregir y devolver cada evaluación. El plan mantiene un máximo de tres notas por semana entre los cuatro cursos, para que la corrección sea posible.</li>
+  <li><b>“¿Se cubre todo el currículum?”</b>Se agregó una hoja que cuenta cuántas clases trabajan cada objetivo. Los 112 quedaron cubiertos, con tres clases o más cada uno.</li>
+  <li><b>“¿En 7.º y 8.º hacemos lo mismo, o quedará forzado?”</b>En 5.º y 6.º hay 15 minutos de ortografía y gramática en la mayoría de las clases. En los cursos mayores quedó una mini-lección por semana, unida al texto que están escribiendo.</li>
+  <li><b>“Dale una segunda revisada, por si falta algo.”</b>Fue la petición más sencilla y encontró un error importante: había productos que se entregaban antes de la clase en que se escribían.</li>
+</ul>
+<h2>El prompt que usaría hoy</h2>
+<p>Si empezara de nuevo, pediría esto desde el principio:</p>
+<div class="prompt">
+<pre id="prompt">Actúa como apoyo de un docente de [asignatura] en Chile. Vamos a preparar la planificación anual [año] de [curso].
+
+Fuentes. Usa solo los documentos que adjunto: Bases Curriculares, Programa de Estudio, índice del texto escolar, calendario escolar regional, mi horario, reglamento de evaluación y lista de lecturas. Si falta un dato, pregúntame o escribe "por confirmar". No inventes objetivos, páginas ni fechas.
+
+Paso 1. Antes de planificar, calcula las clases reales de cada unidad, descontando feriados, vacaciones y evaluaciones externas. Muéstrame el resultado y espera mi aprobación.
+
+Paso 2. Propón las unidades con propósito, objetivos, lecturas, producto final y evaluaciones. Espera mi aprobación.
+
+Paso 3. Arma una tabla con una fila por clase: fecha, lección, actividad concreta, eje, páginas, objetivo y evaluación.
+
+Criterios. Equilibra lectura, escritura y oralidad. Máximo [número] notas por semana. Ningún producto se entrega antes de la clase en que se trabaja.
+
+Paso 4. Revisa tu propio trabajo y entrégame una lista con: clases sin objetivo, objetivos con menos de tres clases, choques de fechas, desequilibrios entre ejes y todo lo que supusiste.</pre>
+<button type="button" id="copiar">Copiar el prompt</button>
+</div>
+<p>Lo más importante son las pausas. Si la IA hace todo de una vez, un error en el calendario se arrastra por todo el año.</p>
+<h2>Lo que sigue pendiente</h2>
+<p>La planificación no está “lista”. Falta confirmar el horario y las fechas de 2027. Los indicadores de evaluación de 5.º y 6.º fueron redactados a partir de los objetivos y debo contrastarlos con el Programa. Y la propia planilla muestra un desequilibrio: en una unidad de 7.º hay una sola clase centrada en oralidad.</p>
+<p>Prefiero saberlo en diciembre y no descubrirlo en junio.</p>
+<p>Además, falta la prueba de verdad: los estudiantes. Ninguna planilla sabe cómo va a llegar un curso en marzo. Por eso incluye diagnósticos, y columnas para anotar qué se hizo y qué hubo que cambiar.</p>
+<h2>Lo que aprendí</h2>
+<p>La IA hizo en horas un trabajo enorme de cruzar fechas, páginas y objetivos. Pero entregó una tabla con 93 clases sin objetivo sin que eso frenara el trabajo. Lo vi yo, leyéndola como la lee un profesor que va a tener que hacer esas clases.</p>
+<p>El prompt ayuda. El criterio para revisar la respuesta ayuda mucho más.</p>
+<div class="firma">
+<p>Soy Miguel Ángel Pardo, profesor de Lengua y Literatura en Punta Arenas y fundador de Click Educativo. Más en <a href="../">mapardo.cl</a>.</p>
+<p>Texto preparado con apoyo de IA y revisado por mí.</p>
+</div>
+</article>
+<a class="volver" href="./">← Todos los artículos</a>
+</main>
+<footer><div class="wrap"><span>© 2026 Miguel Ángel Pardo Pérez</span><span>Punta Arenas · Chile</span></div></footer>
+<script>
+document.getElementById('copiar').addEventListener('click', function(){
+  var b = this, p = document.getElementById('prompt');
+  function listo(t){ b.textContent = t; setTimeout(function(){ b.textContent = 'Copiar el prompt'; }, 2500); }
+  function marcar(){ getSelection().selectAllChildren(p); listo('Texto marcado: ya puedes copiarlo'); }
+  if(!navigator.clipboard) return marcar();
+  navigator.clipboard.writeText(p.textContent).then(function(){ listo('Copiado ✓'); }, marcar);
+});
+</script>
+</body>
+</html>
