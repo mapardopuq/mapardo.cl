@@ -57,7 +57,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:62px;ga
 .menu{display:flex;gap:24px;list-style:none;align-items:center}
 .menu a{text-decoration:none;font-weight:500;font-size:15px;color:var(--ink-soft)}
 .menu a:hover{color:var(--pen)}
-@media(max-width:820px){.menu li.hide-sm{display:none}}
+@media(max-width:1020px){.menu{gap:16px}}@media(max-width:940px){.menu li.hide-sm{display:none}}
 
 /* ---------- Portada ---------- */
 .hero{position:relative;padding-block:70px 90px;overflow:hidden}
@@ -186,6 +186,23 @@ nav{display:flex;align-items:center;justify-content:space-between;height:62px;ga
 .atlas-btn{background:#ffd27a;color:#120f1f;border-color:#ffd27a;box-shadow:4px 4px 0 #ff8fab}
 .atlas-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #ff8fab}
 
+/* ---------- Atlas de Kenpo: ficha con los colores del Atlas (granate #24070E, dorado #D5A44D, crema #F8EEE3) ---------- */
+.kenpo{padding-block:0 96px;scroll-margin-top:86px}
+.kenpo-card{display:grid;grid-template-columns:1fr 1.3fr;align-items:stretch;background:#24070e;color:#f8eee3;border-radius:12px;overflow:hidden;border-bottom:5px solid #d5a44d}
+.kenpo-text{padding:44px;min-width:0;align-self:center}
+.kenpo-card .eyebrow{color:#ffd98f}
+.kenpo-card h2{font-size:clamp(40px,4.6vw,58px);font-weight:800;margin:12px 0 18px}
+.kenpo-card p.lead{color:#e2cfba;font-size:18px;max-width:460px}
+.kenpo-list{list-style:none;display:grid;gap:8px;margin:20px 0 26px}
+.kenpo-list li{padding-left:16px;border-left:4px solid #d5a44d}
+.kenpo-btn{background:#d5a44d;color:#1f1417;border-color:#d5a44d}
+.kenpo-btn:hover{background:#ffd98f;border-color:#ffd98f;transform:translate(-2px,-2px)}
+.kenpo-card :focus-visible{outline-color:#ffd98f}
+.kenpo-note{color:#d9c8b8;font-size:15px;margin-top:20px;max-width:460px}
+.kenpo-pic{min-width:0;min-height:260px;position:relative}
+.kenpo-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;height:auto;top:50%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,#000 12%),linear-gradient(transparent,#000 14%,#000 88%,transparent);mask-composite:intersect}
+@media(max-width:860px){.kenpo-card{grid-template-columns:1fr}.kenpo-text{padding:30px 22px}.kenpo-pic{order:-1;min-height:0;aspect-ratio:16/11}.kenpo-pic img{mask-image:none}}
+
 /* ---------- Tramante: ficha con la identidad de la marca (estilo visual de Tramante en Drive):
    tinta #25262B, crema #F5EFDF, cobre #C97045, Nunito / Nunito Sans. La estructura sigue la del sitio. ---------- */
 .tramante{padding-block:0 96px}
@@ -286,6 +303,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <ul class="menu">
       <li class="hide-sm"><a href="#click">Click Educativo</a></li>
       <li class="hide-sm"><a href="#atlas">Atlas sonoro</a></li>
+      <li class="hide-sm"><a href="#kenpo">Atlas de Kenpo</a></li>
       <li class="hide-sm"><a href="#tramante">Tramante</a></li>
       <li class="hide-sm"><a href="#trayectoria">Trayectoria</a></li>
       <li><a href="blog/">Blog</a></li>
@@ -421,6 +439,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
+  <!-- ATLAS DE KENPO -->
+  <section class="kenpo" id="kenpo">
+    <div class="wrap">
+      <div class="kenpo-card">
+        <div class="kenpo-text">
+          <p class="eyebrow">Artes marciales · en línea</p>
+          <h2>Atlas de Kenpo Karate</h2>
+          <p class="lead">Las técnicas del Kenpo americano con animaciones paso a paso, para recordar y repasar lo que se aprende en el dojo.</p>
+          <ul class="kenpo-list">
+            <li>156 técnicas y 9 formas animadas</li>
+            <li>Mapa y reloj para ver cómo se relacionan</li>
+            <li>Un videojuego por turnos para practicar</li>
+          </ul>
+          <a class="btn kenpo-btn" href="https://kenpo.mapardo.cl/" target="_blank" rel="noopener">Entrar al Atlas de Kenpo ↗</a>
+          <p class="kenpo-note">Gratis, en español e inglés. Es un complemento del entrenamiento formal: no es una academia ni una clase.</p>
+        </div>
+        <div class="kenpo-pic"><img src="kenpo-portada.jpg" alt="Ilustración de dos practicantes de Kenpo Karate, uno de blanco y otro de negro, sobre un reloj dibujado en el suelo" width="1120" height="770" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- TRAMANTE -->
   <section class="tramante" id="tramante">
     <div class="wrap">
@@ -483,6 +522,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <ul>
             <li><b>Click Educativo</b>Roblox Studio para niños e IA para docentes</li>
             <li><b>Atlas sonoro</b>Música y cultura del mundo</li>
+            <li><b>Atlas de Kenpo Karate</b>Técnicas animadas y un videojuego</li>
             <li><b>Tramante</b>Estudio de software y videojuegos</li>
           </ul>
         </div>
