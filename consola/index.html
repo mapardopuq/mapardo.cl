@@ -86,7 +86,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <h2>Para no perder nunca una partida</h2>
 <ol class="steps">
 <li><h3>Guarda en el juego</h3><p>Usa el guardado del propio juego, como en la consola original.</p></li>
-<li><h3>Sal del juego</h3><p>Mantén <span class="key">SELECT</span> y pulsa <span class="key">START</span> dos veces. En PSP: mantén juntos <span class="key">L2</span> <span class="key">SELECT</span> <span class="key">START</span>.</p></li>
+<li><h3>Sal del juego</h3><p>Mantén <span class="key">SELECT</span> y pulsa <span class="key">START</span> dos veces. En PSP y Nintendo DS: mantén juntos <span class="key">L2</span> <span class="key">SELECT</span> <span class="key">START</span>.</p></li>
 <li><h3>Apaga por el menú</h3><p>Pulsa <span class="key">START</span>, entra en <b>Salir</b> y elige apagar. El botón de encendido solo la deja dormida.</p></li>
 <li><h3>Espera</h3><p>Hasta que la pantalla quede negra. Recién ahí puedes sacar la tarjeta.</p></li>
 </ol></div></section>
@@ -95,7 +95,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <h2>Hay dos formas de guardar</h2>
 <div class="two">
 <div><h3>Guardado del juego</h3><p class="big">El principal. Úsalo siempre.</p><p>Es el que ofrece el juego en su menú o al llegar a cierto lugar. Pasa a la tarjeta en unos segundos o al salir del juego: si cortas la energía justo ahí, se puede dañar.</p></div>
-<div><h3>Guardado rápido</h3><p class="big">Una foto del momento exacto.</p><p>Guarda con <span class="key">SELECT</span> + <span class="key">R1</span> y vuelve con <span class="key">SELECT</span> + <span class="key">L1</span>. Sirve antes de un jefe difícil. En PSP se hace distinto: mira más abajo.</p><p>Ojo: al cargar una foto vieja vuelves a ese momento y puedes perder lo que avanzaste después.</p></div>
+<div><h3>Guardado rápido</h3><p class="big">Una foto del momento exacto.</p><p>Guarda con <span class="key">SELECT</span> + <span class="key">R1</span> y vuelve con <span class="key">SELECT</span> + <span class="key">L1</span>. Sirve antes de un jefe difícil. En PSP y Nintendo DS se hace distinto: mira más abajo.</p><p>Ojo: al cargar una foto vieja vuelves a ese momento y puedes perder lo que avanzaste después.</p></div>
 </div></div></section>
 
 <section class="band blue"><div class="in">
@@ -104,8 +104,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div class="three">
 <div><h3>Casi todas</h3><p>Super Nintendo, NES, Game Boy, Mega Drive, Nintendo 64, PlayStation 1 y arcade.</p><dl><dt>Guardado rápido</dt><dd><span class="key">SELECT</span> + <span class="key">R1</span></dd><dt>Cargar</dt><dd><span class="key">SELECT</span> + <span class="key">L1</span></dd><dt>Salir</dt><dd><span class="key">SELECT</span> + <span class="key">START</span> dos veces</dd></dl></div>
 <div><h3>PSP</h3><p>Usa otro programa, con su propio menú.</p><dl><dt>Abrir el menú</dt><dd>Hunde la palanca derecha <span class="key">R3</span></dd><dt>Guardado rápido y cargar</dt><dd>Dentro de ese menú</dd><dt>Salir</dt><dd><span class="key">L2</span> + <span class="key">SELECT</span> + <span class="key">START</span>, los tres juntos</dd></dl></div>
-<div><h3>Nintendo DS y otras</h3><p>También DOOM, ScummVM, OpenBOR y Daphne.</p><dl><dt>Guardado rápido</dt><dd>No es el mismo: usa el del juego</dd><dt>Salir</dt><dd><span class="key">L2</span> + <span class="key">SELECT</span> + <span class="key">START</span>, los tres juntos</dd></dl></div>
-</div></div></section>
+<div><h3>Nintendo DS</h3><p>También tiene su propio menú. Las dos pantallas se ven en una.</p><dl><dt>Abrir el menú</dt><dd>Hunde la palanca izquierda <span class="key">L3</span></dd><dt>Mover el lápiz</dt><dd>Palanca derecha. Para tocar, húndela <span class="key">R3</span></dd><dt>Cambiar de pantalla</dt><dd><span class="key">L2</span> las intercambia, <span class="key">R2</span> cambia cómo se ven</dd><dt>Salir</dt><dd>En el menú, «Exit DraStic». O <span class="key">L2</span> + <span class="key">SELECT</span> + <span class="key">START</span>, los tres juntos</dd></dl></div>
+</div>
+<p style="margin-top:24px">DOOM, ScummVM, OpenBOR y Daphne también se cierran con <span class="key">L2</span> + <span class="key">SELECT</span> + <span class="key">START</span>, y no tienen el guardado rápido de arriba: usa el del juego.</p></div></section>
 
 <section class="band" id="recomendados"><div class="in">
 <h2>Qué jugar primero</h2>
@@ -139,7 +140,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 <section class="band" style="background:var(--soft)"><div class="in">
 <h2>Todos los botones útiles</h2>
-<p style="margin-bottom:12px">Mantén apretado el primero y pulsa el segundo. Los que usan SELECT no funcionan en PSP.</p>
+<p style="margin-bottom:12px">Mantén apretado el primero y pulsa el segundo. Los que usan SELECT no funcionan en PSP ni en Nintendo DS.</p>
 <div class="list" id="list"></div>
 </div></section>
 
@@ -164,9 +165,10 @@ const $=i=>document.getElementById(i);
 const acts=[
 ['Guardado rápido',['SELECT','R1'],'SELECT + R1','Mantén SELECT y pulsa R1.'],
 ['Cargar lo guardado',['SELECT','L1'],'SELECT + L1','Mantén SELECT y pulsa L1. Vuelves al último guardado rápido.'],
-['Salir del juego',['SELECT','START'],'SELECT + START x2','Guarda antes. Mantén SELECT y pulsa START dos veces. En PSP es distinto.'],
+['Salir del juego',['SELECT','START'],'SELECT + START x2','Guarda antes. Mantén SELECT y pulsa START dos veces. En PSP y Nintendo DS es distinto.'],
 ['PSP: abrir menú',['R3'],'Hundir R3','Hunde la palanca derecha, como un botón. Ahí puedes guardar, cargar y salir.'],
-['PSP: salir',['L2','SELECT','START'],'L2+SELECT+START','Guarda antes. Mantén los tres juntos uno o dos segundos.'],
+['Salir de PSP o DS',['L2','SELECT','START'],'L2+SELECT+START','Guarda antes. Mantén los tres juntos uno o dos segundos.'],
+['DS: abrir menú',['L3'],'Hundir L3','Hunde la palanca izquierda, como un botón. Para salir, elige Exit DraStic.'],
 ['Apagar bien',['START'],'START, luego Salir','Primero sal del juego. En la lista, pulsa START, entra en Salir y elige apagar.'],
 ['Cambiar el brillo',['L3','R1','L1'],'L3 + R1 o L1','Hunde la palanca izquierda (L3). Con R1 sube el brillo y con L1 baja.'],
 ['Se quedó pegado',['L2','SELECT','START'],'L2+SELECT+START','Mantén los tres juntos uno o dos segundos. Pierdes lo que no hayas guardado.']];
