@@ -44,7 +44,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .blue{background:var(--deep);color:var(--cream)}
 .help{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
 .fine{font-size:15px}.fine p+p{margin-top:8px}.fine a{color:inherit}
-@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr);gap:16px}.pick{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.two,.list,.help{grid-template-columns:minmax(0,1fr)}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}dl{margin:14px 0 0}dt{font-weight:800;margin-top:12px}dd{margin:4px 0 0}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr);gap:16px}.pick{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.two,.list,.help{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){.steps{grid-template-columns:minmax(0,1fr);gap:18px}.steps li{display:grid;grid-template-columns:52px minmax(0,1fr)}.steps li::before{font-size:48px;grid-row:span 2}}
 </style></head><body>
 
@@ -84,38 +85,47 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <h2>Para no perder nunca una partida</h2>
 <ol class="steps">
 <li><h3>Guarda en el juego</h3><p>Usa el guardado del propio juego, como en la consola original.</p></li>
-<li><h3>Sal del juego</h3><p>Mantén <span class="key">SELECT</span> y pulsa <span class="key">START</span> dos veces. Espera a ver la lista de juegos.</p></li>
-<li><h3>Apaga por el menú</h3><p>Pulsa <span class="key">START</span>, entra en <b>Salir</b> y elige apagar.</p></li>
+<li><h3>Sal del juego</h3><p>Mantén <span class="key">SELECT</span> y pulsa <span class="key">START</span> dos veces. En PSP: mantén juntos <span class="key">L2</span> <span class="key">SELECT</span> <span class="key">START</span>.</p></li>
+<li><h3>Apaga por el menú</h3><p>Pulsa <span class="key">START</span>, entra en <b>Salir</b> y elige apagar. El botón de encendido solo la deja dormida.</p></li>
 <li><h3>Espera</h3><p>Hasta que la pantalla quede negra. Recién ahí puedes sacar la tarjeta.</p></li>
 </ol></div></section>
 
 <section class="band"><div class="in">
 <h2>Hay dos formas de guardar</h2>
 <div class="two">
-<div><h3>Guardado del juego</h3><p class="big">El principal. Úsalo siempre.</p><p>Es el que ofrece el juego en su menú o al llegar a cierto lugar. Muchas veces pasa a la tarjeta recién cuando sales del juego: si apagas de golpe, se pierde.</p></div>
-<div><h3>Guardado rápido</h3><p class="big">Una foto del momento exacto.</p><p>Guarda con <span class="key">SELECT</span> + <span class="key">R1</span> y vuelve con <span class="key">SELECT</span> + <span class="key">L1</span>. Sirve antes de un jefe difícil.</p><p>Ojo: al cargar una foto vieja vuelves a ese momento y puedes perder lo que avanzaste después.</p></div>
+<div><h3>Guardado del juego</h3><p class="big">El principal. Úsalo siempre.</p><p>Es el que ofrece el juego en su menú o al llegar a cierto lugar. Pasa a la tarjeta en unos segundos o al salir del juego: si cortas la energía justo ahí, se puede dañar.</p></div>
+<div><h3>Guardado rápido</h3><p class="big">Una foto del momento exacto.</p><p>Guarda con <span class="key">SELECT</span> + <span class="key">R1</span> y vuelve con <span class="key">SELECT</span> + <span class="key">L1</span>. Sirve antes de un jefe difícil. En PSP se hace distinto: mira más abajo.</p><p>Ojo: al cargar una foto vieja vuelves a ese momento y puedes perder lo que avanzaste después.</p></div>
+</div></div></section>
+
+<section class="band blue"><div class="in">
+<h2>No todas las consolas guardan igual</h2>
+<p style="margin-bottom:24px">Lo que sirve en todas: el guardado del propio juego.</p>
+<div class="three">
+<div><h3>Casi todas</h3><p>Super Nintendo, NES, Game Boy, Mega Drive, Nintendo 64, PlayStation 1 y arcade.</p><dl><dt>Guardado rápido</dt><dd><span class="key">SELECT</span> + <span class="key">R1</span></dd><dt>Cargar</dt><dd><span class="key">SELECT</span> + <span class="key">L1</span></dd><dt>Salir</dt><dd><span class="key">SELECT</span> + <span class="key">START</span> dos veces</dd></dl></div>
+<div><h3>PSP</h3><p>Usa otro programa, con su propio menú.</p><dl><dt>Abrir el menú</dt><dd>Hunde la palanca derecha <span class="key">R3</span></dd><dt>Guardado rápido y cargar</dt><dd>Dentro de ese menú</dd><dt>Salir</dt><dd><span class="key">L2</span> + <span class="key">SELECT</span> + <span class="key">START</span>, los tres juntos</dd></dl></div>
+<div><h3>Nintendo DS y otras</h3><p>También DOOM, ScummVM, OpenBOR y Daphne.</p><dl><dt>Guardado rápido</dt><dd>No es el mismo: usa el del juego</dd><dt>Salir</dt><dd><span class="key">L2</span> + <span class="key">SELECT</span> + <span class="key">START</span>, los tres juntos</dd></dl></div>
 </div></div></section>
 
 <section class="band" style="background:var(--soft)"><div class="in">
 <h2>Todos los botones útiles</h2>
-<p style="margin-bottom:12px">Mantén apretado el primero y pulsa el segundo.</p>
+<p style="margin-bottom:12px">Mantén apretado el primero y pulsa el segundo. Los que usan SELECT no funcionan en PSP.</p>
 <div class="list" id="list"></div>
 </div></section>
 
 <section class="band blue"><div class="in">
 <h2>Si algo sale mal</h2>
 <div class="help">
-<div><h3>El juego se quedó pegado</h3><p>Mantén <span class="key">L2</span> + <span class="key">SELECT</span> y pulsa <span class="key">START</span>. Se cierra a la fuerza y pierdes lo que no hayas guardado.</p></div>
+<div><h3>El juego se quedó pegado</h3><p>Mantén juntos <span class="key">L2</span> + <span class="key">SELECT</span> + <span class="key">START</span> uno o dos segundos. Vuelves a la lista, pero pierdes lo que no hayas guardado. Deja RESET solo para cuando esto no responda.</p></div>
 <div><h3>Cargué y volví muy atrás</h3><p>Puede que estés en otro espacio de guardado. Cambia con <span class="key">SELECT</span> + <span class="key">arriba</span> o <span class="key">abajo</span> y carga otra vez.</p></div>
 <div><h3>Queda poca batería</h3><p>Guarda, sal del juego y apaga antes de que se agote. Cárgala con un cargador de 5 V y al menos 1,3 A, en el puerto DC.</p></div>
 <div><h3>Windows quiere formatear la tarjeta</h3><p>Pulsa <b>Cancelar</b>. Formatear borra los juegos y el sistema. Para sacarla del computador, usa antes «Expulsar».</p></div>
-<div><h3>Quiero agregar juegos de PSP</h3><p>Ponlos en la carpeta <b>psp</b>, ya descomprimidos, como archivo .iso o .cso. En PSP usa siempre el guardado del juego: los atajos pueden ser distintos.</p></div>
+<div><h3>Quiero agregar juegos de PSP</h3><p>Ponlos en la carpeta <b>psp</b>, ya descomprimidos, como archivo .iso o .cso. Los pesados, como God of War, pueden ir lentos.</p></div>
 <div><h3>Se siguen perdiendo partidas</h3><p>Si pasa aun saliendo y apagando bien, es hora de revisar o cambiar la tarjeta.</p></div>
 </div></div></section>
 
 <footer class="band fine"><div class="in">
 <p>El dibujo es aproximado: guíate por los nombres impresos en tu consola.</p>
-<p>Botones tomados de la <a href="https://amberelec.org/guides/getting-to-know-amberelec">guía oficial de AmberELEC</a>, la continuación de 351ELEC, que incluye la RG351MP. Tu versión es de noviembre de 2021 y algún atajo podría cambiar: pruébalos primero en una partida que no te importe.</p>
+<p>Botones tomados de la <a href="https://amberelec.org/guides/getting-to-know-amberelec">guía de AmberELEC</a>, la continuación de 351ELEC, y del <a href="https://github.com/AmberELEC/AmberELEC/tree/20211122">código de la versión de noviembre de 2021</a>. Es la configuración de fábrica: si alguien cambió algo en tu consola, podría variar.</p>
 </div></footer>
 
 <script>{
@@ -123,10 +133,12 @@ const $=i=>document.getElementById(i);
 const acts=[
 ['Guardado rápido',['SELECT','R1'],'SELECT + R1','Mantén SELECT y pulsa R1.'],
 ['Cargar lo guardado',['SELECT','L1'],'SELECT + L1','Mantén SELECT y pulsa L1. Vuelves al último guardado rápido.'],
-['Salir del juego',['SELECT','START'],'SELECT + START x2','Guarda antes. Mantén SELECT y pulsa START dos veces.'],
+['Salir del juego',['SELECT','START'],'SELECT + START x2','Guarda antes. Mantén SELECT y pulsa START dos veces. En PSP es distinto.'],
+['PSP: abrir menú',['R3'],'Hundir R3','Hunde la palanca derecha, como un botón. Ahí puedes guardar, cargar y salir.'],
+['PSP: salir',['L2','SELECT','START'],'L2+SELECT+START','Guarda antes. Mantén los tres juntos uno o dos segundos.'],
 ['Apagar bien',['START'],'START, luego Salir','Primero sal del juego. En la lista, pulsa START, entra en Salir y elige apagar.'],
 ['Cambiar el brillo',['L3','R1','L1'],'L3 + R1 o L1','Hunde la palanca izquierda (L3). Con R1 sube el brillo y con L1 baja.'],
-['Se quedó pegado',['L2','SELECT','START'],'L2+SELECT+START','Solo en emergencias: pierdes lo que no hayas guardado.']];
+['Se quedó pegado',['L2','SELECT','START'],'L2+SELECT+START','Mantén los tres juntos uno o dos segundos. Pierdes lo que no hayas guardado.']];
 const show=n=>{const a=acts[n];
 document.querySelectorAll('[data-b]').forEach(g=>g.classList.toggle('on',a[1].includes(g.dataset.b)));
 $('s1').textContent=a[0];$('s2').textContent=a[2];$('say').textContent=a[3];
