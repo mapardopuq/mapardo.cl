@@ -1,570 +1,312 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Miguel Ángel Pardo</title>
-<link rel="icon" type="image/png" sizes="96x96" href="favicon.png?v=1">
-<link rel="apple-touch-icon" href="favicon.png?v=1">
-<meta name="description" content="Profesor en Punta Arenas. Enseño a leer, a escribir y a programar. Fundador de Click Educativo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-/* Concepto: cuaderno de cuadros con margen rojo (único modo, decidido por Miguel; no cambiar).
-   El profe corrige con lápiz rojo a mano; el código aparece en monoespaciada. */
-:root{
-  --paper:#f7f8f4;      /* hoja */
-  --grid:#d9e3ea;       /* cuadros del cuaderno */
-  --ink:#16244f;        /* bolígrafo azul oscuro: texto */
-  --ink-soft:#4a5577;
-  --pen:#2346d6;        /* bolígrafo azul: acento principal */
-  --red:#d33a2c;        /* lápiz rojo del profe */
-  --band:#16244f;       /* franjas de color */
-  --band-fg:#f3f5fb;
-  --band-soft:#aab4d6;
-  --card:#ffffff;
-  --line:#d6dce6;
-  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
-  --f-hand:"Caveat", "Comic Sans MS", cursive;
-  --f-code:"JetBrains Mono", Consolas, monospace;
-  color-scheme:light;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:var(--f-body);font-size:17px;line-height:1.6;color:var(--ink);
-  background-color:var(--paper);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:26px 26px;
-}
-h1,h2,h3{font-family:var(--f-display);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
-a{color:inherit}
-img{max-width:100%}
-:focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.hand{font-family:var(--f-hand);color:var(--red);font-weight:700}
-.mono{font-family:var(--f-code)}
-.eyebrow{font-family:var(--f-code);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pen)}
-
-/* ---------- Menú ---------- */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
-.logo{font-family:var(--f-display);font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--pen);color:var(--paper);font-size:15px}
-.menu{display:flex;gap:24px;list-style:none;align-items:center}
-.menu a{text-decoration:none;font-weight:500;font-size:15px;color:var(--ink-soft)}
-.menu a:hover{color:var(--pen)}
-@media(max-width:1020px){.menu{gap:16px}}@media(max-width:940px){.menu li.hide-sm{display:none}}
-
-/* ---------- Portada ---------- */
-.hero{position:relative;padding-block:70px 90px;overflow:hidden}
-.hero .wrap{position:relative}
-.margin-line{position:absolute;top:0;bottom:0;left:max(8px,calc(50% - 600px));width:2px;background:var(--red);opacity:.55}
-.coords{font-family:var(--f-code);font-size:13px;color:var(--ink-soft);display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px}
-.coords span::before{content:"● ";color:var(--red)}
-.hero h1{font-size:clamp(48px,9.5vw,128px);font-weight:800;max-width:11ch}
-.rotor{display:inline-block;color:var(--pen);position:relative;white-space:nowrap}
-.rotor .caret{display:inline-block;width:.07em;height:.82em;background:var(--pen);margin-left:.04em;vertical-align:-.06em;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.hero-sub{display:grid;grid-template-columns:1fr auto;gap:50px;align-items:end;margin-top:38px}
-.hero-sub p{font-size:20px;color:var(--ink-soft);max-width:560px}
-.hero-sub p strong{color:var(--ink)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--ink);transition:transform .15s,box-shadow .15s}
-.btn-solid{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--red)}
-.btn-solid:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--red)}
-.btn-ghost{background:var(--card)}
-.btn-ghost:hover{transform:translate(-2px,-2px)}
-
-/* Polaroid con cinta */
-.polaroid{width:310px;background:#fff;padding:12px 12px 46px;box-shadow:0 14px 34px rgba(10,20,50,.18);transform:rotate(3deg);position:relative}
-.polaroid::before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:28px;transform:translateX(-50%) rotate(-4deg);background:rgba(240,214,120,.75)}
-.polaroid .pic{aspect-ratio:1;max-width:100%;background:linear-gradient(160deg,#2346d6,#16244f);display:grid;place-items:center;color:#fff;font:800 64px var(--f-display);overflow:hidden;position:relative}
-.polaroid .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.25);transform-origin:52% 38%}
-.polaroid figcaption{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:700 22px var(--f-hand);color:#16244f}
-.note{position:absolute;font-family:var(--f-hand);color:var(--red);font-size:24px;line-height:1.1;font-weight:700}
-.note-20{top:-52px;right:-10px;transform:rotate(-6deg);z-index:2;white-space:nowrap}
-.note-20 i{font-style:normal;display:inline-block;border:2.5px solid var(--red);border-radius:50%;padding:2px 12px;margin-right:6px}
-@media(max-width:860px){
-  .hero{padding-block:40px 60px}
-  .hero-sub{grid-template-columns:1fr;gap:34px}
-  .polaroid{width:260px;justify-self:center}
-  .note-20{position:static;display:block;margin-bottom:18px;transform:rotate(-3deg)}
-}
-
-/* ---------- Dos lenguajes ---------- */
-.duo{padding-block:30px 90px}
-.duo-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.duo-head h2{font-size:clamp(34px,5vw,56px)}
-.duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px;min-width:0;position:relative}
-.sheet h3{font-size:26px;margin:10px 0 12px}
-.sheet p{color:var(--ink-soft)}
-.sheet .sample{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);font-size:15px}
-.sheet.letras .sample{font-family:Georgia,serif;font-style:italic;font-size:18px;color:var(--ink)}
-.sheet.letras .sample mark{background:none;color:inherit;text-decoration:underline wavy var(--red);text-underline-offset:4px}
-.sheet.letras .fix{display:block;text-align:right;margin-top:6px;transform:rotate(-3deg);font-size:24px}
-.sheet.codigo{background:var(--band);color:var(--band-fg);border-color:var(--band)}
-.sheet.codigo p{color:var(--band-soft)}
-.sheet.codigo .eyebrow{color:#8fb8ff}
-.sheet.codigo pre{font-family:var(--f-code);font-size:14px;line-height:1.7;overflow-x:auto;margin-top:22px;padding-top:18px;border-top:1px dashed rgba(255,255,255,.2)}
-.k{color:#ff9b8a}.s{color:#9fe0b5}.c{color:#7f8db8}
-@media(max-width:820px){.duo-grid{grid-template-columns:1fr}}
-
-/* ---------- Click Educativo ---------- */
-.click{background:var(--band);color:var(--band-fg);padding-block:96px;position:relative;overflow:hidden}
-.click .eyebrow{color:#8fb8ff}
-.click-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
-.click h2{font-size:clamp(44px,7vw,92px);font-weight:800}
-.click h2 span{color:#8fb8ff}
-.click p.lead{color:var(--band-soft);font-size:19px;margin:22px 0 30px;max-width:480px}
-.products{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
-.products span{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:14px}
-.click .btn{border-color:#f3f5fb;background:#f3f5fb;color:#16244f;box-shadow:4px 4px 0 #d33a2c}
-.click .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #d33a2c}
-
-/* Maqueta de Aula Lectora */
-.mock{background:#f7f8f4;color:#16244f;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;transform:rotate(-1.5deg);min-width:0}
-.mock-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#e7ebf2}
-.mock-bar i{width:11px;height:11px;border-radius:50%;background:#c8cfdc}
-.mock-bar em{font:500 12px var(--f-code);margin-left:12px;color:#5a6488;font-style:normal}
-.mock-body{padding:22px;display:grid;gap:16px}
-.mock-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.mock-top h4{font:700 19px var(--f-display)}
-.pill{font:600 12px var(--f-body);padding:5px 10px;border-radius:999px;background:#e3e9ff;color:#2346d6}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kpi{background:#fff;border:1px solid #dde3ee;border-radius:10px;padding:12px}
-.kpi b{display:block;font:800 26px var(--f-display);font-variant-numeric:tabular-nums}
-.kpi span{font-size:12px;color:#5a6488}
-.bars{background:#fff;border:1px solid #dde3ee;border-radius:10px;padding:14px 14px 10px}
-.bars .lbl{font-size:12px;color:#5a6488;margin-bottom:10px;display:flex;justify-content:space-between}
-.bars .cols{display:flex;align-items:end;gap:8px;height:96px}
-.bars .cols div{flex:1;background:#2346d6;border-radius:4px 4px 0 0;opacity:.85;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
-.bars .cols div:last-child{background:#d33a2c}
-.bars .days{display:flex;gap:8px;margin-top:6px}
-.bars .days span{flex:1;text-align:center;font:500 11px var(--f-code);color:#5a6488}
-@keyframes grow{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
-.example-tag{font:700 20px var(--f-hand);color:#ff9b8a;margin-top:12px;text-align:right;transform:rotate(-2deg)}
-/* Pases de clase: tarjetas tipo "ticket" con talón */
-.passes{display:grid;gap:20px;min-width:0}
-.pass{position:relative;display:grid;grid-template-columns:96px 1fr;background:#f7f8f4;color:#16244f;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.3)}
-.pass:first-child{transform:rotate(-1.2deg)}
-.pass-alt{transform:rotate(.8deg)}
-.pass-side{background:#2346d6;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-right:2px dashed rgba(255,255,255,.5);padding:12px 6px}
-.pass-alt .pass-side{background:#d33a2c}
-.pass-side span{font:800 30px var(--f-display);line-height:1}
-.pass-side small{font:600 12px var(--f-code);text-transform:uppercase;letter-spacing:.08em}
-.pass-body{padding:20px 22px 22px;min-width:0}
-.pass-for{font:600 12px var(--f-code);text-transform:uppercase;letter-spacing:.1em;color:#2346d6}
-.pass-alt .pass-for{color:#d33a2c}
-.pass h3{font-size:23px;margin:6px 0 12px}
-.pass ul{list-style:none;display:grid;gap:6px}
-.pass li{font-size:15px;color:#4a5577;padding-left:20px;position:relative;line-height:1.4}
-.pass li::before{content:"✓";position:absolute;left:0;color:#2346d6;font-weight:700}
-.pass-alt li::before{color:#d33a2c}
-.stamp{position:absolute;top:12px;right:14px;font:700 22px var(--f-hand);color:#d33a2c;border:2px solid #d33a2c;border-radius:8px;padding:0 8px;transform:rotate(8deg);opacity:.85}
-.pass-note{font-size:14px;color:var(--band-soft);padding-left:4px}
-@media(max-width:900px){.click-grid{grid-template-columns:1fr}.pass,.pass-alt,.pass:first-child{transform:none}}
-@media(max-width:480px){.pass{grid-template-columns:74px 1fr}.pass-side span{font-size:22px}.pass-side small{font-size:9.5px;letter-spacing:.02em}.pass-for{padding-right:78px}.pass h3{font-size:20px}.stamp{font-size:18px;right:10px}}
-
-/* ---------- Atlas de música ---------- */
-.atlas{padding-block:96px}
-.atlas-card{position:relative;border-radius:20px;overflow:hidden;background:#120f1f;color:#f5f1ff;min-height:420px;display:grid;align-items:end}
-.atlas-card canvas{position:absolute;inset:0;width:100%;height:100%}
-.atlas-inner{position:relative;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end;background:linear-gradient(0deg,rgba(18,15,31,.95) 30%,rgba(18,15,31,0))}
-.atlas h2{font-size:clamp(44px,7vw,88px);font-weight:800}
-.atlas .soon{display:inline-block;font:600 13px var(--f-code);letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;margin-bottom:18px;color:#ffd27a}
-.atlas p{color:#c9c2e0;font-size:18px;max-width:440px}
-.atlas .hint{font:700 22px var(--f-hand);color:#ffd27a}
-@media (hover:none){.atlas .hint{display:none}}
-.atlas-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.atlas-tags span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;font-size:13px;color:#e8e2fa}
-.atlas-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
-.atlas-btn{background:#ffd27a;color:#120f1f;border-color:#ffd27a;box-shadow:4px 4px 0 #ff8fab}
-.atlas-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #ff8fab}
-
-/* ---------- Atlas de Kenpo: ficha con los colores del Atlas (granate #24070E, dorado #D5A44D, crema #F8EEE3) ---------- */
-.kenpo{padding-block:0 96px;scroll-margin-top:86px}
-.kenpo-card{display:grid;grid-template-columns:1fr 1.3fr;align-items:stretch;background:#24070e;color:#f8eee3;border-radius:12px;overflow:hidden;border-bottom:5px solid #d5a44d}
-.kenpo-text{padding:44px;min-width:0;align-self:center}
-.kenpo-card .eyebrow{color:#ffd98f}
-.kenpo-card h2{font-size:clamp(40px,4.6vw,58px);font-weight:800;margin:12px 0 18px}
-.kenpo-card p.lead{color:#e2cfba;font-size:18px;max-width:460px}
-.kenpo-list{list-style:none;display:grid;gap:8px;margin:20px 0 26px}
-.kenpo-list li{padding-left:16px;border-left:4px solid #d5a44d}
-.kenpo-btn{background:#d5a44d;color:#1f1417;border-color:#d5a44d}
-.kenpo-btn:hover{background:#ffd98f;border-color:#ffd98f;transform:translate(-2px,-2px)}
-.kenpo-card :focus-visible{outline-color:#ffd98f}
-.kenpo-note{color:#d9c8b8;font-size:15px;margin-top:20px;max-width:460px}
-.kenpo-pic{min-width:0;min-height:260px;position:relative}
-.kenpo-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;height:auto;top:50%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,#000 12%),linear-gradient(transparent,#000 14%,#000 88%,transparent);mask-composite:intersect}
-@media(max-width:860px){.kenpo-card{grid-template-columns:1fr}.kenpo-text{padding:30px 22px}.kenpo-pic{order:-1;min-height:0;aspect-ratio:16/11}.kenpo-pic img{mask-image:none}}
-
-/* ---------- Tramante: ficha con la identidad de la marca (estilo visual de Tramante en Drive):
-   tinta #25262B, crema #F5EFDF, cobre #C97045, Nunito / Nunito Sans. La estructura sigue la del sitio. ---------- */
-.tramante{padding-block:0 96px}
-.tram-card{--t-ink:#25262b;--t-cream:#f5efdf;--t-copper:#c97045;--t-line:#d9d3c5;--t-soft:#5d5c58;
-  display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;background:var(--t-cream);color:var(--t-ink);
-  border:1px solid var(--t-line);border-radius:12px;padding:44px;font-family:"Nunito Sans",Arial,sans-serif;box-shadow:6px 6px 0 var(--t-copper)}
-.tram-card .eyebrow{color:var(--t-copper);font-family:Nunito,Arial,sans-serif;font-weight:800}
-.tram-logo{width:min(280px,100%);height:auto;display:block;margin:12px 0 6px}
-.tram-tag{font:900 clamp(30px,4vw,44px)/1.05 Nunito,Arial,sans-serif;letter-spacing:-1px;margin:8px 0 12px}
-.tram-tag em{font-style:normal;color:var(--t-copper)}
-.tram-lead{color:var(--t-soft);font-size:18px;max-width:460px;margin-bottom:24px}
-.tram-btn{display:inline-flex;align-items:center;gap:18px;background:var(--t-ink);color:var(--t-cream);padding:14px 23px;border-radius:8px;text-decoration:none;font:700 15px "Nunito Sans",Arial,sans-serif;transition:transform .2s}
-.tram-btn:hover{transform:translateY(-2px)}
-.tram-pillars{list-style:none;display:grid;gap:14px}
-.tram-pillars li{display:grid;grid-template-columns:54px 1fr;column-gap:16px;align-items:center;background:#fffaf0;border:1px solid var(--t-line);border-radius:10px;padding:14px 16px}
-.tram-pillars svg{width:54px;height:54px;grid-row:1/3}
-.tram-pillars b{font:900 20px Nunito,Arial,sans-serif;letter-spacing:-.3px}
-.tram-pillars small{color:var(--t-soft);font-size:14px;line-height:1.4}
-.tram-note{font:800 15px Nunito,Arial,sans-serif;color:var(--t-copper);margin-top:12px;display:flex;align-items:center;gap:8px}
-.tram-note::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--t-copper)}
-@media(max-width:860px){.tram-card{grid-template-columns:1fr;padding:30px 22px}}
-@media(max-width:820px){.atlas-inner{grid-template-columns:1fr;padding:28px}}
-
-/* ---------- Trayectoria ---------- */
-.path{padding-block:30px 96px}
-.path h2{font-size:clamp(34px,5vw,56px);margin:10px 0 36px}
-.eras{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:3px solid var(--ink)}
-.era{padding:22px 22px 26px 0;border-right:1px dashed var(--line);min-width:0}
-.era + .era{padding-left:22px}
-.era:last-child{border-right:0}
-.era .yrs{font:700 30px var(--f-hand);color:var(--red)}
-.era h3{font-size:22px;margin:6px 0 10px}
-.era ul{list-style:none;display:grid;gap:10px}
-.era li{font-size:15px;color:var(--ink-soft);line-height:1.45}
-.era li b{display:block;color:var(--ink);font-weight:600}
-@media(max-width:900px){.eras{grid-template-columns:1fr 1fr}.era:nth-child(2){border-right:0}.era:nth-child(3){padding-left:0}}
-@media(max-width:560px){.eras{grid-template-columns:1fr}.era,.era + .era{padding-left:0;border-right:0;border-bottom:1px dashed var(--line)}}
-.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
-.skills span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font-size:14px}
-
-/* ---------- Blog ---------- */
-.blog{padding-block:0 96px}
-.blog-top{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.blog-top h2{font-size:clamp(34px,5vw,56px);margin-top:10px}
-.blog-top > a{font-weight:600;color:var(--pen)}
-.blog-post{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:30px;text-decoration:none;transition:transform .15s}
-.blog-post:hover{transform:translate(-2px,-2px)}
-.blog-post h3{font-size:clamp(23px,3vw,30px);line-height:1.12;margin:10px 0 12px}
-.blog-post p{color:var(--ink-soft);max-width:720px}
-.blog-post .mono{font-size:13px}
-.blog-post .more{display:inline-block;margin-top:16px;font-weight:600;color:var(--pen)}
-
-/* ---------- Contacto ---------- */
-.contact{padding-block:20px 100px}
-.contact-box{background:var(--card);border:2px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--red);padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-.contact h2{font-size:clamp(40px,6vw,76px)}
-.contact p{color:var(--ink-soft);margin-top:14px;max-width:440px}
-.links{display:grid;gap:12px}
-.links a,.links button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:var(--paper);text-decoration:none;font:500 16px var(--f-body);color:var(--ink);cursor:pointer;text-align:left;word-break:break-word}
-.links a:hover,.links button:hover{border-color:var(--pen)}
-.links small{font:500 12px var(--f-code);color:var(--pen);white-space:nowrap}
-.contact-box{align-items:start;grid-template-columns:1fr 1.15fr}
-.contact-left .links{margin-top:28px}
+<html lang="es-CL"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miguel Ángel Pardo Pérez · Punta Arenas</title>
+<meta name="theme-color" content="#082035">
+<meta name="description" content="Soy Miguel Ángel Pardo Pérez. Hago clases de Lenguaje y creo videojuegos y herramientas para aprender. Conoce mis proyectos desde Punta Arenas.">
+<link rel="canonical" href="https://mapardo.cl/">
+<!-- Créditos de la ilustración de portada
+La inscripción del mando usa un recorte de «Snes control.jpg», PJ, 2007.
+Adaptación de escala, color y perspectiva del detalle bajo CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Snes_control.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+Lomos de Fundación y Dune adaptados de los estuches de Penguin Libros,
+ISBN 9788466389242 y 9788466367943. Mapa del Tarot de Miguel Ángel Pardo Pérez.
+-->
+<meta property="og:title" content="Miguel Ángel Pardo Pérez · Desde Punta Arenas">
+<meta property="og:description" content="Mis proyectos de educación, música, Kenpo y programación.">
+<meta property="og:image" content="https://mapardo.cl/inicio/portada.webp">
+<meta property="og:url" content="https://mapardo.cl/"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23092135'/%3E%3Cpath fill='%23ffbf56' d='M16 1Q17 15 31 16Q17 17 16 31Q15 17 1 16Q15 15 16 1'/%3E%3C/svg%3E">
+<style>@font-face{font-family:"DM Sans";font-weight:100 900;font-display:swap;src:url("inicio/dm-sans.woff2") format("woff2")}
+@font-face{font-family:Fraunces;font-weight:100 900;font-display:swap;src:url("inicio/fraunces.woff2") format("woff2")}
+@font-face{font-family:Fraunces;font-weight:100 900;font-style:italic;font-display:swap;src:url("inicio/fraunces-i.woff2") format("woff2")}
+:root{--noche:#072036;--tinta:#09273b;--crema:#fff5df;--papel:#faf4e9;--oro:#ffc367;--ladrillo:#ac441d;--borde:#dcd0bd;--gris:#415663;--serif:Fraunces,Georgia,serif;--ancho:1200px}
+*{box-sizing:border-box}
+body,figure,h1,h2,h3,h4,p,fieldset,ul{margin:0}
+body{background:var(--papel);color:var(--tinta);font:450 1rem/1.52 "DM Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body:before{content:"";position:fixed;pointer-events:none;inset:0;z-index:6;opacity:.045;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation}
+button,textarea,input{font:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+svg,img,picture{display:block}
+img{width:100%;height:auto}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--foco,#b9481a);outline-offset:4px}
+[hidden]{display:none!important}
+p{text-wrap:pretty}
+.ancho{width:min(88%,var(--ancho));margin:auto}
+header,.hero,#contacto,footer,.recorrido{background:var(--noche);color:var(--crema);--foco:var(--oro)}
+header{position:relative;z-index:4;border-bottom:1px solid #ffeaca26}
+.cabecera,.firma,nav,.escribir,.boton,.acciones,.segundo,.corte,h2,.ficha h3,summary,footer .ancho,.atajos{display:flex;align-items:center}
+.cabecera,footer .ancho,.ficha h3{justify-content:space-between}
+.cabecera{height:78px}
+.firma{white-space:nowrap;font:580 1.4rem/1.08 var(--serif);letter-spacing:-.04em;gap:11px}
+.firma svg{width:39px;height:39px;color:var(--oro)}
+nav{gap:clamp(16px,2.55vw,42px);font-weight:580;font-size:.98rem}
+nav a,.directo,.segundo,.curriculum,footer a,.atajos a,.corte a{display:inline-flex;align-items:center;min-height:44px}
+.escribir{gap:11px;padding:0 19px;border:1px solid #edbc76a6;color:var(--oro);border-radius:40px}
+.menu{display:none}
+.hero{overflow:hidden}
+.marco{position:relative;max-width:1780px;margin:auto;isolation:isolate}
+.dibujo{position:absolute;inset:0 0 0 auto;width:69%;display:grid;align-items:center;z-index:-1;pointer-events:none}
+.dibujo picture{position:relative;mask-image:linear-gradient(90deg,transparent 0%,#0001 5%,#0007 16%,#000 29%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#0001 5%,#0007 16%,#000 29%)}
+.dibujo picture::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--noche),transparent 7%,transparent 98%,#072036bf)}
+.dibujo picture img{aspect-ratio:1670/941}
+.dibujo picture{grid-area:1 / 1}
+.entrada{width:47%;min-height:min(38.85vw,692px);padding:clamp(38px,3.9vw,76px) 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.ubicacion,small{font-size:.76rem;font-weight:730;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:12px;color:var(--oro)}
+.ubicacion span{display:block;width:41px;height:1px;background:var(--oro);position:relative}
+.ubicacion span:before{content:"";position:absolute;right:0;top:-5px;width:11px;height:11px;background:var(--oro);clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%)}
+h1,h2,h3{font-family:var(--serif);font-weight:570;line-height:1.08;letter-spacing:-.047em}
+h1{font-size:clamp(4rem,7.04vw,7.15rem);line-height:.98;letter-spacing:-.053em;margin:21px 0 27px;white-space:nowrap}
+h1 em,h2 em{color:var(--oro);font-weight:490;letter-spacing:-.055em}
+.cursor{height:.79em;display:inline-block;vertical-align:-.06em;border-right:.037em solid var(--oro);margin-left:.079em}
+.entrada p{max-width:min(92%,26em);font-size:clamp(1.03rem,1.34vw,1.24rem);color:#f4ebdd;font-weight:420;line-height:1.5}
+.entrada strong{color:var(--crema);font-weight:700}
+.acciones{gap:26px;margin-top:30px;flex-wrap:wrap}
+.boton{display:inline-flex;gap:14px;min-height:50px;padding:12px 23px;background:var(--oro);border-radius:40px;color:var(--noche);font-weight:750;justify-content:center;line-height:1.25}
+.boton span,.segundo span{font-size:1.28em;line-height:1}
+.segundo{gap:9px;font-weight:620}
+#pausa{position:absolute;right:1.2%;top:3%;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#04172a8f;border:1px solid #fdf0ce5c;color:var(--crema)}
+.corte{gap:24px;margin-bottom:31px}
+.corte>span{height:1px;background:var(--borde);flex:1}
+h2{font-size:clamp(2rem,3.22vw,3rem);gap:15px;font-weight:560}
+h2 svg{width:.79em;height:.79em;color:#c15327;flex:none}
+.obras,.bitacora{padding-block:clamp(44px,4.35vw,74px) clamp(58px,6vw,95px)}
+.proyectos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(15px,1.55vw,24px)}
+.ficha{background:#fffdf7;box-shadow:0 2px 4px #44270909,0 8px 19px -8px #44270921,0 0 0 1px #773a071c;border-radius:17px;overflow:hidden;display:flex;flex-direction:column;align-items:start;scroll-margin-top:22px;position:relative;isolation:isolate}
+.abrir{display:flex;flex-direction:column;flex:auto;width:100%}
+.abrir:focus-visible{outline-offset:-4px;border-radius:16px}
+.abrir img{aspect-ratio:1.51;height:auto;object-fit:cover}
+.texto{padding:20px 19px 8px}
+.ficha h3{font-size:clamp(1.25rem,1.73vw,1.68rem);letter-spacing:-.04em;gap:6px}
+.mas,.cerrar{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:450 1.37rem/1 "DM Sans",sans-serif;border:1px solid var(--borde);padding-bottom:2px}
+.texto p{color:var(--gris);margin-top:10px;font-size:.97rem;line-height:1.48}
+.directo,.curriculum,.corte a,.post span,.atajos a{font-weight:720;gap:8px;color:var(--ladrillo)}
+.directo{margin:0 19px 11px;font-size:.92rem}
+.directo span{font-size:1.18em}
+.doble{display:grid;grid-template-columns:.95fr 1.18fr;gap:9%;align-items:start;padding-block:clamp(50px,5.6vw,88px)}
+.doble h2{display:block;font-size:clamp(2.32rem,4vw,4rem);margin-top:17px}
+.doble p{font-size:1.075rem;color:#eee9e0;margin-top:21px}
+figure{margin-top:27px}
+figure img{aspect-ratio:1.94;object-fit:cover;object-position:center 22%;border-radius:15px;outline:1px solid #ffffff22;outline-offset:-1px}
+.etapas{border-top:1px solid #fff3df44}
+details{border-bottom:1px solid #fff3df44}
+summary{list-style:none;cursor:pointer;min-height:77px;font:530 clamp(1.32rem,1.98vw,1.8rem)/1.2 var(--serif);letter-spacing:-.028em;gap:9px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.6rem/1 "DM Sans",sans-serif;margin-left:auto;color:var(--oro)}
+details[open] summary::after{content:"−"}
+summary span{font:680 .88rem "DM Sans",sans-serif;letter-spacing:0;color:var(--oro);flex:0 0 21%}
+ul{padding:0 0 23px calc(21% + 9px);list-style:none;color:#c9d6df;font-size:.96rem}
+li+li{margin-top:12px}
+li b{color:var(--crema);display:block;font-weight:660}
+.curriculum,.atajos a{margin-top:17px;color:var(--oro)}
+.articulos{display:grid;grid-template-columns:1fr 1fr;gap:8%}
+.post{display:flex;flex-direction:column;align-items:start;gap:15px}
+.post small,dialog small{color:var(--ladrillo);letter-spacing:.09em}
+.post h3{font-size:clamp(1.5rem,2.18vw,2rem);letter-spacing:-.03em;line-height:1.17;text-wrap:balance}
+.post p{color:var(--gris)}
+.post span{margin-top:auto;padding-block:5px}
+#contacto{background:#0c2b40}
+.atajos{gap:18px;flex-wrap:wrap}
+.costa{color:var(--oro);width:90%;margin-top:42px}
 .form{display:grid;gap:16px;min-width:0}
-.topics{border:0;display:flex;flex-wrap:wrap;gap:8px}
-.topics legend{font:600 14px var(--f-body);margin-bottom:10px;width:100%}
-.topics label{cursor:pointer}
-.topics input{position:absolute;opacity:0;pointer-events:none}
-.topics span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;background:var(--paper);transition:all .15s}
-.topics input:checked + span{background:var(--pen);border-color:var(--pen);color:var(--paper)}
-.topics input:focus-visible + span{outline:3px solid var(--pen);outline-offset:2px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+fieldset{border:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:8px}
+legend,.field label{font-weight:620;font-size:.94rem}
+legend{padding:0;margin-bottom:10px}
+.topics label{cursor:pointer;position:relative}
+.topics input,.trap{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.topics span{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;padding:9px 15px;border:1px solid #f9f5e18c;border-radius:50px}
+.topics input:checked+span{color:var(--noche);background:var(--crema);font-weight:650}
+.topics input:focus-visible+span{outline:3px solid var(--oro);outline-offset:3px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .field{display:grid;gap:6px;min-width:0}
-.field label{font:600 14px var(--f-body)}
-.field em{font-weight:400;color:var(--ink-soft)}
-.field input,.field textarea{width:100%;font:16px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;resize:vertical}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--pen);box-shadow:0 0 0 3px color-mix(in srgb,var(--pen) 20%,transparent)}
-.field.bad input,.field.bad textarea{border-color:var(--red)}
-.trap{position:absolute;left:-9999px}
-.form .btn{justify-self:start;cursor:pointer;font-family:var(--f-body)}
-.form-error{color:var(--red);font-size:14px;font-weight:600}
-.form-ok{border:2px dashed var(--red);border-radius:8px;padding:16px 18px}
-.form-ok .hand{font-size:28px}
-.form-ok p{margin-top:4px;font-size:15px}
-@media(max-width:820px){.contact-box{grid-template-columns:1fr;padding:28px 22px}.row2{grid-template-columns:1fr}}
-
-footer{padding-block:30px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-soft)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-
-<header>
-  <nav class="wrap">
-    <a class="logo" href="#inicio"><b>MP</b>Miguel Ángel Pardo</a>
-    <ul class="menu">
-      <li class="hide-sm"><a href="#click">Click Educativo</a></li>
-      <li class="hide-sm"><a href="#atlas">Atlas sonoro</a></li>
-      <li class="hide-sm"><a href="#kenpo">Atlas de Kenpo</a></li>
-      <li class="hide-sm"><a href="#tramante">Tramante</a></li>
-      <li class="hide-sm"><a href="#trayectoria">Trayectoria</a></li>
-      <li><a href="blog/">Blog</a></li>
-      <li class="hide-sm"><a href="#contacto">Contacto</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main id="inicio">
-
-  <!-- PORTADA -->
-  <section class="hero">
-    <div class="margin-line" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="coords"><span>Punta Arenas</span><span>53°09′ S · 70°55′ O</span><span>Profesor desde 2005</span></div>
-      <h1>Enseño a<br><span class="rotor"><span id="rotor-word">programar</span><span class="caret" aria-hidden="true"></span></span></h1>
-      <div class="hero-sub">
-        <div>
-          <p>Soy <strong>Miguel Ángel Pardo Pérez</strong>, profesor de Educación Básica en el fin del mundo. Llevo 20 años entre cuadernos y computadores: enseñé robótica cuando casi nadie lo hacía, y hoy enseño a niños a crear sus propios videojuegos y a docentes a usar la IA con criterio.</p>
-          <div class="cta">
-            <a class="btn btn-solid" href="#click">Ver lo que construyo →</a>
-            <a class="btn btn-ghost" href="#contacto">Escríbeme</a>
-          </div>
-        </div>
-        <div style="position:relative;display:grid">
-          <span class="note note-20"><i>20</i>años en el aula</span>
-          <!-- Para poner tu foto: guárdala como "foto.jpg" en esta carpeta y quita los comentarios de la línea <img> -->
-          <figure class="polaroid">
-            <div class="pic">MP<img src="foto.webp" alt="Miguel Ángel Pardo Pérez ayudando a un estudiante a programar en el computador"></div>
-            <figcaption>el profe Miguel</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DOS LENGUAJES -->
-  <section class="duo">
-    <div class="wrap">
-      <div class="duo-head">
-        <div>
-          <p class="eyebrow">Lo que hago</p>
-          <h2>Palabras y código</h2>
-        </div>
-        <p class="hand" style="font-size:26px">enseño a leer y a programar ✎</p>
-      </div>
-      <div class="duo-grid">
-        <article class="sheet letras">
-          <p class="eyebrow">Lenguaje y Comunicación</p>
-          <h3>Leer, escribir, pensar</h3>
-          <p>Profesor de Lengua y Literatura. Planifico, evalúo y retroalimento para que cada estudiante avance a su ritmo en lectura, escritura y comprensión.</p>
-          <p class="sample">"Había una vez un estudiante que <mark>no le gustaba</mark> leer…"</p>
-          <span class="hand fix">a quien no le gustaba ✓</span>
-        </article>
-        <article class="sheet codigo">
-          <p class="eyebrow">Tecnología educativa</p>
-          <h3>Programar, construir, crear</h3>
-          <p>Enseño programación y robótica a niños desde 2006. También fui docente de informática educativa en INACAP y coordinador de tecnología en escuelas municipales. Hoy aplico la IA en la sala de clases.</p>
-<pre><span class="c">// así pienso cada clase</span>
-<span class="k">if</span> (estudiante.<span class="s">sePierde</span>) {
-  clase.<span class="s">adaptar</span>(estudiante.ritmo);
+.field input,textarea{background:#082034;border:1px solid #d4e7eb93;color:white;border-radius:10px;padding:10px 13px;width:100%;resize:vertical;min-width:0}
+.field.bad :is(input,textarea){border-color:#ff9874}
+.form p{margin-top:0}
+.form .form-error{color:#ffd09e}
+.form button{justify-self:start;border:none}
+footer{font-size:.95rem}
+footer .ancho{padding-block:18px;gap:16px}
+footer a{white-space:nowrap}
+dialog{padding:0;color:var(--tinta);background:var(--papel);border:0;border-radius:20px;overflow:auto;overscroll-behavior:contain;max-height:89vh;max-height:89dvh;width:min(92vw,575px);max-width:none}
+dialog::backdrop{background:#041526c4;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+dialog form{position:sticky;top:0;height:0;z-index:1}
+.cerrar{position:absolute;top:11px;right:11px;width:44px;height:44px;background:var(--noche);color:white;font-size:1.85rem}
+.detalle{padding:clamp(20px,4vw,32px)}
+.detalle h3{font-size:2.18rem;margin:8px 0 16px}
+.detalle h4{margin:15px 0 3px;font-size:1.06rem}
+.detalle p{color:var(--gris)}
+.detalle p+p{margin-top:12px}
+.detalle .boton{margin-top:23px}
+.patron{display:grid;grid-template-columns:31% auto;align-items:center;gap:17px;margin-bottom:14px}
+.patron svg{background:#391828;border-radius:50%;padding:4px;stroke:var(--oro);stroke-width:1.75;fill:none;width:100%}
+.patron h4{margin:0 0 7px}
+#ondas{width:100%;border-radius:11px;background:var(--noche);margin:15px 0 9px;height:90px;display:block}
+@media(min-width:776px){
+ .entrada p{max-width:min(33.7vw,24em)}
+ .dibujo picture::after{background:linear-gradient(0deg,var(--noche),transparent 7%,transparent 98%,#072036bf),linear-gradient(90deg,var(--noche),transparent 18%)}
 }
-<span class="k">return</span> <span class="s">"aprendizaje real"</span>;</pre>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CLICK EDUCATIVO -->
-  <section class="click" id="click">
-    <div class="wrap click-grid">
-      <div>
-        <p class="eyebrow">Mi emprendimiento</p>
-        <h2>Click<br><span>Educativo</span></h2>
-        <p class="lead">Aprender tecnología creando algo propio. Clases en vivo y en grupos pequeños, con un profesor que acompaña cada paso: niños que crean sus propios videojuegos y docentes que usan la inteligencia artificial con criterio.</p>
-        <div class="products">
-          <span>Se aprende haciendo</span><span>En vivo, no videos grabados</span><span>Grupos pequeños</span>
-        </div>
-        <a class="btn" href="https://www.clickeducativo.cl" target="_blank" rel="noopener">Visitar clickeducativo.cl ↗</a>
-      </div>
-      <div class="passes">
-        <article class="pass">
-          <div class="pass-side"><span>8–13</span><small>años</small></div>
-          <div class="pass-body">
-            <p class="pass-for">Para niños y niñas</p>
-            <h3>Crean su propio videojuego en Roblox Studio</h3>
-            <ul>
-              <li>6 clases en vivo de 90 minutos</li>
-              <li>Máximo 8 estudiantes por grupo</li>
-              <li>Terminan con un juego propio, construido y programado por ellos</li>
-            </ul>
-          </div>
-          <span class="stamp">¡pronto!</span>
-        </article>
-        <article class="pass pass-alt">
-          <div class="pass-side"><span>IA</span><small>docentes</small></div>
-          <div class="pass-body">
-            <p class="pass-for">Para profesores y profesoras</p>
-            <h3>Inteligencia artificial en tus clases, con criterio</h3>
-            <ul>
-              <li>Un sábado práctico por Zoom</li>
-              <li>Sales con una planificación y un recurso hechos con IA</li>
-              <li>Todo revisado por ti: la herramienta propone, tú decides</li>
-            </ul>
-          </div>
-          <span class="stamp">¡pronto!</span>
-        </article>
-        <p class="pass-note">Para colegios: Aula Lectora y Campus escolar están en desarrollo. Demostración a pedido.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ATLAS DE MÚSICA -->
-  <section class="atlas" id="atlas">
-    <div class="wrap">
-      <div class="atlas-card">
-        <canvas id="atlas-canvas" aria-hidden="true"></canvas>
-        <div class="atlas-inner">
-          <div>
-            <span class="soon">Música y cultura · en línea</span>
-            <h2>Atlas sonoro</h2>
-          </div>
-          <div>
-            <p>Una línea temporal de los géneros, fichas de artistas, música de 52 países, un disco por semana para 2027 y listas de YouTube Music para escuchar mientras se aprende.</p>
-            <div class="atlas-tags"><span>Línea temporal</span><span>Artistas</span><span>52 países</span><span>Un disco por semana</span></div>
-            <div class="atlas-actions">
-              <a class="btn atlas-btn" href="https://atlas.mapardo.cl/" target="_blank" rel="noopener">Entrar al Atlas ↗</a>
-              <span class="hint">pasa el mouse por las ondas ~</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ATLAS DE KENPO -->
-  <section class="kenpo" id="kenpo">
-    <div class="wrap">
-      <div class="kenpo-card">
-        <div class="kenpo-text">
-          <p class="eyebrow">Artes marciales · en línea</p>
-          <h2>Atlas de Kenpo Karate</h2>
-          <p class="lead">Las técnicas del Kenpo americano con animaciones paso a paso, para recordar y repasar lo que se aprende en el dojo.</p>
-          <ul class="kenpo-list">
-            <li>156 técnicas y 9 formas animadas</li>
-            <li>Mapa y reloj para ver cómo se relacionan</li>
-            <li>Un videojuego por turnos para practicar</li>
-          </ul>
-          <a class="btn kenpo-btn" href="https://kenpo.mapardo.cl/" target="_blank" rel="noopener">Entrar al Atlas de Kenpo ↗</a>
-          <p class="kenpo-note">Gratis, en español e inglés. Es un complemento del entrenamiento formal: no es una academia ni una clase.</p>
-        </div>
-        <div class="kenpo-pic"><img src="kenpo-portada.jpg" alt="Ilustración de dos practicantes de Kenpo Karate, uno de blanco y otro de negro, sobre un reloj dibujado en el suelo" width="1120" height="770" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRAMANTE -->
-  <section class="tramante" id="tramante">
-    <div class="wrap">
-      <div class="tram-card">
-        <div>
-          <p class="eyebrow">Mi estudio · Punta Arenas</p>
-          <img class="tram-logo" src="tramante-logo-v2.webp" alt="Tramante" width="700" height="278" loading="lazy">
-          <p class="tram-tag">Ideas que <em>toman forma.</em></p>
-          <p class="tram-lead">Estudio independiente de desarrollo de software y videojuegos: sitios web para conectar, software para resolver y videojuegos para explorar.</p>
-          <a class="tram-btn" href="https://tramante.mapardo.cl/" target="_blank" rel="noopener">Conocer Tramante ↗</a>
-        </div>
-        <div>
-          <ul class="tram-pillars">
-            <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 8 L24 22 Q32 19 40 22 L54 8 L54 38 Q54 56 32 56 Q10 56 10 38 Z" fill="#25262b"/><path d="M14 15 L22 23 L14 27 Z M50 15 L42 23 L50 27 Z" fill="#c97045"/><text x="32" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#f5efdf">&lt;/&gt;</text></svg><b>Sitios web</b><small>Para profesionales, emprendimientos y organizaciones.</small></li>
-            <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 8 L24 22 Q32 19 40 22 L54 8 L54 38 Q54 56 32 56 Q10 56 10 38 Z" fill="#25262b"/><path d="M14 15 L22 23 L14 27 Z M50 15 L42 23 L50 27 Z" fill="#c97045"/><text x="32" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#f5efdf">{ }</text></svg><b>Software</b><small>Herramientas que nacen de necesidades concretas.</small></li>
-            <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 8 L24 22 Q32 19 40 22 L54 8 L54 38 Q54 56 32 56 Q10 56 10 38 Z" fill="#25262b"/><path d="M14 15 L22 23 L14 27 Z M50 15 L42 23 L50 27 Z" fill="#c97045"/><text x="32" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#f5efdf">▶</text></svg><b>Videojuegos</b><small>Mecánicas, mundos y experiencias para descubrir.</small></li>
-          </ul>
-          <p class="tram-note">Recién dando sus primeros pasos</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRAYECTORIA -->
-  <section class="path" id="trayectoria">
-    <div class="wrap">
-      <p class="eyebrow">Trayectoria</p>
-      <h2>20 años, cuatro etapas</h2>
-      <div class="eras">
-        <div class="era">
-          <span class="yrs">2006–2017</span>
-          <h3>Robótica y código</h3>
-          <ul>
+@media(min-width:1520px){
+ .entrada p{max-width:410px}
+ .marco{max-width:1590px}
+}
+@media(min-width:1591px){.dibujo{mask-image:linear-gradient(to left,transparent,black 2%)}.entrada{width:50%}}
+@media(max-width:1119px){
+ .ancho{width:91%}.cabecera{height:70px}.firma{font-size:1.22rem}
+ .entrada{padding-block:32px}.dibujo{width:69%}.acciones{gap:19px;margin-top:23px}
+ h1{margin:15px 0 19px}.entrada p{font-size:1rem}.boton{padding:11px 19px}
+ .texto{padding:14px 12px 7px}.directo{margin-left:12px}.mas{width:26px;height:26px}
+ .doble{gap:6%}.ficha h3{font-size:1.22rem}
+}
+@media(max-width:959px){
+ .proyectos{grid-template-columns:1fr 1fr;gap:21px}.texto{padding:19px 18px 7px}.directo{margin-left:18px}.ficha h3{font-size:1.55rem}
+ .entrada p{font-size:.98rem}.acciones{gap:14px;font-size:.9rem}
+ .dibujo{align-content:start;top:6%;width:67%}
+ .boton{min-height:46px;padding:11px 17px}.curri{margin-top:14px}
+ .doble{grid-template-columns:1fr 1.2fr}.articulos{gap:5%}
+ .cabecera{height:65px}.menu{width:44px;height:44px;display:grid;align-content:center;justify-content:center;gap:6px}
+ .menu i{display:block;width:23px;height:2px;background:var(--crema)}
+ .menu[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}
+ .menu[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+ nav{position:absolute;top:100%;left:0;right:0;display:none;background:#0b293f;padding:15px 5% 22px;box-shadow:0 19px 28px #07192730}
+ .menu[aria-expanded=true]+nav{display:grid;gap:3px}nav a{padding:7px 8px}.escribir{justify-self:start;margin-top:8px}
+}
+@media(max-width:775px){
+ .ancho{width:90%}
+ .hero .ancho{position:relative}.dibujo{position:relative;width:100%;top:auto}
+ .dibujo picture{mask-image:none;-webkit-mask-image:none}
+ .dibujo picture:after{background:linear-gradient(0deg,var(--noche),transparent 9%)}
+ .entrada{width:100%;padding:15px 0 34px;align-items:center;text-align:center}
+ .ubicacion{font-size:.66rem;gap:10px}.ubicacion:after{content:"";width:35px;height:1px;background:var(--oro)}.ubicacion span{width:35px}.ubicacion span:before{display:none}
+ h1{font-size:clamp(3rem,12.6vw,4.28rem);margin:12px 0 16px;line-height:1.02}
+ .entrada p{font-size:1rem;max-width:29em;text-wrap:balance}.acciones{margin-top:20px;gap:22px}
+ #pausa{top:5px;right:7px}
+ .doble,.articulos{grid-template-columns:1fr;gap:31px}
+ .costa{display:none}.bitacora,.obras{padding-block:36px 42px}
+ .post{gap:10px}.post+.post{border-top:1px solid var(--borde);padding-top:27px}
+ .corte{gap:14px;margin-bottom:22px}.corte h2{font-size:clamp(1.77rem,6vw,2.4rem);gap:10px}
+ .corte a{font-size:.9rem}.doble{padding-block:42px}.doble p{font-size:1rem}
+ .recorrido h2 br{display:none}summary{min-height:68px}summary span{flex:0 0 86px}
+ ul{padding-left:0}.doble h2{font-size:2.45rem}.ficha h3{font-size:1.22rem}
+ .firma svg{width:32px;height:32px}.firma{font-size:1.22rem}
+ .atajos{gap:14px;font-size:.93rem}.corte{flex-wrap:wrap}
+ footer .ancho{font-size:.84rem}.proyectos{gap:16px}
+}
+@media(max-width:575px){
+ .proyectos,.row2{grid-template-columns:1fr}.proyectos{gap:23px}
+ .texto{padding:18px 20px 5px}.directo{margin-left:20px}
+ .ficha h3{font-size:1.55rem}.mas{width:32px;height:32px}
+ .cabecera{height:60px}.entrada{padding-bottom:30px}
+ .articulos{gap:22px}.atajos{gap:0 19px}.patron{grid-template-columns:1fr}
+ .patron svg{width:128px;margin:auto}
+ .bitacora .corte>span{display:none}.bitacora .corte{justify-content:space-between;gap:5px}
+ .bitacora .corte h2{font-size:clamp(1.43rem,6.7vw,1.88rem)}
+ .bitacora .corte a{font-size:.86rem}
+ .firma{font-size:clamp(.93rem,4.97vw,1.2rem);gap:8px}.firma svg{width:29px;height:29px}
+ .doble h2{font-size:clamp(2rem,8.6vw,2.35rem)}.acciones{justify-content:center}
+}
+@media(max-width:355px){.acciones{gap:13px;font-size:.85rem}.boton{gap:7px;padding:11px 14px}.entrada p{font-size:.95rem}.firma{font-size:4.92vw;gap:6px}.firma svg{width:25px;height:25px}}
+@media(hover:hover){
+ nav a:hover,.segundo:hover,footer a:hover{color:var(--oro);text-decoration:underline;text-underline-offset:6px}
+ .boton:hover{background:#ffd58c}
+ .abrir:hover .mas{background:var(--tinta);color:var(--crema);border-color:transparent}
+ .directo:hover,.curriculum:hover,.atajos a:hover,.corte a:hover,.post:hover h3{text-decoration:underline;text-underline-offset:4px}
+ summary:hover{color:var(--oro)}
+}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .ficha,.boton,.cerrar{transition:transform .15s ease-out,box-shadow .15s ease-out}
+ .boton:active,.cerrar:active{transform:scale(.96)}
+ .dibujo picture:before{content:"";position:absolute;z-index:1;inset:27% auto auto 28.7%;width:5.25%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff7ccaf,#ffbb3155 30%,transparent 69%);animation:brillo 4s ease-in-out infinite}
+ .cursor{animation:parpadeo 1s steps(1) infinite}
+ .quieto .cursor,.quieto .dibujo picture:before{animation:none}
+ @keyframes parpadeo{50%{opacity:0}}
+ @keyframes brillo{0%,100%{opacity:.19}55%{opacity:1}}
+ @media(hover:hover){.ficha:hover{transform:translateY(-4px);box-shadow:0 10px 24px -8px #4427093b,0 0 0 1px #773a073d}}
+}
+@media(prefers-reduced-motion:reduce){a:active,button:active{opacity:.76}}
+@media(min-width:960px) and (max-width:1080px){nav{gap:1.9vw;font-size:.92rem}.firma{font-size:1.16rem}.escribir{padding-inline:15px}}
+</style></head>
+<body id="inicio">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol viewBox="0 0 32 32" id="astro"><path d="M16 0l2.3 10.6 8-5-5 8.1L32 16l-10.7 2.3 5 8.1-8-5L16 32l-2.3-10.6-8 5 5-8.1L0 16l10.7-2.3-5-8.1 8 5Z" fill="currentColor"/></symbol>
+<symbol viewBox="0 0 42 42" id="brujula"><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="21" cy="21" r="16"/><path d="M8 8l26 26M8 34 34 8"/></g><path fill="currentColor" d="m21 0 4 17 17 4-17 4-4 17-4-17-17-4 17-4Z"/><circle cx="21" cy="21" r="2" fill="#082035"/></symbol>
+</defs></svg>
+<header><div class="ancho cabecera">
+<a class="firma" href="#inicio"><svg aria-hidden="true"><use href="#brujula"/></svg>Miguel Ángel Pardo Pérez</a>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><i></i><i></i></button>
+<nav id="nav" aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a href="#blog">Blog</a><a href="https://mapardo.cl/enlaces/">Mis enlaces ↗</a><a class="escribir" href="#contacto">Escríbeme <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a></nav>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="titulo">
+<div class="marco"><div class="dibujo">
+<picture><source media="(max-width:600px)" srcset="inicio/movil.webp"><img fetchpriority="high" width="1670" height="941" src="inicio/portada.webp" alt="Miguel Ángel Pardo Pérez trabaja frente al estrecho de Magallanes. Tiene un adhesivo de Click Educativo en su computador. Sobre la mesa hay tres libros, sus audífonos y un mando de Super Nintendo."></picture>
+</div>
+<div class="ancho">
+<div class="entrada">
+<div class="ubicacion"><span aria-hidden="true"></span>Punta Arenas, Chile</div>
+<h1 id="titulo" aria-label="Enseño a programar, leer, escribir, crear y pensar."><span aria-hidden="true">Enseño a<br><em><span id="rotor-word">programar</span><i class="cursor"></i></em></span></h1>
+<p>Soy <strong>Miguel Ángel Pardo Pérez</strong>. Hago clases de Lenguaje, programo videojuegos y, cuando algo me intriga, suelo terminar haciendo un atlas.</p>
+<div class="acciones"><a class="boton" href="#proyectos">Ver mis proyectos <span aria-hidden="true">↓</span></a><a class="segundo" href="#trayectoria">Mi historia <span aria-hidden="true">→</span></a></div>
+</div></div>
+<button id="pausa" hidden title="Pausar la animación" aria-label="Pausar la animación"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5 3h3.3v14H5zm7 0h3.3v14H12z"/></svg></button>
+</div></section>
+<section class="ancho obras" id="proyectos">
+<div class="corte"><h2><svg aria-hidden="true"><use href="#astro"/></svg>Lo que me mueve</h2><span></span></div>
+<div class="proyectos"><article class="ficha" id="click">
+      <a class="abrir" href="https://www.clickeducativo.cl/" data-id="click" aria-haspopup="dialog">
+      <img src="inicio/click.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Click Educativo<span class="mas" aria-hidden="true">+</span></h3><p>Programar un videojuego desde cero o llevar la IA a una clase.</p></div></a>
+      <a class="directo" href="https://www.clickeducativo.cl/" aria-label="Ir al sitio de Click Educativo">Ir al sitio <span aria-hidden="true">↗</span></a>
+    </article><article class="ficha" id="atlas">
+      <a class="abrir" href="https://atlas.mapardo.cl/" data-id="atlas" aria-haspopup="dialog">
+      <img src="inicio/atlas.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Atlas sonoro<span class="mas" aria-hidden="true">+</span></h3><p>De una canción a otra, voy descubriendo cómo se conectan los géneros.</p></div></a>
+      <a class="directo" href="https://atlas.mapardo.cl/" aria-label="Ir al sitio de Atlas sonoro">Ir al sitio <span aria-hidden="true">↗</span></a>
+    </article><article class="ficha" id="kenpo">
+      <a class="abrir" href="https://kenpo.mapardo.cl/" data-id="kenpo" aria-haspopup="dialog">
+      <img src="inicio/kenpo.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Atlas de Kenpo<span class="mas" aria-hidden="true">+</span></h3><p>Un mapa para repasar lo que aprendo en el dojo, técnica por técnica.</p></div></a>
+      <a class="directo" href="https://kenpo.mapardo.cl/" aria-label="Ir al sitio de Atlas de Kenpo">Ir al sitio <span aria-hidden="true">↗</span></a>
+    </article><article class="ficha" id="tramante">
+      <a class="abrir" href="https://tramante.mapardo.cl/" data-id="tramante" aria-haspopup="dialog">
+      <img src="inicio/tramante.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Tramante<span class="mas" aria-hidden="true">+</span></h3><p>Mi estudio de diseño web, aplicaciones y videojuegos en la Patagonia.</p></div></a>
+      <a class="directo" href="https://tramante.mapardo.cl/" aria-label="Ir al sitio de Tramante">Ir al sitio <span aria-hidden="true">↗</span></a>
+    </article></div>
+</section>
+<section class="recorrido" id="trayectoria"><div class="ancho doble">
+<div><small>Trayectoria</small><h2>Entre palabras<br> <em>y código</em></h2>
+<p>En 2006 empecé a enseñar programación y robótica. Hoy, en una clase de Lenguaje, también puedo invitar a mi curso a resolver una misión. Para eso hay que leer, contrastar pistas y explicar cómo se llegó a una respuesta.</p>
+<figure><img src="foto.webp" loading="lazy" width="640" height="410" alt="Miguel Ángel ayudando a un estudiante a programar frente al computador."></figure></div>
+<div class="etapas"><details name="trayecto" open><summary><span>2006–2017</span>Robótica y código</summary><ul>
             <li><b>The British School</b>Programación y robótica educativa</li>
             <li><b>INACAP</b>Docente de informática educativa</li>
             <li><b>CORMUPA</b>Docente y coordinador de tecnología en escuelas municipales</li>
-          </ul>
-        </div>
-        <div class="era">
-          <span class="yrs">2017–2023</span>
-          <h3>Acompañar</h3>
-          <ul>
+          </ul></details><details name="trayecto" ><summary><span>2017–2023</span>Acompañar</summary><ul>
             <li><b>Mejor Niñez · RFAT</b>Tutor de niños, niñas y adolescentes</li>
             <li><b>INJUV / PNUD</b>Relator de Office para jóvenes</li>
             <li><b>INSAFA</b>Encargado de clases híbridas en pandemia</li>
-          </ul>
-        </div>
-        <div class="era">
-          <span class="yrs">2024–2026</span>
-          <h3>De vuelta al aula</h3>
-          <ul>
+          </ul></details><details name="trayecto" ><summary><span>2024–2026</span>De vuelta al aula</summary><ul>
             <li><b>Green Hill College</b>Profesor de Lenguaje, Historia y Desarrollo Personal</li>
             <li><b>Reinserción Social Juvenil</b>Tutor profesional</li>
             <li><b>Escuela República de Croacia</b>Profesor de Lengua y Literatura</li>
-          </ul>
-        </div>
-        <div class="era">
-          <span class="yrs">Hoy</span>
-          <h3>Construir</h3>
-          <ul>
+          </ul></details><details name="trayecto" ><summary><span>Hoy</span>Construir</summary><ul>
             <li><b>Click Educativo</b>Roblox Studio para niños e IA para docentes</li>
             <li><b>Atlas sonoro</b>Música y cultura del mundo</li>
             <li><b>Atlas de Kenpo Karate</b>Técnicas animadas y un videojuego</li>
             <li><b>Tramante</b>Estudio de software y videojuegos</li>
-          </ul>
-        </div>
-      </div>
-      <div class="skills">
-        <span>Planificación y evaluación</span><span>Retroalimentación formativa</span><span>Robótica educativa</span><span>IA generativa en educación</span><span>Google Workspace</span><span>Canva</span><span>Aulas virtuales</span><span>Trabajo interdisciplinario</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- BLOG: al publicar un artículo nuevo, cambiar aquí el más reciente -->
-  <section class="blog" id="blog">
-    <div class="wrap">
-      <div class="blog-top">
-        <div><p class="eyebrow">Blog</p><h2>Apuntes de profe</h2></div>
-        <a href="blog/">Ver todos los artículos →</a>
-      </div>
-      <a class="blog-post" href="blog/clases-gamificadas-con-ia.html">
-        <p class="mono">16 de diciembre de 2026</p>
-        <h3>Cómo hago clases gamificadas de Lenguaje con IA y pizarra interactiva</h3>
-        <p>Cómo preparo con IA clases de Lenguaje para la pizarra interactiva: la historia, las reglas, lo que falló y el prompt que usaría hoy.</p>
-        <span class="more">Leer el artículo →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section class="contact" id="contacto">
-    <div class="wrap">
-      <div class="contact-box">
-        <div class="contact-left">
-          <p class="eyebrow">Contacto</p>
-          <h2>¿Conversamos?</h2>
-          <p>Si tienes un colegio, un proyecto o una idea donde pueda aportar, déjame tus datos en el formulario. Leo cada mensaje y respondo personalmente.</p>
-        <div class="links">
-          <a href="https://www.clickeducativo.cl" target="_blank" rel="noopener"><span>clickeducativo.cl</span><small>visitar ↗</small></a>
-          <a href="cv.pdf" target="_blank" rel="noopener"><span>Mi currículum</span><small>PDF ↗</small></a>
-        </div>
-        </div>
-
-        <!-- Formulario: se envía con FormSubmit (código secreto en FORM_ENDPOINT, más abajo), que reenvía cada mensaje al correo personal sin mostrarlo en la página. -->
-        <form class="form" id="contact-form" novalidate>
+          </ul></details><a class="curriculum" href="https://mapardo.cl/cv.pdf">Ver mi currículum en PDF ↗</a></div></div></section>
+<section class="ancho bitacora" id="blog">
+<div class="corte"><h2><svg aria-hidden="true"><use href="#astro"/></svg>Apuntes de profe</h2><span></span><a href="https://mapardo.cl/blog/">Ir al blog ↗</a></div>
+<div class="articulos"><a class="post" href="https://mapardo.cl/blog/clases-gamificadas-con-ia.html"><small>16 DIC 2026 · 5 min de lectura</small><h3>Cómo hago clases gamificadas de Lenguaje con IA y pizarra interactiva</h3><p>Cómo preparo con IA clases de Lenguaje para la pizarra interactiva: la historia, las reglas, lo que falló y el prompt que usaría hoy.</p><span>Leer artículo ⟶</span></a><a class="post" href="https://mapardo.cl/blog/planificacion-anual-con-ia.html"><small>16 DIC 2026 · 4 min de lectura</small><h3>Planifiqué un año completo de Lenguaje con IA, de 5.º a 8.º básico. Necesité nueve versiones</h3><p>Cómo preparé con IA la planificación anual de Lenguaje de cuatro cursos: el proceso, los errores que aparecieron y el prompt que usaría hoy.</p><span>Leer artículo ⟶</span></a></div></section>
+<section id="contacto"><div class="ancho doble">
+<div><small>Contacto</small><h2>¿Conversamos?</h2>
+<p>Si tienes una idea para tu colegio, quieres tomar una clase o te interesa crear algo en conjunto, escríbeme. Yo leo y respondo los mensajes.</p>
+<div class="atajos"><a href="https://www.clickeducativo.cl/">Click Educativo ↗</a><a href="https://mapardo.cl/enlaces/">Todos mis enlaces ↗</a></div>
+<svg class="costa" viewBox="0 0 440 122" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none" aria-hidden="true">
+<path d="M1 93l55-27 19 8 43-35 48 37 52-20 20 9 60-37 76 58 48-19 18 13M97 56l21-17 24 19-19-7-7 6-4-6-15 5zm175-12 26-16 24 18-22-9-6 6-5-5-17 6Z" opacity=".55"/>
+<path d="M1 92q33-7 62 0t62 0 62 0 62 0 62 0 62 0 65-3M56 104q21-4 42 0t42 0 42 0m110 3q16-4 40 0t38 0M160 119q24-6 55 0t61 0"/>
+<path fill="#092135" d="M202 93l5-59h19l6 59Zm3-60V20h24v13Zm-2-13 14-10 14 10Z"/><path d="M206 48h21m-22 10h23m-24 12h25m-26 10h27M217 10V3m-17 31h34m-17-12v10m21-7L371 4m-133 25 74-2M29 27q6-4 13 3 4-9 12-9M66 13q7-3 12 3 3-6 10-6"/></svg>
+</div><form class="form" id="contact-form" method="post" novalidate>
           <fieldset class="topics">
             <legend>¿Sobre qué quieres hablar?</legend>
             <label><input type="radio" name="motivo" value="Clases" checked><span>Clases</span></label>
@@ -579,46 +321,111 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div class="field"><label for="f-inst">Institución <em>(opcional)</em></label><input id="f-inst" name="institucion" type="text" autocomplete="organization"></div>
           <div class="field"><label for="f-msg">Cuéntame qué necesitas</label><textarea id="f-msg" name="mensaje" rows="4" required></textarea></div>
           <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="form-error" id="form-error" hidden>Completa tu nombre, un correo válido y tu mensaje.</p>
-          <button class="btn btn-solid" type="submit">Enviar mensaje →</button>
-          <div class="form-ok" id="form-ok" hidden>
+          <p class="form-error" id="form-error" role="alert" hidden>Completa tu nombre, un correo válido y tu mensaje.</p>
+          <button class="boton" type="submit">Enviar mensaje →</button>
+          <div class="form-ok" id="form-ok" role="status" hidden>
             <span class="hand">¡Recibido! ✓</span>
             <p>Tu mensaje me llegó. Te respondo personalmente lo antes posible.</p>
           </div>
-        </form>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap"><span>© 2026 Miguel Ángel Pardo Pérez</span><span class="mono">Punta Arenas · Chile</span></div>
-</footer>
-
-<script>
-(function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Palabra que se escribe y se borra */
-  var words = ['programar','leer','escribir','crear','pensar'];
-  var el = document.getElementById('rotor-word');
-  if(!reduce){
-    var w = 0, i = words[0].length, del = true;
-    setTimeout(function tick(){
-      var word = words[w];
-      if(del){ i--; if(i===0){ del=false; w=(w+1)%words.length; } }
-      else { i++; if(i===words[w].length){ del=true; el.textContent=words[w]; return setTimeout(tick,1800); } }
-      el.textContent = words[w].slice(0,i) || '​';
-      setTimeout(tick, del ? 55 : 95);
-    }, 1800);
+        </form></div></section></main>
+<footer><div class="ancho"><span>© 2026 Miguel Ángel Pardo Pérez</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+<dialog id="d-click" aria-labelledby="t-click"><form method="dialog"><button class="cerrar" aria-label="Cerrar" autofocus>×</button></form>
+      <img src="inicio/click.webp" width="760" height="504" alt="Cody saluda entre plataformas flotantes y monedas doradas." loading="lazy"><div class="detalle"><small>Programación e IA</small><h3 id="t-click">Click Educativo</h3><p>Enseño en vivo y en grupos pequeños. La idea es salir de cada encuentro con algo que ya funciona.</p>
+<h4>Para niños y niñas de 8 a 13 años</h4><p>En seis clases de 90 minutos, cada participante diseña y programa su propio videojuego en Roblox Studio. Trabajo con hasta ocho estudiantes por grupo.</p>
+<h4>Para docentes</h4><p>En un taller práctico por Zoom preparamos una planificación y un recurso con IA. Los revisamos juntos antes de usarlos en el aula.</p>
+<p>Para colegios, Aula Lectora y Campus escolar están en desarrollo. Puedes solicitar una demostración.</p>
+      <a class="boton" href="https://www.clickeducativo.cl/">Visitar Click Educativo ↗</a></div></dialog><dialog id="d-atlas" aria-labelledby="t-atlas"><form method="dialog"><button class="cerrar" aria-label="Cerrar" autofocus>×</button></form>
+      <img src="inicio/atlas.webp" width="760" height="504" alt="Tornamesa junto al mar bajo el sol de la tarde." loading="lazy"><div class="detalle"><small>Música y cultura</small><h3 id="t-atlas">Atlas sonoro</h3><p>Me pasaba algo curioso. Podía escuchar un disco entero sin saber explicar qué me había atrapado. Empecé a seguir la pista de los artistas que me gustan y a ordenar lo que iba descubriendo.</p><canvas id="ondas" width="560" height="108" aria-label="Ondas que reaccionan al puntero o al tacto"></canvas><p>El atlas reúne una línea de tiempo, fichas de artistas, música de 52 países y listas para escuchar. Para 2027 me propuse recorrer un disco por semana.</p>
+      <a class="boton" href="https://atlas.mapardo.cl/">Visitar Atlas sonoro ↗</a></div></dialog><dialog id="d-kenpo" aria-labelledby="t-kenpo"><form method="dialog"><button class="cerrar" aria-label="Cerrar" autofocus>×</button></form>
+      <img src="inicio/kenpo.webp" width="760" height="504" alt="Practicante de Kenpo con uniforme negro ante un tigre y un dragón." loading="lazy"><div class="detalle"><small>Artes marciales</small><h3 id="t-kenpo">Atlas de Kenpo</h3><div class="patron"><svg id="patron" viewBox="0 0 220 220" role="img" aria-label="Patrón universal de Kenpo"></svg><div><h4>El patrón universal</h4><p>Repasar con un mapa me ayuda a reconocer las direcciones y los movimientos que comparten distintas técnicas.</p></div></div>
+<p>Organicé 156 técnicas en 18 familias. Puedes explorar el reloj, ver nueve formas animadas y practicar con un juego por turnos.</p><p>Es un complemento para el entrenamiento en el dojo, gratuito y disponible en español e inglés.</p>
+      <a class="boton" href="https://kenpo.mapardo.cl/">Visitar Atlas de Kenpo ↗</a></div></dialog><dialog id="d-tramante" aria-labelledby="t-tramante"><form method="dialog"><button class="cerrar" aria-label="Cerrar" autofocus>×</button></form>
+      <img src="inicio/tramante.webp" width="760" height="504" alt="El gato negro de Tramante junto a un computador y una lámpara." loading="lazy"><div class="detalle"><small>Diseño y desarrollo</small><h3 id="t-tramante">Tramante</h3><p>Varias de mis aplicaciones empezaron por algo que quería resolver para mí. Una de ellas nació al buscar cómo ajustar el sonido de mis audífonos.</p><h4>Sitios web</h4><p>Para profesionales, emprendimientos y organizaciones que quieren mostrar lo que hacen.</p><h4>Software y videojuegos</h4><p>Desarrollo herramientas para tareas cotidianas y juegos para explorar nuevas ideas.</p>
+      <a class="boton" href="https://tramante.mapardo.cl/">Visitar Tramante ↗</a></div></dialog><script>(()=>{
+const $=s=>document.querySelector(s);
+const menu=$('.menu');
+function toggleMenu(open){
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+}
+menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',e=>{if(!menu.contains(e.target)) toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}});
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+const words=['programar','leer','escribir','crear','pensar'];
+const word=$('#rotor-word'),pause=$('#pausa');
+let w=0,i=words[0].length,del=true,timer,paused=media.matches;
+function tick(){
+  if (paused || document.hidden) return;
+  i+=del?-1:1;
+  word.textContent=words[w].slice(0,i)||'\u200b';
+  if(!i){del=false; w=(w+1)%words.length}
+  else if(i===words[w].length){del=true;timer=setTimeout(tick,1800);return}
+  timer=setTimeout(tick,del?55:95);
+}
+function run(stop){
+  clearTimeout(timer);paused=stop;
+  if (paused) {
+   if(del && i<words[w].length*.5) w=(w+1)%words.length;
+   word.textContent=words[w];del=true;i=words[w].length
   }
-
-  /* El sitio tiene un solo modo (cuaderno). Se borra la elección antigua que guardaban algunas visitas. */
-  try{ localStorage.removeItem('tema'); }catch(e){}
-
-  /* Formulario de contacto: FormSubmit reenvía cada mensaje al correo personal.
-     FORM_ENDPOINT usa el código secreto de FormSubmit, nunca el correo. */
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/5c151bd8d40243c734d809d1bd3f49e9';
+  document.body.classList.toggle('quieto',paused);
+  pause.title=paused?'Reanudar la animación':'Pausar la animación';
+  pause.setAttribute('aria-label',pause.title);
+  pause.querySelector('path').setAttribute('d',paused?'M5 2l13 8L5 18Z':'M5 3h3.3v14H5zm7 0h3.3v14H12z');
+  if(!paused) timer=setTimeout(tick,1800)
+}
+pause.hidden=false; pause.onclick=()=>run(!paused);
+run(paused);
+media.addEventListener?.('change',()=>run(media.matches));
+document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if(!document.hidden&&!paused) timer=setTimeout(tick,del&&i===words[w].length?1800:95)});
+const vec=g=>[Math.sin(g*Math.PI/180),-Math.cos(g*Math.PI/180)];
+function el(g,name,attr){
+  const element=document.createElementNS('http://www.w3.org/2000/svg',name);
+  Object.entries(attr).forEach(([key,value])=>element.setAttribute(key,value));
+  g.append(element);return element
+}
+function patron(g,cx,cy,R){
+ const P=(a,r)=>{const[x,y]=vec(a);return[(cx+x*r*R).toFixed(1),(cy+y*r*R).toFixed(1)]},poly=(r,o,n)=>[...Array(n)].map((_,i)=>P(o+i*360/n,r).join()).join(' ');
+ for(const r of[1,.8])el(g,'circle',{class:'pat',cx,cy,r:r*R});el(g,'polygon',{class:'pat',points:poly(1,0,8)});el(g,'polygon',{class:'pat',points:poly(.566,0,4)});
+ for(let i=0;i<4;i++){const[a,b]=[P(i*45,1),P(i*45+180,1)];el(g,'line',{class:'pat',x1:a[0],y1:a[1],x2:b[0],y2:b[1]});const c=P(45+i*90,.4);el(g,'circle',{class:'pat',cx:c[0],cy:c[1],r:.4*R})}
+ const luz={};for(const[k,a]of[['v',0],['d1',45],['h',90],['d2',135]]){const p=P(a,1),q=P(a+180,1);luz[k]=el(g,'line',{class:'luz',x1:p[0],y1:p[1],x2:q[0],y2:q[1]})}return luz}
+patron($('#patron'),110,110,104);
+const wave=$('#ondas'),pen=wave.getContext('2d');
+let raf,near=null;
+function draw(t){
+  const width=wave.clientWidth,height=wave.clientHeight;
+  if(!width)return;
+  wave.width=2*width; wave.height=2*height;pen.scale(2,2);
+  ['#ffad71','#ffda8c','#e77862','#66c5c6','#fff1ca'].forEach((color,j)=>{
+    pen.beginPath();pen.lineWidth=1.6;pen.strokeStyle=color;
+    for(let x=0;x<=width;x+=2){
+      const amp=9+j+(near===null?0:Math.max(0,1-Math.abs(x-near)/96)*18);
+      const y=height/2+(j-2)*6+Math.sin(x/29+t*.0014+j)*amp*Math.sin(x/79-j);
+      if(!x)pen.moveTo(x,y);else pen.lineTo(x,y)
+    }
+    pen.stroke()
+  });
+  if(!paused&&!media.matches&&wave.closest('dialog').open)raf=requestAnimationFrame(draw)
+}
+wave.onpointermove=e=>{near=e.clientX-wave.getBoundingClientRect().left};
+wave.onpointerleave=()=>near=null;
+document.querySelectorAll('.abrir').forEach(a=>{
+ const d=$('#d-'+a.dataset.id);
+ if(!d.showModal)return;
+ a.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();d.showModal();d.scrollTop=0;
+   if(d.contains(wave))draw(0)
+ });
+ d.addEventListener('close',()=>cancelAnimationFrame(raf));
+ d.addEventListener('click',e=>{
+   if(e.target!==d)return;
+   const b=d.getBoundingClientRect();
+   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()
+ })
+});
+var FORM_ENDPOINT = 'https://formsubmit.co/ajax/5c151bd8d40243c734d809d1bd3f49e9';
   var form = document.getElementById('contact-form');
   var sendBtn = form.querySelector('button[type=submit]');
   var errBox = document.getElementById('form-error');
@@ -626,6 +433,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if(sending) return;
+    document.getElementById('form-ok').hidden = true;
+    sendBtn.textContent='Enviar mensaje →';
     var ok = true;
     ['f-nombre','f-correo','f-msg'].forEach(function(id){
       var f = document.getElementById(id), good = f.value.trim() !== '' && f.checkValidity();
@@ -636,6 +445,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     if(!ok) return;
     if(form.elements._gotcha.value){ return; } /* robot: no enviar */
 
+    if (location.protocol === 'file:') {
+      errBox.textContent='Esta es una vista previa. Para enviar el mensaje, usa el formulario de mapardo.cl.';
+      errBox.hidden=false; return;
+    }
     var d = new FormData(form);
     var payload = {
       _subject: 'Nuevo mensaje desde mapardo.cl: ' + d.get('motivo'),
@@ -654,7 +467,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       .then(function(){
         document.getElementById('form-ok').hidden = false;
         sendBtn.textContent = 'Enviado ✓';
-        form.reset();
+        form.reset(); sendBtn.disabled=false;
       })
       .catch(function(){
         errBox.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos.';
@@ -663,33 +476,5 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       })
       .finally(function(){ sending = false; });
   });
-
-  /* Atlas: ondas sonoras que reaccionan al mouse */
-  var cv = document.getElementById('atlas-canvas'), ctx = cv.getContext('2d');
-  var mx = -1, my = -1, t = 0, W, H, dpr = Math.min(window.devicePixelRatio||1, 2);
-  var colors = ['#ffd27a','#ff8fab','#9d8cff','#6fd6ff','#7dffb0'];
-  function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    for(var l=0;l<5;l++){
-      ctx.beginPath();
-      var base = H*0.18 + l*H*0.11;
-      for(var x=0;x<=W;x+=4){
-        var near = mx<0 ? 0 : Math.max(0, 1 - Math.hypot(x-mx, base-my)/220);
-        var amp = 10 + l*3 + near*48;
-        var y = base + Math.sin(x*0.012 + t*(0.8+l*0.25) + l) * amp * Math.sin(x*0.003 + l);
-        x===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
-      }
-      ctx.strokeStyle = colors[l]; ctx.globalAlpha = 0.75; ctx.lineWidth = 2; ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }
-  function loop(){ t += 0.02; draw(); requestAnimationFrame(loop); }
-  size(); window.addEventListener('resize', size);
-  cv.parentElement.addEventListener('pointermove', function(e){ var r=cv.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top; });
-  cv.parentElement.addEventListener('pointerleave', function(){ mx=my=-1; });
-  reduce ? draw() : loop();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
