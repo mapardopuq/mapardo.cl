@@ -102,7 +102,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <h2>No todas las consolas guardan igual</h2>
 <p style="margin-bottom:24px">Lo que sirve en todas: el guardado del propio juego.</p>
 <div class="three">
-<div><h3>Casi todas</h3><p>Super Nintendo, NES, Game Boy, Mega Drive, Nintendo 64, PlayStation 1, Dreamcast, arcade y las demás que no aparecen aquí.</p><dl><dt>Guardado rápido</dt><dd><span class="key">SELECT</span> + <span class="key">R1</span></dd><dt>Cargar</dt><dd><span class="key">SELECT</span> + <span class="key">L1</span></dd><dt>Salir</dt><dd><span class="key">SELECT</span> + <span class="key">START</span> dos veces</dd></dl></div>
+<div><h3>Casi todas</h3><p>Super Nintendo, NES, Game Boy, Mega Drive, Nintendo 64, PlayStation 1, Dreamcast, arcade y las demás que no aparecen aquí.</p><p>Si <span class="key">SELECT</span> + <span class="key">R1</span> no responde, abre el menú con <span class="key">SELECT</span> + <span class="key">X</span> y elige guardar estado. Ahí también está cargar.</p><p>Nintendo 64 con «mupen64plussa»: estos atajos no sirven. Guarda dentro del juego y sal con <span class="key">L2</span> + <span class="key">SELECT</span> + <span class="key">START</span>.</p><dl><dt>Guardado rápido</dt><dd><span class="key">SELECT</span> + <span class="key">R1</span></dd><dt>Cargar</dt><dd><span class="key">SELECT</span> + <span class="key">L1</span></dd><dt>Salir</dt><dd><span class="key">SELECT</span> + <span class="key">START</span> dos veces</dd></dl></div>
 <div><h3>PSP</h3><p>Usa otro programa, con su propio menú.</p><dl><dt>Abrir el menú</dt><dd>Hunde la palanca derecha <span class="key">R3</span></dd><dt>Guardado rápido y cargar</dt><dd>Dentro de ese menú</dd><dt>Salir</dt><dd><span class="key">L2</span> + <span class="key">SELECT</span> + <span class="key">START</span>, los tres juntos</dd></dl></div>
 <div><h3>Nintendo DS</h3><p>También tiene su propio menú. Las dos pantallas se ven en una.</p><dl><dt>Abrir el menú</dt><dd>Hunde la palanca izquierda <span class="key">L3</span></dd><dt>Mover el lápiz</dt><dd>Palanca derecha. Para tocar, húndela <span class="key">R3</span></dd><dt>Cambiar de pantalla</dt><dd><span class="key">L2</span> las intercambia, <span class="key">R2</span> cambia cómo se ven</dd><dt>Salir</dt><dd>En el menú, «Exit DraStic». O <span class="key">L2</span> + <span class="key">SELECT</span> + <span class="key">START</span>, los tres juntos</dd></dl></div>
 </div>
@@ -164,7 +164,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>{
 const $=i=>document.getElementById(i);
 const acts=[
-['Guardado rápido',['SELECT','R1'],'SELECT + R1','Mantén SELECT y pulsa R1.'],
+['Guardado rápido',['SELECT','R1'],'SELECT + R1','Mantén SELECT y pulsa R1. Si no responde, SELECT + X abre un menú para guardar.'],
 ['Cargar lo guardado',['SELECT','L1'],'SELECT + L1','Mantén SELECT y pulsa L1. Vuelves al último guardado rápido.'],
 ['Salir del juego',['SELECT','START'],'SELECT + START x2','Guarda antes. Mantén SELECT y pulsa START dos veces. En PSP y Nintendo DS es distinto.'],
 ['PSP: abrir menú',['R3'],'Hundir R3','Hunde la palanca derecha, como un botón. Ahí puedes guardar, cargar y salir.'],
