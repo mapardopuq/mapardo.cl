@@ -1,12 +1,7 @@
-<!doctype html>
-<html lang="es-CL">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Miguel Ángel Pardo Pérez · Enlaces</title>
+<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><title>Miguel Ángel Pardo Pérez · Enlaces</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#072036">
+
   <meta name="description" content="Música, videojuegos, Kenpo, un libro y mis clases. Conoce lo que hago y lo que voy aprendiendo desde Punta Arenas.">
   <link rel="canonical" href="https://mapardo.cl/enlaces/">
-  <meta name="theme-color" content="#092135">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CL">
   <meta property="og:title" content="Miguel Ángel Pardo Pérez · Enlaces">
@@ -18,331 +13,44 @@
   <meta property="og:image:alt" content="Miguel Ángel Pardo Pérez frente al estrecho de Magallanes, en una ilustración al atardecer.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23092135'/%3E%3Cpath fill='%23ffbf56' d='M16 1Q17 15 31 16Q17 17 16 31Q15 17 1 16Q15 15 16 1'/%3E%3C/svg%3E">
-  <script>
-    try {
-      const saved = localStorage.getItem('mapardo-enlaces-tema');
-      if (saved === 'noche' || saved === 'dia') document.documentElement.dataset.tema = saved;
-    } catch {}
-  </script>
-  <style>
-@font-face{font-family:"DM Sans";font-weight:100 900;font-display:swap;src:url("assets/dm-sans.woff2") format("woff2")}
-@font-face{font-family:Fraunces;font-weight:100 900;font-display:swap;src:url("assets/fraunces.woff2") format("woff2")}
-@font-face{font-family:Fraunces;font-weight:100 900;font-style:italic;font-display:swap;src:url("assets/fraunces-i.woff2") format("woff2")}
-:root{
-  color-scheme:light;
-  --tinta:#0a273a; --texto:#425666; --papel:#faf4e9; --ficha:#fffdf8;
-  --oro:#ffbf58; --noche:#092135; --marfil:#fff4dc;
-  --detalle:#c45a2b; --regla:#dccdb9; --aro:#e2dacb;
-  --sombra:0 1px 2px #5335150a,0 5px 13px -6px #53351520,0 0 0 1px #64431614;
-  --foco:#007076; --serif:Fraunces,Georgia,serif;
-}
-:root[data-tema=noche]{
-  color-scheme:dark;
-  --tinta:#fff6df; --texto:#c1d2dc; --papel:#101d2a; --ficha:#1a2e40;
-  --detalle:#ffb95e; --regla:#425362; --aro:#51616e;
-  --sombra:0 1px 3px #03102020,0 0 0 1px #ffffff17;
-  --foco:#ffbf58;
-}
+<style>
+@font-face{font-family:Fraunces;src:url(assets/fraunces.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:DM;src:url(assets/dm-sans.woff2);font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
-body,h1,h2,p{margin:0}
-body{background:var(--papel);color:var(--tinta);font:500 1rem/1.45 "DM Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body::before{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;opacity:.046;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
-a,button{color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-a{text-decoration:none}
-button{cursor:pointer;border:1px solid transparent;background:none;padding:0;font:inherit}
-svg{display:block;flex:none}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--foco);outline-offset:4px}
-.herramientas button[hidden]{display:none}
-.perfil{--foco:#fff;display:flex;flex-direction:column;isolation:isolate;position:relative;color:var(--marfil);background:var(--noche);text-align:center}
-.portada{position:relative;z-index:-1;width:100%;margin-inline:auto;max-width:640px}
-picture,.retrato{display:block;width:100%;height:auto}
-.portada::after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(180deg,transparent 62%,#09213544 74%,#092135de 92%,var(--noche) 100%)}
-.herramientas{position:absolute;inset:clamp(12px,2vw,24px) clamp(14px,2vw,26px) auto;display:flex;justify-content:space-between;z-index:2}
-.herramientas button,dialog button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
-.herramientas button{background:#061c30a8;border-color:#fff3ce69;color:#fff8e8;backdrop-filter:blur(7px)}
-.herramientas svg{width:21px;height:21px}
-.sol,[data-tema=noche] .luna{display:none}
-[data-tema=noche] .sol{display:block}
-.presentacion{width:100%;padding:0 14px 27px;position:relative;display:flex;flex-direction:column;align-items:center;margin-top:max(-10.9vw,-70px)}
-h1{font:580 clamp(2.05rem,10.35vw,3.45rem)/.99 var(--serif);letter-spacing:-.05em;text-wrap:balance;text-shadow:0 2px 10px #0316274d}
-h1 em{display:block;font-weight:490;color:var(--oro);letter-spacing:-.045em}
-.lugar{display:flex;justify-content:center;gap:12px;align-items:center;font-size:.6875rem;font-weight:720;letter-spacing:.17em;text-transform:uppercase;color:var(--marfil);margin:14px 0 11px}
-.lugar svg{width:43px;height:12px;color:var(--oro)}
-.lugar svg:last-child{transform:rotate(180deg)}
-.bio{font-size:clamp(.96rem,3.94vw,1.125rem);font-weight:450;line-height:1.43;max-width:23em;text-wrap:balance;color:#f3eee5}
-.contacto{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:19px}
-.contacto a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;font-size:.89rem;font-weight:680;border-radius:100px;padding:9px 15px 9px 13px;border:1px solid #cfdfe06b;background:#ffffff07}
-.contacto a span{font-size:.675rem;line-height:1;margin-left:-3px;letter-spacing:.02em;opacity:.82;font-weight:600}
-.contacto svg{width:18px;height:18px}
-.contenido{width:min(100%,670px);margin:auto;padding:26px clamp(14px,4.2vw,32px) 24px}
-h2{font:590 clamp(1.34rem,5.3vw,1.72rem)/1.2 var(--serif);letter-spacing:-.035em;display:flex;align-items:center;gap:10px}
-section h2::after{content:"";height:1px;flex:auto;background:var(--regla);margin-left:5px}
-h2 svg{color:var(--detalle);width:23px;height:25px}
-.lista{display:grid;gap:11px;margin-top:15px}
-
-.ficha{min-width:0;display:flex;align-items:center;gap:clamp(10px,3.3vw,16px);padding:10px 14px 10px 10px;background:var(--ficha);border-radius:19px;box-shadow:var(--sombra);border:1px solid transparent}
-.ficha img{outline:1px solid rgb(0 0 0/.1);outline-offset:-1px;border-radius:8px;width:clamp(62px,16.8vw,76px);height:auto;flex:none}
-[data-tema=noche] .ficha img{outline-color:rgb(255 255 255/.1)}
-.rotulo{flex:auto;min-width:0}
-.rotulo b{display:block;font-size:clamp(1.05rem,4.45vw,1.23rem);font-weight:760;letter-spacing:-.035em;line-height:1.15}
-.rotulo small{display:block;color:var(--texto);line-height:1.35;font-size:clamp(.88rem,3.6vw,.96rem);margin-top:4px;font-weight:460;text-wrap:pretty}
-.ir{flex:none;width:31px;height:31px;border:1px solid var(--aro);display:grid;place-items:center;border-radius:50%}
-.ir svg{width:17px;height:17px}
-.atlas{color:#fffbef;background:linear-gradient(118deg,#063c63,#073252 65%,#0a2d46);--texto:#e4eef6;position:relative;isolation:isolate}
-.atlas::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.18;background:repeating-radial-gradient(ellipse 175px 102px at 105% -12%,transparent 0 10px,#86c6dc 10.5px,transparent 11.5px);mask-image:linear-gradient(90deg,transparent 62%,black)}
-.atlas img{width:clamp(76px,20vw,93px);outline-color:#fff2}
-.atlas .rotulo b{font-size:clamp(1.19rem,5.2vw,1.5rem)}
-.atlas .ir{color:#0a253b;background:var(--oro);border-color:transparent}
-footer{margin-top:27px;display:flex;align-items:center;justify-content:center;gap:11px;color:var(--texto);font:italic 475 1rem/1.3 var(--serif);letter-spacing:-.02em}
-footer svg{color:var(--detalle);width:45px;height:24px}
-.aviso{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;background:var(--marfil);color:var(--noche);box-shadow:0 5px 22px #05172d33;padding:13px 23px;border-radius:30px;font-size:.94rem;font-weight:720;width:max-content;max-width:90vw;pointer-events:none}
-.aviso:empty{display:none}
-dialog{background:var(--papel);color:var(--tinta);width:min(90vw,400px);overscroll-behavior:contain;padding:24px;border:0;border-radius:20px}
-dialog::backdrop{background:#021423ad}
-dialog button{float:right;border-color:var(--aro);margin:-8px -8px 0 10px}
-dialog h2{display:block;font-size:1.35rem;margin-bottom:20px}
-dialog input{display:block;margin-top:10px;width:100%;padding:12px;background:var(--ficha);font:inherit;border:1px solid var(--texto);color:var(--tinta);border-radius:8px}
-@media(max-width:440px){
-  .presentacion{padding-bottom:24px;margin-top:-11.9vw}
-  .lugar{margin-block:12px 10px}
-  .contacto{margin-top:16px}
-  .contenido{padding-top:22px}
-  .lista{margin-top:13px;gap:10px}
-  .ficha{padding-block:9px;border-radius:18px}
-}
-@media(max-width:430px),(min-width:960px) and (max-width:1130px),(min-width:700px) and (max-width:959px) and (orientation:landscape){
-  .herramientas{top:6px;left:9px;right:9px}
-  .herramientas button{position:relative;background:transparent;backdrop-filter:none;border-color:transparent;isolation:isolate}
-  .herramientas button::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1px solid #fff3ce69;background:#061c30a8;backdrop-filter:blur(7px);z-index:-1}
-  .herramientas svg{width:19px;height:19px}
-  @media(hover:hover) and (pointer:fine){
-    .perfil .herramientas button:hover{background:none;border-color:transparent}
-    .herramientas button:hover::after{background:#163e57;border-color:#fff3cecc}
-  }
-}
-@media(max-width:385px){
-  .contacto{gap:6px}
-  .herramientas{top:2px;left:9px;right:9px}
-  .contacto a{font-size:.85rem;padding:9px 10px;gap:5px}
-  .contacto a span{display:none}
-  .contenido{padding-inline:12px}
-  .ficha{padding:8px 10px 8px 8px;gap:9px;border-radius:17px}
-  .ficha img{width:56px}
-  .atlas img{width:64px}
-  .ir{width:26px;height:26px}
-  .rotulo b{font-size:1rem}
-  .atlas .rotulo b{font-size:1.11rem}
-}
-@media(min-width:640px) and (max-width:959px){
-  .portada{max-width:620px}
-  picture{mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
-  .herramientas{inset:24px 16px auto}
-}
-@media(min-width:700px) and (max-width:959px) and (orientation:landscape){
-  body{display:grid;grid-template-columns:45% 55%;align-items:start}
-  .perfil{align-self:stretch}
-  picture{mask-image:none}
-  .herramientas{inset:6px 10px auto}
-  .presentacion{margin-top:-5vw;padding-inline:12px}
-  h1{font-size:4.9vw}
-  .bio{font-size:.97rem}
-  .contacto{gap:6px}
-  .contacto a{padding:8px 10px;min-height:44px;gap:5px;font-size:.84rem}
-  .contacto a span{display:none}
-  .contenido{padding:20px}
-  h2{font-size:1.45rem}
-  .ficha{padding:9px 12px 9px 9px;gap:12px}
-  .ficha img{width:58px}
-  .atlas img{width:66px}
-  .rotulo b{font-size:1.08rem}
-  .rotulo small{font-size:.89rem}
-}
-@media(min-width:960px){
-  body{display:grid;grid-template-columns:minmax(420px,46%) 1fr;align-items:start}
-  .perfil{min-height:100vh;min-height:100svh;position:sticky;top:0}
-  .portada{max-width:none}
-  .presentacion{flex:1;margin-top:-4.8vw;justify-content:center;padding:0 24px clamp(34px,5vh,72px)}
-  h1{font-size:clamp(3.5rem,min(5.5vw,8.4vh),6rem)}
-  .lugar{font-size:.77rem;gap:16px;margin:clamp(19px,2.65vh,32px) 0 16px}
-  .lugar svg{width:56px}
-  .bio{font-size:clamp(1.065rem,1.33vw,1.32rem);max-width:24em}
-  .contacto{margin-top:clamp(23px,3.6vh,42px);gap:12px}
-  .contacto a{font-size:clamp(.92rem,1.12vw,1.065rem);min-height:50px;gap:9px;padding:11px clamp(15px,1.5vw,24px) 11px clamp(13px,1.38vw,22px)}
-  .contacto svg{width:20px;height:20px}
-  main{display:flex;min-height:100vh;min-height:100svh}
-  .contenido{width:min(84%,672px);padding:clamp(32px,5.2vh,68px) 0 clamp(25px,3.8vh,54px)}
-  h2{font-size:clamp(1.55rem,2.15vw,2.06rem);gap:14px}
-  h2 svg{width:28px;height:30px}
-  .lista{gap:clamp(11px,1.67vh,18px);margin-top:clamp(16px,2.3vh,27px)}
-  .ficha{padding:11px 20px 11px 11px;gap:clamp(14px,1.44vw,22px);border-radius:21px}
-  .ficha img{width:clamp(64px,min(5.5vw,8.4vh),84px);border-radius:9px}
-  .atlas img{width:clamp(82px,min(7.1vw,10vh),102px)}
-  .ir{width:38px;height:38px}
-  .ir svg{width:20px;height:20px}
-  .rotulo b{font-size:clamp(1.125rem,1.49vw,1.43rem)}
-  .atlas .rotulo b{font-size:clamp(1.35rem,1.9vw,1.78rem)}
-  .rotulo small{font-size:clamp(.95rem,1.17vw,1.065rem);margin-top:5px}
-
-  footer{margin-top:clamp(24px,3.2vh,36px);font-size:1.08rem}
-}
-@media(min-width:960px) and (max-height:810px){
-  .contenido{padding-block:23px}
-  .ficha{padding-block:8px;padding-left:8px;border-radius:18px}
-  .lista{gap:10px;margin-top:12px}
-
-  .ficha img{width:61px}
-  .atlas img{width:74px}
-  .presentacion{padding-bottom:30px}
-  .contacto{margin-top:18px}
-  footer{margin-top:20px}
-}
-@media(min-width:960px) and (min-aspect-ratio:17/10){
-  .perfil{position:relative;align-self:stretch}
-  .portada{max-width:max(490px,86vh)}
-  picture{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .presentacion{margin-top:min(-45px,-9vh)}
-}
-@media(hover:hover) and (pointer:fine){
-  .herramientas button:hover,.contacto a:hover{background:#163e57;border-color:#fff3cecc}
-  .ficha:hover{box-shadow:0 7px 22px -7px #0a243443,0 0 0 1.5px var(--detalle)}
-  .ficha:hover .ir{background:var(--tinta);color:var(--ficha);border-color:transparent}
-  .atlas:hover .ir{background:var(--marfil);color:var(--noche)}
-}
-@media(prefers-reduced-motion:no-preference){
-  .ficha,.contacto a,button{transition:transform 150ms ease-out,box-shadow 150ms ease-out}
-  .ficha:active,.contacto a:active,button:active{transform:scale(.96)}
-  @media(hover:hover) and (pointer:fine){
-    .ficha:hover:not(:active){transform:translateY(-2px)}
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  a,button{transition:opacity .12s linear}
-  a:active,button:active{opacity:.78}
-}
-@media(forced-colors:active){body::before,.atlas::before{display:none}.ir,.ficha,.contacto a,.herramientas button{border-color:LinkText}}
-
-  </style>
-</head>
-<body>
-  <header class="perfil">
-    <div class="portada">
-      <picture>
-        <source media="(max-width: 540px) and (max-resolution: 2.5dppx), (max-width: 430px)" srcset="assets/magallanes-m.webp">
-        <img class="retrato" src="assets/magallanes.webp" width="1374" height="916" fetchpriority="high" alt="Retrato ilustrado de Miguel Ángel con el faro y las luces de Punta Arenas al atardecer.">
-      </picture>
-      <div class="herramientas">
-        <button hidden class="modo" type="button" aria-label="Cambiar tema"><span class="luna"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14.2A9.25 9.25 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/><path d="M17.6 3.2v5m-2.5-2.5h5"/></svg></span><span class="sol"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span></button>
-        <button hidden class="compartir" type="button" aria-label="Compartir esta página" title="Compartir esta página"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2.7M7.8 7 12 2.7 16.2 7M6.5 10.5H5A1.5 1.5 0 0 0 3.5 12v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5"/></svg></button>
-      </div>
-    </div>
-    <div class="presentacion">
-      <h1>Miguel Ángel <em>Pardo Pérez</em></h1>
-      <p class="lugar"><svg width="24" height="24" viewBox="0 0 55 12" fill="currentColor" aria-hidden="true"><path d="M0 6 40 5.3V6.7ZM48 0Q48.5 5.4 55 6Q48.5 6.6 48 12Q47.5 6.6 41 6Q47.5 5.4 48 0"/></svg>Punta Arenas, Chile<svg width="24" height="24" viewBox="0 0 55 12" fill="currentColor" aria-hidden="true"><path d="M0 6 40 5.3V6.7ZM48 0Q48.5 5.4 55 6Q48.5 6.6 48 12Q47.5 6.6 41 6Q47.5 5.4 48 0"/></svg></p>
-      <p class="bio">Quise entender mejor la música que escucho y terminé haciendo un atlas. Así me pasa con las cosas que me gustan.</p>
-      <nav aria-label="Contacto y perfil profesional" class="contacto">
-        <a href="https://mapardo.cl/?motivo=cv#contacto">Solicitar CV completo</a>
-        <a href="https://mapardo.cl"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.8 12h18.4M12 2.5q-8.6 9.5 0 19 8.6-9.5 0-19Z"/></svg>Mi web</a>
-        <a href="https://mapardo.cl/cv.pdf" aria-label="CV PDF, currículum"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2ZM13.7 2.5V8H19M8.5 12h7m-7 4h5"/></svg>CV <span>PDF</span></a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <div class="contenido">
-      <section aria-labelledby="proyectos">
-        <h2 id="proyectos"><svg width="24" height="24" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M14 0l2 9 7-5-5 8 10 2-10 2 5 8-7-5-2 9-2-9-7 5 5-8-10-2 10-2-5-8 7 5z"/></svg>Lo que me mueve</h2>
-        <div class="lista">
-          <a class="ficha click" href="https://www.clickeducativo.cl">
-            <img src="assets/click.webp" width="216" height="216" alt="">
-            <span class="rotulo"><b>Click Educativo</b><small>Enseño Roblox Studio a niños e IA a docentes.</small></span>
-            <span class="ir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6.75 6H18v11.25" stroke-width="2.25"/></svg></span>
-          </a>
-          <a class="ficha aula" href="https://mapardo.cl/blog/clases-gamificadas-con-ia.html">
-            <img src="assets/aula.webp" width="216" height="216" alt="">
-            <span class="rotulo"><b>En mi blog</b><small>Cómo convierto mis clases de Lenguaje en juegos con IA.</small></span>
-            <span class="ir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6.75 6H18v11.25" stroke-width="2.25"/></svg></span>
-          </a>
-          <a class="ficha tramante" href="https://tramante.mapardo.cl/">
-            <img src="assets/tramante.webp" width="216" height="216" alt="">
-            <span class="rotulo"><b>Tramante</b><small>Mi estudio de diseño web, software y videojuegos.</small></span>
-            <span class="ir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6.75 6H18v11.25" stroke-width="2.25"/></svg></span>
-          </a>
-          <a class="ficha atlas" href="https://atlas.mapardo.cl/">
-            <img src="assets/atlas.webp" width="216" height="216" alt="">
-            <span class="rotulo"><b>Atlas sonoro</b><small>Mi bitácora de artistas, canciones y géneros.</small></span>
-            <span class="ir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6.75 6H18v11.25" stroke-width="2.25"/></svg></span>
-          </a>
-          <a class="ficha kenpo" href="https://kenpo.mapardo.cl/">
-            <img src="assets/kenpo.webp" width="216" height="216" alt="">
-            <span class="rotulo"><b>Atlas de Kenpo</b><small>Cómo se conectan 156 técnicas de karate.</small></span>
-            <span class="ir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6.75 6H18v11.25" stroke-width="2.25"/></svg></span>
-          </a>
-          <a class="ficha tarot" href="https://www.amazon.com/dp/B0HL1PJ2T3">
-            <img src="assets/tarot.webp" width="216" height="216" alt="">
-            <span class="rotulo"><b>Mapa del Tarot</b><small>Mi libro en Amazon, en papel y en Kindle.</small></span>
-            <span class="ir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6.75 6H18v11.25" stroke-width="2.25"/></svg></span>
-          </a>
-        </div>
-      </section>
-      <footer><svg width="24" height="24" viewBox="0 0 42 25" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 18q4-3 8 0t8 0 8 0 8 0 8 0M6 22q4-3 8 0t8 0 8 0 8 0M10 14a11 11 0 0 1 22 0M21 8l-5 6h10Z" stroke-width="1.6"/><path d="M21 7v7" stroke-width="1.3"/></svg><span>Gracias por pasar por aquí.</span></footer>
-    </div>
-  </main>
-  <div class="aviso" role="status" aria-live="polite"></div>
-  <dialog aria-labelledby="titulo-copia">
-    <form method="dialog"><button aria-label="Cerrar" title="Cerrar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
-    <h2 id="titulo-copia">Comparte mis enlaces</h2>
-    <label for="url">Copia esta dirección</label>
-    <input id="url" type="text" value="https://mapardo.cl/enlaces/" readonly>
-  </dialog>
-  <script>
-(() => {
-  const $ = (selector) => document.querySelector(selector);
-  const page = document.documentElement;
-  const mode = $('.modo');
-  const share = $('.compartir');
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
-  let chosen = page.dataset.tema;
-  function paint() {
-    const theme = chosen || (system.matches ? 'noche' : 'dia');
-    page.dataset.tema = theme;
-    mode.title = theme === 'dia' ? 'Activar modo oscuro' : 'Activar modo claro';
-    mode.setAttribute('aria-label',mode.title);
-  }
-  mode.addEventListener('click', () => {
-    chosen = page.dataset.tema === 'dia' ? 'noche' : 'dia';
-    paint();
-    try { localStorage.setItem('mapardo-enlaces-tema', chosen); } catch {}
-  });
-  paint();
-  if (system.addEventListener) system.addEventListener('change', paint);
-  mode.hidden = share.hidden = false;
-
-  const url = $('link[rel="canonical"]').href;
-  let timer;
-  share.addEventListener('click', async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({title:document.title,url});
-        return;
-      } catch (error) {
-        if (error.name === 'AbortError') return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      $('.aviso').textContent = '¡Enlace copiado!';
-      clearTimeout(timer);
-      timer = setTimeout(() => { $('.aviso').textContent = ''; }, 2800);
-    } catch {
-      const dialog = $('dialog');
-      if (!dialog.showModal) return window.prompt('Copia el enlace',url);
-      dialog.showModal();
-      $('#url').focus();
-      $('#url').select();
-    }
-  });
-  $('#url').addEventListener('click',e => e.target.select());
-})();
-
-  </script>
-</body>
-</html>
+body{margin:0;background:#072036;color:#fff5df;font:500 16px DM,sans-serif;min-height:100svh;display:grid;align-content:center}
+main{width:min(100%,488px);margin:auto;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+header{text-align:center;position:relative}
+.banner{width:100%;height:clamp(120px,min(50vw,25svh),246px);margin:0;display:block;object-fit:cover;object-position:50% 6%;mask-image:linear-gradient(black 57%,transparent 100%)}
+h1{position:relative;font:560 clamp(1.31rem,6.1vw,1.89rem)/1.18 Fraunces,Georgia,serif;letter-spacing:-.04em;margin:-.62em 6px 0}
+a{color:inherit;text-decoration:none}
+.site{color:#ffc367;display:inline-flex;align-items:center;justify-content:center;min-height:40px;gap:10px;font-size:.91rem;letter-spacing:.05em;font-weight:680}
+.site:before,.site:after{content:"";width:33px;height:1px;background:linear-gradient(90deg,transparent,#d59a48)}
+.site:after{transform:rotate(180deg)}
+nav{margin:5px 5% 0;display:grid;gap:clamp(8px,1.34svh,13px)}
+nav a{background:#fff6e6;color:#09273b;border-radius:16px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:15px;padding:7px 18px 7px 8px;font-weight:740;font-size:1.06rem;letter-spacing:-.025em;box-shadow:0 3px 9px #00112242}
+nav img{width:clamp(39px,5.9svh,52px);aspect-ratio:1;display:block;border-radius:10px}
+nav svg{width:19px;color:#a5421e}
+footer{display:flex;justify-content:center;align-items:center;gap:13px;margin-top:10px;font-size:.91rem;font-weight:630;color:#ffdfab}
+footer a{display:flex;align-items:center;min-height:44px}footer svg{width:15px;color:#ffc367}
+a:focus-visible{outline:3px solid #ffc367;outline-offset:3px}
+@media(hover:hover){nav a:hover{background:#ffcf83}footer a:hover,.site:hover{text-decoration:underline}}
+@media(min-width:489px){.banner{mask-image:linear-gradient(black 57%,transparent),linear-gradient(to right,transparent,black 14%,black 86%,transparent);mask-composite:intersect}}
+@media(min-width:550px){.banner{border-radius:26px 26px 0 0}body{padding-top:16px}}
+@media(max-height:720px){nav{gap:7px;margin-top:1px}nav a{padding-block:5px;font-size:1rem}nav img{width:39px}.banner{height:22svh;min-height:113px}footer{margin-top:4px}h1{font-size:1.36rem}.site{min-height:35px}}
+@media(max-height:600px){nav{gap:5px}nav img{width:34px}nav a{border-radius:12px}.banner{height:115px}footer{margin-top:0}}
+@media(max-width:350px){footer{gap:9px;font-size:.85rem}}
+@media(max-width:488px) and (min-height:530px){body{align-content:start}.banner{height:min(64vw,29svh);mask-image:linear-gradient(black 62%,transparent 100%)}}
+@media(max-width:488px) and (max-height:720px){.banner{height:26svh;min-height:113px}}
+@media(max-width:488px) and (max-height:600px){.banner{height:25svh;min-height:113px}}
+@media(min-width:489px){.banner{height:min(34svh,300px)}}
+@media(min-width:489px) and (max-height:860px){.banner{height:27svh}}
+</style></head><body><main><header><img class="banner" src="assets/magallanes-m.webp" alt=""><h1>Miguel Ángel Pardo Pérez</h1>
+<a href="https://mapardo.cl" class="site" aria-label="mapardo.cl, página personal"><span style="display:inline-flex;align-items:center;gap:4px">mapardo.cl<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></header><nav aria-label="Mis enlaces">
+<a href="https://www.clickeducativo.cl"><img src="assets/click.webp" alt="">Click Educativo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="https://mapardo.cl/blog/"><img src="assets/aula.webp" alt="">Mi blog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="https://tramante.mapardo.cl/"><img src="assets/tramante.webp" alt="">Tramante<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="https://atlas.mapardo.cl/"><img src="assets/atlas.webp" alt="">Atlas sonoro<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="https://kenpo.mapardo.cl/"><img src="assets/kenpo.webp" alt="">Atlas de Kenpo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="https://www.amazon.com/dp/B0HL1PJ2T3"><img src="assets/tarot.webp" alt="">Mapa del Tarot<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav><footer>
+<a href="https://mapardo.cl/cv.pdf">CV público (PDF)</a><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2 8 6-4-4 6 8 2-8 2 4 6-6-4-2 8-2-8-6 4 4-6-8-2 8-2-4-6 6 4Z"/></svg>
+<a href="https://mapardo.cl/?motivo=cv#contacto">Solicitar CV completo</a></footer></main></body></html>
