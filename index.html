@@ -45,7 +45,7 @@ header{position:relative;z-index:4;border-bottom:1px solid #ffeaca26}
 nav{gap:clamp(16px,2.55vw,42px);font-weight:580;font-size:.98rem}
 nav a,.directo,.segundo,.curriculum,footer a,.atajos a,.corte a{display:inline-flex;align-items:center;min-height:44px}
 .escribir{gap:11px;padding:0 19px;border:1px solid #edbc76a6;color:var(--oro);border-radius:40px}
-.menu{display:none}
+.menu,.movimiento{display:none}
 .hero{overflow:hidden}
 .marco{position:relative;max-width:1780px;margin:auto;isolation:isolate}
 .dibujo{position:absolute;inset:0 0 0 auto;width:69%;display:grid;align-items:center;z-index:-1;pointer-events:none}
@@ -161,6 +161,10 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
  .doble{gap:6%}.ficha h3{font-size:1.22rem}
 }
 @media(max-width:959px){
+ #pausa{display:none}
+ #nav{max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);overflow-y:auto}
+ .movimiento{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:9px;padding:6px 8px;font-size:.9rem;font-weight:500;cursor:pointer}
+ .movimiento input{width:18px;height:18px;margin:0;accent-color:var(--oro)}
  .proyectos{grid-template-columns:1fr 1fr;gap:21px}.texto{padding:19px 18px 7px}.directo{margin-left:18px}.ficha h3{font-size:1.55rem}
  .entrada p{font-size:.98rem}.acciones{gap:14px;font-size:.9rem}
  .dibujo{align-content:start;top:6%;width:67%}
@@ -182,7 +186,6 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
  .ubicacion{font-size:.66rem;gap:10px}.ubicacion:after{content:"";width:35px;height:1px;background:var(--oro)}.ubicacion span{width:35px}.ubicacion span:before{display:none}
  h1{font-size:clamp(3rem,12.6vw,4.28rem);margin:12px 0 16px;line-height:1.02}
  .entrada p{font-size:1rem;max-width:29em;text-wrap:balance}.acciones{margin-top:20px;gap:22px}
- #pausa{top:5px;right:7px}
  .doble,.articulos{grid-template-columns:1fr;gap:31px}
  .costa{display:none}.bitacora,.obras{padding-block:36px 42px}
  .post{gap:10px}.post+.post{border-top:1px solid var(--borde);padding-top:27px}
@@ -237,7 +240,8 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
 <header><div class="ancho cabecera">
 <a class="firma" href="#inicio"><svg aria-hidden="true"><use href="#brujula"/></svg>Miguel Ángel Pardo Pérez</a>
 <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><i></i><i></i></button>
-<nav id="nav" aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a href="#blog">Blog</a><a href="https://mapardo.cl/enlaces/">Mis enlaces ↗</a><a class="escribir" href="#contacto">Escríbeme <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a></nav>
+<nav id="nav" aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a href="#blog">Blog</a><a href="https://mapardo.cl/enlaces/">Mis enlaces ↗</a><a class="escribir" href="#contacto">Escríbeme <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
+<label class="movimiento" hidden><input id="reducir" type="checkbox">Reducir movimiento</label></nav>
 </div></header>
 <main>
 <section class="hero" aria-labelledby="titulo">
@@ -349,11 +353,11 @@ function toggleMenu(open){
   menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
 }
 menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
-document.addEventListener('click',e=>{if(!menu.contains(e.target)) toggleMenu(false)});
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!e.target.closest('.movimiento')) toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}});
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 const words=['programar','leer','escribir','crear','pensar'];
-const word=$('#rotor-word'),pause=$('#pausa');
+const word=$('#rotor-word'),pause=$('#pausa'),reduce=$('#reducir');
 let w=0,i=words[0].length,del=true,timer,paused=media.matches;
 function tick(){
   if (paused || document.hidden) return;
@@ -370,12 +374,14 @@ function run(stop){
    word.textContent=words[w];del=true;i=words[w].length
   }
   document.body.classList.toggle('quieto',paused);
+  reduce.checked=paused;
   pause.title=paused?'Reanudar la animación':'Pausar la animación';
   pause.setAttribute('aria-label',pause.title);
   pause.querySelector('path').setAttribute('d',paused?'M5 2l13 8L5 18Z':'M5 3h3.3v14H5zm7 0h3.3v14H12z');
   if(!paused) timer=setTimeout(tick,1800)
 }
 pause.hidden=false; pause.onclick=()=>run(!paused);
+reduce.closest('label').hidden=false; reduce.onchange=()=>run(reduce.checked);
 run(paused);
 media.addEventListener?.('change',()=>run(media.matches));
 document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if(!document.hidden&&!paused) timer=setTimeout(tick,del&&i===words[w].length?1800:95)});
