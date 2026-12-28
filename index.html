@@ -329,12 +329,13 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
             <li><b>Green Hill College</b>Profesor de Lenguaje, Historia y Desarrollo Personal</li>
             <li><b>Reinserción Social Juvenil</b>Tutor profesional</li>
             <li><b>Escuela República de Croacia</b>Profesor de Lengua y Literatura</li>
+            <li><b>Escuela Capitán Arturo Prat Chacón</b>Profesor reemplazante de Lenguaje y Comunicación, 5.º a 8.º básico · oct.–dic. 2026</li>
           </ul></details><details name="trayecto" ><summary><span>Hoy</span>Construir</summary><ul>
             <li><b>Click Educativo</b>Roblox Studio para niños e IA para docentes</li>
             <li><b>Atlas sonoro</b>Música y cultura del mundo</li>
             <li><b>Atlas de Kenpo Karate</b>Técnicas animadas y un videojuego</li>
             <li><b>Tramante</b>Estudio de software y videojuegos</li>
-          </ul></details><a class="curriculum" href="https://mapardo.cl/cv.pdf">Ver mi currículum en PDF ↗</a></div></div></section>
+          </ul></details><a class="curriculum" href="https://mapardo.cl/cv.pdf">Ver mi currículum público en PDF ↗</a> · <a href="/?motivo=cv#contacto">Solicitar el CV completo</a></div></div></section>
 <section class="ancho bitacora" id="blog">
 <div class="corte"><h2><svg aria-hidden="true"><use href="#astro"/></svg>Apuntes de profe</h2><span></span><a href="https://mapardo.cl/blog/">Ir al blog ↗</a></div>
 <div class="articulos"><a class="post" href="https://mapardo.cl/blog/clases-gamificadas-con-ia.html"><small>16 DIC 2026 · 5 min de lectura</small><h3>Cómo hago clases gamificadas de Lenguaje con IA y pizarra interactiva</h3><p>Cómo preparo con IA clases de Lenguaje para la pizarra interactiva: la historia, las reglas, lo que falló y el prompt que usaría hoy.</p><span>Leer artículo ⟶</span></a><a class="post" href="https://mapardo.cl/blog/planificacion-anual-con-ia.html"><small>16 DIC 2026 · 4 min de lectura</small><h3>Planifiqué un año completo de Lenguaje con IA, de 5.º a 8.º básico. Necesité nueve versiones</h3><p>Cómo preparé con IA la planificación anual de Lenguaje de cuatro cursos: el proceso, los errores que aparecieron y el prompt que usaría hoy.</p><span>Leer artículo ⟶</span></a></div></section>
@@ -352,6 +353,7 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
             <label><input type="radio" name="motivo" value="Clases" checked><span>Clases</span></label>
             <label><input type="radio" name="motivo" value="Capacitación"><span>Capacitación</span></label>
             <label><input type="radio" name="motivo" value="Click Educativo"><span>Click Educativo</span></label>
+            <label><input type="radio" name="motivo" value="Solicitud de CV completo"><span>CV completo</span></label>
             <label><input type="radio" name="motivo" value="Otro"><span>Otro</span></label>
           </fieldset>
           <div class="row2">
@@ -656,6 +658,9 @@ document.querySelectorAll('.abrir').forEach(a=>{
 
 var FORM_ENDPOINT = 'https://formsubmit.co/ajax/5c151bd8d40243c734d809d1bd3f49e9';
   var form = document.getElementById('contact-form');
+  if (new URLSearchParams(location.search).get('motivo') === 'cv') {
+    form.querySelector('input[value="Solicitud de CV completo"]').checked = true;
+  }
   var sendBtn = form.querySelector('button[type=submit]');
   var errBox = document.getElementById('form-error');
   var sending = false;
