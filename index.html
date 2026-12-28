@@ -231,6 +231,33 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
 }
 @media(prefers-reduced-motion:reduce){a:active,button:active{opacity:.76}}
 @media(min-width:960px) and (max-width:1080px){nav{gap:1.9vw;font-size:.92rem}.firma{font-size:1.16rem}.escribir{padding-inline:15px}}
+.vermas{position:absolute;bottom:11px;left:6%;line-height:44px;color:var(--ladrillo);font-size:.92rem;font-weight:720}.directo{align-self:end;margin-right:6%;margin-left:0}.abrir:hover .vermas{text-decoration:underline}
+.muestra{padding-bottom:clamp(42px,6vw,88px)}.intro{max-width:69ch;font-size:1.15rem;margin-bottom:30px;color:var(--gris)}
+.reto,.libro{display:grid;align-items:center;overflow:hidden;border-radius:22px;background:var(--noche);color:var(--crema)}
+.reto{grid-template-columns:45% 55%}.paisaje{position:relative;align-self:stretch}.paisaje svg{position:absolute;width:100%;height:100%}
+.juego{padding:clamp(24px,3.3vw,54px)}.reto small,.libro small{font-size:.79rem;letter-spacing:.13em;color:var(--oro);text-transform:uppercase;font-weight:750}
+.reto h3,.libro h3{font:560 clamp(1.85rem,3vw,2.8rem)/1.1 var(--serif);margin:12px 0 16px;letter-spacing:-.04em}
+.juego fieldset{border:none;padding:0;margin:20px 0 0;min-width:0}.juego legend{font-weight:720;margin-bottom:6px}.juego button{display:block;width:100%;color:inherit;text-align:left;padding:11px 15px;border:1px solid #7892a4;border-radius:10px;margin-top:8px}.juego button:hover,.juego button.elegida{background:var(--oro);color:var(--noche)}
+.juego a,.libro a{display:inline-block;color:var(--oro);font-weight:700;margin-top:20px}.juego a:hover,.libro a:hover{text-decoration:underline}#pista:not(:empty){padding-top:16px}
+.libro{grid-template-columns:auto 1fr;gap:6%;padding:32px 8%;margin-bottom:44px;background:radial-gradient(ellipse at 15% 110%,#235172,transparent 65%),var(--noche)}.libro img{width:155px;box-shadow:6px 9px 20px #0007;transform:rotate(-4deg)}.libro p{max-width:51ch}.field .aviso{color:#ffd09e;font-weight:600;font-size:.95rem;margin-top:5px}
+@media(max-width:850px){.reto{grid-template-columns:1fr}.paisaje{aspect-ratio:2}.paisaje svg{object-fit:cover}.libro{padding:28px;gap:26px}.libro img{width:115px}.intro{font-size:1rem}.muestra h2{font-size:1.9rem}.muestra .corte>span{display:none}}
+@media(max-width:530px){.libro{grid-template-columns:1fr;text-align:center;justify-items:center}.juego{padding:22px 18px 26px}.paisaje{aspect-ratio:1.6}.muestra h2{font-size:1.7rem}.muestra h2 svg{display:none}.libro img{width:128px}}
+.paisaje img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:37% 44%}.muestra .intro{max-width:79ch}@media(max-width:850px){.reto .paisaje{aspect-ratio:1.32}}.juego fieldset[hidden]{display:none}.juego #otra{color:var(--oro);text-decoration:underline;margin:12px 0 0}.juego #otra[hidden]{display:none} .relato{display:grid;grid-template-columns:42% 1fr;gap:5%;align-items:center;margin:0 0 clamp(45px,5vw,76px)}.relato h2{display:block;line-height:1.09;letter-spacing:-.04em;text-wrap:balance}.relato em{color:var(--ladrillo)}.relato p{color:var(--gris);font-size:1.12rem;line-height:1.62}.relato p+p{margin-top:.8em}#simbolo{margin-top:16px;color:var(--oro);font:italic 500 1.25rem/1.4 var(--serif)}@media(max-width:850px){.relato{grid-template-columns:1fr;gap:18px}.relato p{font-size:1rem}} #proyectos{scroll-margin-top:24px}
+@media(max-width:700px){
+ .relato{gap:14px;margin-bottom:32px}.relato p+p{margin-top:.6em}
+ .proyectos{grid-template-columns:1fr;gap:14px}
+ .ficha{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:13px 15px 3px;border-radius:16px}
+ .ficha .abrir{display:grid;grid-column:1/-1;grid-row:1;grid-template-columns:clamp(79px,24vw,125px) minmax(0,1fr);align-items:center;gap:14px;padding-bottom:46px}
+ .ficha .abrir img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px}
+ .ficha .texto{padding:0}.ficha h3{font-size:clamp(1.17rem,5vw,1.4rem);line-height:1.1}
+ .ficha p{font-size:.95rem;line-height:1.36;margin-top:6px}
+ .ficha .vermas{left:15px;bottom:3px}
+ .ficha .directo{grid-column:2;grid-row:1;margin:0;align-self:end;z-index:1}
+ .ficha .abrir:focus-visible{outline-offset:2px}
+ .bitacora .post{gap:9px}.bitacora .articulos{gap:26px;grid-template-columns:1fr}
+ .libro{margin-bottom:32px}.muestra .intro{margin-bottom:19px}
+}
+@media(max-width:355px){.ficha{padding-inline:11px}.ficha .abrir{gap:11px;grid-template-columns:69px minmax(0,1fr)}.ficha .vermas{left:11px}}
 </style></head>
 <body id="inicio">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -288,57 +315,57 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
 <div class="ancho">
 <div class="entrada">
 <div class="ubicacion"><span aria-hidden="true"></span>Punta Arenas, Chile</div>
-<h1 id="titulo" aria-label="Enseño a programar, leer, escribir, crear y pensar."><span aria-hidden="true">Enseño a<br><em><span id="rotor-word">programar</span><i class="cursor"></i></em></span></h1>
-<p>Soy <strong>Miguel Ángel Pardo Pérez</strong>. Hago clases de Lenguaje, programo videojuegos y, cuando algo me intriga, suelo terminar haciendo un atlas.</p>
+<h1 id="titulo" aria-label="Enseño a programar, leer, escribir, crear, pensar y narrar."><span aria-hidden="true">Enseño a<br><em><span id="rotor-word">programar</span><i class="cursor"></i></em></span></h1>
+<p>Soy <strong>Miguel Ángel Pardo Pérez</strong>. Enseño, escribo y programo. Me gustan las historias que se leen, las que se juegan y las que uno se cuenta para entender su propia vida.</p>
 <div class="acciones"><a class="boton" href="#proyectos">Ver mis proyectos <span aria-hidden="true">↓</span></a><a class="segundo" href="#trayectoria">Mi historia <span aria-hidden="true">→</span></a></div>
 </div></div>
 </div></section>
-<section class="ancho obras" id="proyectos">
-<div class="corte"><h2><svg aria-hidden="true"><use href="#astro"/></svg>Lo que me mueve</h2><span></span></div>
+<section class="ancho obras">
+<div class="relato"><h2>Una historia empieza<br> <em>con un gesto</em></h2><div><p>De niño entré a otros mundos con un mando en las manos. En la adolescencia, con un libro. Todavía me cuesta soltar cualquiera de los dos.</p><p>Durante el día reservo un rato para leer con la cabeza despejada. En rituales como ese encuentro la liturgia de lo cotidiano.</p></div></div><div id="proyectos" class="corte"><h2><svg aria-hidden="true"><use href="#astro"/></svg>Lo que me mueve</h2><span></span></div>
 <div class="proyectos"><article class="ficha" id="click">
       <a class="abrir" href="https://www.clickeducativo.cl/" data-id="click" aria-haspopup="dialog">
-      <img src="inicio/click.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Click Educativo<span class="mas" aria-hidden="true">+</span></h3><p>Programar un videojuego desde cero o llevar la IA a una clase.</p></div></a>
+      <img src="inicio/click.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Click Educativo</h3><p>Enseño a niños a crear videojuegos y a docentes a usar IA.</p></div><span class="vermas">Ver detalles</span></a>
       <a class="directo" href="https://www.clickeducativo.cl/" aria-label="Ir al sitio de Click Educativo">Ir al sitio <span aria-hidden="true">↗</span></a>
     </article><article class="ficha" id="atlas">
       <a class="abrir" href="https://atlas.mapardo.cl/" data-id="atlas" aria-haspopup="dialog">
-      <img src="inicio/atlas.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Atlas sonoro<span class="mas" aria-hidden="true">+</span></h3><p>De una canción a otra, voy descubriendo cómo se conectan los géneros.</p></div></a>
+      <img src="inicio/atlas.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Atlas sonoro</h3><p>Exploro cómo se conectan los géneros musicales.</p></div><span class="vermas">Ver detalles</span></a>
       <a class="directo" href="https://atlas.mapardo.cl/" aria-label="Ir al sitio de Atlas sonoro">Ir al sitio <span aria-hidden="true">↗</span></a>
     </article><article class="ficha" id="kenpo">
       <a class="abrir" href="https://kenpo.mapardo.cl/" data-id="kenpo" aria-haspopup="dialog">
-      <img src="inicio/kenpo.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Atlas de Kenpo<span class="mas" aria-hidden="true">+</span></h3><p>Un mapa para repasar lo que aprendo en el dojo, técnica por técnica.</p></div></a>
+      <img src="inicio/kenpo.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Atlas de Kenpo</h3><p>Lo que aprendo en el dojo, técnica por técnica.</p></div><span class="vermas">Ver detalles</span></a>
       <a class="directo" href="https://kenpo.mapardo.cl/" aria-label="Ir al sitio de Atlas de Kenpo">Ir al sitio <span aria-hidden="true">↗</span></a>
     </article><article class="ficha" id="tramante">
       <a class="abrir" href="https://tramante.mapardo.cl/" data-id="tramante" aria-haspopup="dialog">
-      <img src="inicio/tramante.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Tramante<span class="mas" aria-hidden="true">+</span></h3><p>Mi estudio de diseño web, aplicaciones y videojuegos en la Patagonia.</p></div></a>
+      <img src="inicio/tramante.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Tramante</h3><p>Mi estudio de diseño web, apps y videojuegos.</p></div><span class="vermas">Ver detalles</span></a>
       <a class="directo" href="https://tramante.mapardo.cl/" aria-label="Ir al sitio de Tramante">Ir al sitio <span aria-hidden="true">↗</span></a>
     </article></div>
 </section>
+<section id="muestra" class="ancho muestra">
+<div class="corte"><h2><svg aria-hidden="true"><use href="#astro"/></svg>Leer entre líneas</h2><span></span></div>
+<p class="intro">Cuando leo ciencia ficción, «un capítulo más» rara vez significa uno solo. En mis clases de Lenguaje suelo preguntar «¿qué parte del texto te hizo pensar eso?». Prueba tú.</p>
+<div class="reto"><div class="paisaje"><img alt="Desde la cubierta de un barco, un faro entre la bruma del estrecho de Magallanes al atardecer." loading="lazy" src="inicio/faro.webp"></div><div class="juego"><small>Lenguaje · Misión de lectura</small><h3>El faro del estrecho</h3>
+<p>«A las ocho, la niebla se tragó el último destello del faro. Papá escribió en la bitácora “falla de la lámpara”. Por la radio entró la voz de la farera. “Aquí arriba sigue encendida”. Papá tomó la goma de borrar».</p>
+<fieldset id="uno"><legend>¿Por qué crees que tomó la goma?</legend>
+<button type="button">Se equivocó al anotar la hora.</button><button type="button">Empezó a dudar de su explicación.</button><button type="button">La farera le pidió borrar la anotación.</button></fieldset>
+<fieldset id="dos" hidden><legend>¿Qué pista te hizo pensar eso?</legend><button type="button">«A las ocho»</button><button type="button">«La niebla se tragó el último destello»</button><button type="button">«Aquí arriba sigue encendida»</button></fieldset>
+<p id="pista" role="status"></p><div id="simbolo" hidden><p>Una última pregunta, esta vez abierta. Si el faro siguiera encendido y nadie pudiera verlo, ¿qué significaría para ti esa luz?</p></div><button id="otra" type="button" hidden>Volver a empezar</button>
+<a href="https://mapardo.cl/blog/clases-gamificadas-con-ia.html">Cómo preparo estas clases ↗</a></div></div></section>
 <section class="recorrido" id="trayectoria"><div class="ancho doble">
 <div><small>Trayectoria</small><h2>Entre palabras<br> <em>y código</em></h2>
-<p>En 2006 empecé a enseñar programación y robótica. Hoy, en una clase de Lenguaje, también puedo invitar a mi curso a resolver una misión. Para eso hay que leer, contrastar pistas y explicar cómo se llegó a una respuesta.</p>
+<p>En 2006 empecé a enseñar programación y robótica. Hoy también enseño a leer entre líneas.</p>
 <figure><img src="foto.webp" loading="lazy" width="640" height="410" alt="Miguel Ángel ayudando a un estudiante a programar frente al computador."></figure></div>
-<div class="etapas"><details name="trayecto" open><summary><span>2006–2017</span>Robótica y código</summary><ul>
-            <li><b>The British School</b>Programación y robótica educativa</li>
-            <li><b>INACAP</b>Docente de informática educativa</li>
-            <li><b>CORMUPA</b>Docente y coordinador de tecnología en escuelas municipales</li>
-          </ul></details><details name="trayecto" ><summary><span>2017–2023</span>Acompañar</summary><ul>
+<div class="etapas"><details name="trayecto" open><summary><span>2024–2026</span>De vuelta al aula</summary><ul><li><b>Escuela Capitán Arturo Prat Chacón</b>Profesor reemplazante de Lenguaje y Comunicación, 5.º a 8.º básico · oct.–dic. 2026</li><li><b>Escuela República de Croacia</b>Profesor de Lengua y Literatura</li><li><b>Reinserción Social Juvenil</b>Tutor profesional</li><li><b>Green Hill College</b>Profesor de Lenguaje, Historia y Desarrollo Personal</li></ul></details><details name="trayecto" ><summary><span>2017–2023</span>Acompañar</summary><ul>
             <li><b>Mejor Niñez · RFAT</b>Tutor de niños, niñas y adolescentes</li>
             <li><b>INJUV / PNUD</b>Relator de Office para jóvenes</li>
             <li><b>INSAFA</b>Encargado de clases híbridas en pandemia</li>
-          </ul></details><details name="trayecto" ><summary><span>2024–2026</span>De vuelta al aula</summary><ul>
-            <li><b>Green Hill College</b>Profesor de Lenguaje, Historia y Desarrollo Personal</li>
-            <li><b>Reinserción Social Juvenil</b>Tutor profesional</li>
-            <li><b>Escuela República de Croacia</b>Profesor de Lengua y Literatura</li>
-            <li><b>Escuela Capitán Arturo Prat Chacón</b>Profesor reemplazante de Lenguaje y Comunicación, 5.º a 8.º básico · oct.–dic. 2026</li>
-          </ul></details><details name="trayecto" ><summary><span>Hoy</span>Construir</summary><ul>
-            <li><b>Click Educativo</b>Roblox Studio para niños e IA para docentes</li>
-            <li><b>Atlas sonoro</b>Música y cultura del mundo</li>
-            <li><b>Atlas de Kenpo Karate</b>Técnicas animadas y un videojuego</li>
-            <li><b>Tramante</b>Estudio de software y videojuegos</li>
-          </ul></details><a class="curriculum" href="https://mapardo.cl/cv.pdf">Ver mi currículum público en PDF ↗</a> · <a href="/?motivo=cv#contacto">Solicitar el CV completo</a></div></div></section>
+          </ul></details><details name="trayecto"><summary><span>2006–2017</span>Robótica y código</summary><ul>
+            <li><b>The British School</b>Programación y robótica educativa</li>
+            <li><b>INACAP</b>Docente de informática educativa</li>
+            <li><b>CORMUPA</b>Docente y coordinador de tecnología en escuelas municipales</li>
+          </ul></details><a class="curriculum" href="https://mapardo.cl/cv.pdf">Ver mi currículum público en PDF ↗</a><br><a class="curriculum" id="pedir" href="#contacto">Solicitar el CV completo</a></div></div></section>
 <section class="ancho bitacora" id="blog">
-<div class="corte"><h2><svg aria-hidden="true"><use href="#astro"/></svg>Apuntes de profe</h2><span></span><a href="https://mapardo.cl/blog/">Ir al blog ↗</a></div>
-<div class="articulos"><a class="post" href="https://mapardo.cl/blog/clases-gamificadas-con-ia.html"><small>16 DIC 2026 · 5 min de lectura</small><h3>Cómo hago clases gamificadas de Lenguaje con IA y pizarra interactiva</h3><p>Cómo preparo con IA clases de Lenguaje para la pizarra interactiva: la historia, las reglas, lo que falló y el prompt que usaría hoy.</p><span>Leer artículo ⟶</span></a><a class="post" href="https://mapardo.cl/blog/planificacion-anual-con-ia.html"><small>16 DIC 2026 · 4 min de lectura</small><h3>Planifiqué un año completo de Lenguaje con IA, de 5.º a 8.º básico. Necesité nueve versiones</h3><p>Cómo preparé con IA la planificación anual de Lenguaje de cuatro cursos: el proceso, los errores que aparecieron y el prompt que usaría hoy.</p><span>Leer artículo ⟶</span></a></div></section>
+<div class="corte"><h2><svg aria-hidden="true"><use href="#astro"/></svg>También escribo</h2><span></span><a href="https://mapardo.cl/blog/">Ir al blog ↗</a></div>
+<div class="libro"><img src="inicio/mapa-del-tarot.webp" alt="Portada de Mapa del Tarot"><div><small>Mi libro · Papel y Kindle</small><h3>Mapa del Tarot</h3><p>Me interesa cómo una imagen puede despertar un recuerdo. En el tarot encuentro un lenguaje de símbolos y arquetipos para leer mi propia historia desde otro lugar.</p><a href="https://www.amazon.com/dp/B0HL1PJ2T3">Ver el libro en Amazon ↗</a></div></div><div class="articulos"><a class="post" href="https://mapardo.cl/blog/clases-gamificadas-con-ia.html"><small>16 DIC 2026 · 5 min de lectura</small><h3>Cómo hago clases gamificadas de Lenguaje con IA y pizarra interactiva</h3><p>Las reglas del juego, lo que falló y el prompt que usaría hoy.</p><span>Leer artículo ⟶</span></a><a class="post" href="https://mapardo.cl/blog/planificacion-anual-con-ia.html"><small>16 DIC 2026 · 4 min de lectura</small><h3>Planifiqué un año completo de Lenguaje con IA, de 5.º a 8.º básico. Necesité nueve versiones</h3><p>Qué cambié de una versión a otra y qué aprendí en el camino.</p><span>Leer artículo ⟶</span></a></div></section>
 <section id="contacto"><div class="ancho doble">
 <div><small>Contacto</small><h2>¿Conversamos?</h2>
 <p>Si tienes una idea para tu colegio, quieres tomar una clase o te interesa crear algo en conjunto, escríbeme. Yo leo y respondo los mensajes.</p>
@@ -394,7 +421,7 @@ menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!e.target.closest('.movimiento')) toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}});
 const media=matchMedia('(prefers-reduced-motion: reduce)');
-const words=['programar','leer','escribir','crear','pensar'];
+const words=['programar','leer','escribir','crear','pensar','narrar'];
 const word=$('#rotor-word'),controles=document.querySelectorAll('.movimiento input');
 let w=0,i=words[0].length,del=true,timer,paused=media.matches;
 function tick(){
@@ -656,27 +683,40 @@ document.querySelectorAll('.abrir').forEach(a=>{
  check()
 })();
 
+const uno=document.querySelector('#uno'),dos=document.querySelector('#dos'),pista=document.querySelector('#pista'),otra=document.querySelector('#otra');
+uno.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+ if(i!==1){pista.textContent=i===0?'¿Hay alguna pista de que el reloj marcaba otra hora? Relee lo que anotó papá.':'Fíjate en las palabras de la farera. ¿Le dio una orden o le contó algo?';return}
+ uno.hidden=true;dos.hidden=false;pista.textContent='Elegiste que papá empezó a dudar. Busca la frase que contradice su anotación.';dos.querySelector('button').focus();
+});
+dos.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+ dos.querySelectorAll('button').forEach(x=>x.classList.toggle('elegida',x===btn));
+ pista.textContent=['La hora sitúa la escena. ¿Qué información nueva llegó después de que papá escribiera?','La niebla explica por qué dejó de verse la luz. ¿Qué oyó papá justo antes de tomar la goma?','¡Exacto! Papá confundió dejar de ver la luz con que la lámpara se hubiera apagado. La farera contradice lo que escribió. El relato nunca dice «papá dudó». Tú lo dedujiste.'][i];document.querySelector('#simbolo').hidden=i!==2;otra.hidden=false;
+});
+otra.onclick=()=>{document.querySelector('#simbolo').hidden=true;uno.hidden=false;dos.hidden=true;otra.hidden=true;pista.textContent='';dos.querySelectorAll('button').forEach(x=>x.classList.remove('elegida'));uno.querySelector('button').focus()};
 var FORM_ENDPOINT = 'https://formsubmit.co/ajax/5c151bd8d40243c734d809d1bd3f49e9';
-  var form = document.getElementById('contact-form');
-  if (new URLSearchParams(location.search).get('motivo') === 'cv') {
-    form.querySelector('input[value="Solicitud de CV completo"]').checked = true;
-  }
-  var sendBtn = form.querySelector('button[type=submit]');
-  var errBox = document.getElementById('form-error');
-  var sending = false;
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(sending) return;
-    document.getElementById('form-ok').hidden = true;
-    sendBtn.textContent='Enviar mensaje →';
-    var ok = true;
-    ['f-nombre','f-correo','f-msg'].forEach(function(id){
-      var f = document.getElementById(id), good = f.value.trim() !== '' && f.checkValidity();
-      f.parentElement.classList.toggle('bad', !good); if(!good) ok = false;
-    });
-    errBox.textContent = 'Completa tu nombre, un correo válido y tu mensaje.';
-    errBox.hidden = ok;
-    if(!ok) return;
+const form=document.querySelector('#contact-form'), msg=form.elements.mensaje, submit=form.querySelector('[type=submit]'),box=document.querySelector('#form-error');
+const campos=[form.elements.nombre,form.elements.correo,msg];
+function limpiar(c){c.removeAttribute('aria-invalid');c.parentNode.classList.remove('bad');document.getElementById(c.id+'-aviso').textContent='';box.hidden=true}
+campos.forEach(c=>{
+ const el=document.createElement('div');el.className='aviso';el.id=c.id+'-aviso';c.after(el);c.setAttribute('aria-describedby',el.id);c.oninput=()=>limpiar(c)
+});
+function motivo(){
+ const cv=form.elements.motivo.value==='Solicitud de CV completo';
+ msg.required=!cv;msg.labels[0].textContent=cv?'Mensaje (opcional)':'Cuéntame qué necesitas';
+ submit.textContent=cv?'Solicitar CV completo →':'Enviar mensaje →';limpiar(msg)
+}
+form.onchange=e=>{if(e.target.name==='motivo')motivo()};
+document.getElementById('pedir').onclick=()=>{form.querySelector('[value="Solicitud de CV completo"]').checked=true;motivo()};
+if(new URLSearchParams(location.search).get('motivo')==='cv')form.querySelector('[value="Solicitud de CV completo"]').checked=true;
+motivo();
+let sending=false;
+const errBox=box,sendBtn=submit;
+form.onsubmit=e=>{
+ e.preventDefault();if(sending)return;
+document.getElementById('form-ok').hidden=true;let first;
+ campos.forEach((c,i)=>{limpiar(c);if(c.required&&(!c.value.trim()||!c.validity.valid)){
+ c.setAttribute('aria-invalid','true');c.parentNode.classList.add('bad');document.getElementById(c.id+'-aviso').textContent=['Escribe tu nombre.','Revisa el correo. Usa un formato como nombre@ejemplo.cl.','Cuéntame brevemente qué necesitas.'][i];first=first||c}});
+ if(first){first.focus();return}
     if(form.elements._gotcha.value){ return; } /* robot: no enviar */
 
     if (location.protocol === 'file:') {
@@ -693,7 +733,7 @@ var FORM_ENDPOINT = 'https://formsubmit.co/ajax/5c151bd8d40243c734d809d1bd3f49e9
       'Nombre': d.get('nombre'),
       'Correo': d.get('correo'),
       'Institución': d.get('institucion') || '—',
-      'Mensaje': d.get('mensaje')
+      'Mensaje': d.get('mensaje').trim() || d.get('motivo')
     };
     sending = true; sendBtn.disabled = true; sendBtn.textContent = 'Enviando…';
     fetch(FORM_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) })
@@ -701,14 +741,14 @@ var FORM_ENDPOINT = 'https://formsubmit.co/ajax/5c151bd8d40243c734d809d1bd3f49e9
       .then(function(){
         document.getElementById('form-ok').hidden = false;
         sendBtn.textContent = 'Enviado ✓';
-        form.reset(); sendBtn.disabled=false;
+        form.reset(); motivo(); sendBtn.disabled=false;
       })
       .catch(function(){
         errBox.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos.';
         errBox.hidden = false;
-        sendBtn.disabled = false; sendBtn.textContent = 'Enviar mensaje →';
+        sendBtn.disabled = false; sendBtn.textContent = msg.required?'Enviar mensaje →':'Solicitar CV completo →';
       })
       .finally(function(){ sending = false; });
-  });
+  };
 })();
 </script></body></html>
