@@ -384,11 +384,11 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
             <label><input type="radio" name="motivo" value="Otro"><span>Otro</span></label>
           </fieldset>
           <div class="row2">
-            <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="f-correo">Correo electrónico</label><input id="f-correo" name="correo" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-nombre">Nombre</label><input maxlength="100" id="f-nombre" name="nombre" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="f-correo">Correo electrónico</label><input maxlength="150" id="f-correo" name="correo" type="email" autocomplete="email" required></div>
           </div>
-          <div class="field"><label for="f-inst">Institución <em>(opcional)</em></label><input id="f-inst" name="institucion" type="text" autocomplete="organization"></div>
-          <div class="field"><label for="f-msg">Cuéntame qué necesitas</label><textarea id="f-msg" name="mensaje" rows="4" required></textarea></div>
+          <div class="field"><label for="f-inst">Institución <em>(opcional)</em></label><input maxlength="150" id="f-inst" name="institucion" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="f-msg">Cuéntame qué necesitas</label><textarea maxlength="4000" id="f-msg" name="mensaje" rows="4" required></textarea></div>
           <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="form-error" id="form-error" role="alert" hidden>Completa tu nombre, un correo válido y tu mensaje.</p>
           <button class="boton" type="submit">Enviar mensaje →</button>
@@ -709,6 +709,7 @@ form.onchange=e=>{if(e.target.name==='motivo')motivo()};
 document.getElementById('pedir').onclick=()=>{form.querySelector('[value="Solicitud de CV completo"]').checked=true;motivo()};
 if(new URLSearchParams(location.search).get('motivo')==='cv')form.querySelector('[value="Solicitud de CV completo"]').checked=true;
 motivo();
+const freno=(()=>{const t0=Date.now(),k='envios-formulario',lee=()=>{try{return JSON.parse(localStorage.getItem(k)||'[]').filter(t=>Date.now()-t<36e5)}catch{return[]}};return{ver:()=>Date.now()-t0<4000?'rapido':lee().length>=3?'tope':'',anota:()=>{try{localStorage.setItem(k,JSON.stringify([...lee(),Date.now()]))}catch{}}}})();
 let sending=false;
 const errBox=box,sendBtn=submit;
 form.onsubmit=e=>{
@@ -718,6 +719,7 @@ document.getElementById('form-ok').hidden=true;let first;
  c.setAttribute('aria-invalid','true');c.parentNode.classList.add('bad');document.getElementById(c.id+'-aviso').textContent=['Escribe tu nombre.','Revisa el correo. Usa un formato como nombre@ejemplo.cl.','Cuéntame brevemente qué necesitas.'][i];first=first||c}});
  if(first){first.focus();return}
     if(form.elements._gotcha.value){ return; } /* robot: no enviar */
+    const alto=freno.ver(); if(alto){ errBox.textContent=alto==='tope'?'Ya enviaste varios mensajes. Inténtalo de nuevo en una hora.':'Espera unos segundos y vuelve a presionar el botón.'; errBox.hidden=false; return; }
 
     if (location.protocol === 'file:') {
       errBox.textContent='Esta es una vista previa. Para enviar el mensaje, usa el formulario de mapardo.cl.';
@@ -739,7 +741,7 @@ document.getElementById('form-ok').hidden=true;let first;
     fetch(FORM_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) })
       .then(function(r){ return r.json().then(function(j){ if(!r.ok || String(j.success) !== 'true') throw new Error(); }); })
       .then(function(){
-        document.getElementById('form-ok').hidden = false;
+        freno.anota(); document.getElementById('form-ok').hidden = false;
         sendBtn.textContent = 'Enviado ✓';
         form.reset(); motivo(); sendBtn.disabled=false;
       })
