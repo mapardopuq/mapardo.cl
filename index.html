@@ -388,7 +388,7 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
             <div class="field"><label for="f-correo">Correo electrónico</label><input maxlength="150" id="f-correo" name="correo" type="email" autocomplete="email" required></div>
           </div>
           <div class="field"><label for="f-inst">Institución <em>(opcional)</em></label><input maxlength="150" id="f-inst" name="institucion" type="text" autocomplete="organization"></div>
-          <div class="field"><label for="f-msg">Cuéntame qué necesitas</label><textarea maxlength="4000" id="f-msg" name="mensaje" rows="4" required></textarea></div>
+          <div class="field"><label for="f-msg">Cuéntame qué necesitas</label><textarea maxlength="3200" id="f-msg" name="mensaje" rows="4" required></textarea></div>
           <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="form-error" id="form-error" role="alert" hidden>Completa tu nombre, un correo válido y tu mensaje.</p>
           <button class="boton" type="submit">Enviar mensaje →</button>
@@ -693,7 +693,7 @@ dos.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
  pista.textContent=['La hora sitúa la escena. ¿Qué información nueva llegó después de que papá escribiera?','La niebla explica por qué dejó de verse la luz. ¿Qué oyó papá justo antes de tomar la goma?','¡Exacto! Papá confundió dejar de ver la luz con que la lámpara se hubiera apagado. La farera contradice lo que escribió. El relato nunca dice «papá dudó». Tú lo dedujiste.'][i];document.querySelector('#simbolo').hidden=i!==2;otra.hidden=false;
 });
 otra.onclick=()=>{document.querySelector('#simbolo').hidden=true;uno.hidden=false;dos.hidden=true;otra.hidden=true;pista.textContent='';dos.querySelectorAll('button').forEach(x=>x.classList.remove('elegida'));uno.querySelector('button').focus()};
-var FORM_ENDPOINT = 'https://formsubmit.co/ajax/5c151bd8d40243c734d809d1bd3f49e9';
+var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz1oA4UqnBue1jkqgcTsiDfKVIC5s0uiTQEYSMKCrgNnLRcVesvnpQmaxo8xTTFT0Gs/exec';
 const form=document.querySelector('#contact-form'), msg=form.elements.mensaje, submit=form.querySelector('[type=submit]'),box=document.querySelector('#form-error');
 const campos=[form.elements.nombre,form.elements.correo,msg];
 function limpiar(c){c.removeAttribute('aria-invalid');c.parentNode.classList.remove('bad');document.getElementById(c.id+'-aviso').textContent='';box.hidden=true}
@@ -727,18 +727,15 @@ document.getElementById('form-ok').hidden=true;let first;
     }
     var d = new FormData(form);
     var payload = {
-      _subject: 'Nuevo mensaje desde mapardo.cl: ' + d.get('motivo'),
-      _replyto: d.get('correo'),
-      _template: 'table',
-      _captcha: 'false',
-      'Tema': d.get('motivo'),
-      'Nombre': d.get('nombre'),
-      'Correo': d.get('correo'),
-      'Institución': d.get('institucion') || '—',
-      'Mensaje': d.get('mensaje').trim() || d.get('motivo')
+      Sitio: 'mapardo.cl',
+      Tema: d.get('motivo'),
+      Nombre: d.get('nombre'),
+      email: d.get('correo'),
+      Mensaje: 'Institución: ' + (d.get('institucion') || '—') + '\n\n' + (d.get('mensaje').trim() || d.get('motivo')),
+      Idioma: 'es'
     };
     sending = true; sendBtn.disabled = true; sendBtn.textContent = 'Enviando…';
-    fetch(FORM_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) })
+    fetch(FORM_ENDPOINT, { method:'POST', body: JSON.stringify(payload) })
       .then(function(r){ return r.json().then(function(j){ if(!r.ok || String(j.success) !== 'true') throw new Error(); }); })
       .then(function(){
         freno.anota(); document.getElementById('form-ok').hidden = false;
