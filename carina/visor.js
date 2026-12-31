@@ -88,77 +88,8 @@ if(isManual?viewAlt<45:alt<41){
  const first=hz[0],last=hz[hz.length-1],bottom=1300;
  ctx.beginPath();ctx.moveTo(...first);for(let j=1;j<hz.length;j++)ctx.lineTo(...hz[j]);
  ctx.lineTo(last[0],bottom);ctx.lineTo(first[0],bottom);ctx.closePath();
- // The illustration is strictly clipped to the existing geometric ground.
- // It is inspired by Magallanes, not an actual topographic panorama.
- ctx.save();
- ctx.clip();
- function horizonY(x){
-  let k=1;while(k<hz.length-1&&hz[k][0]<x)k++;
-  const a=hz[k-1],b=hz[k],f=(x-a[0])/(b[0]-a[0]);
-  return a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,f));
- }
- const water=cos((viewAz-125)*R)>.38,phase=viewAz*R;
- // Use the amount of ground visible at each x, so the scene is legible even
- // when only a few pixels of ground remain at high elevation.
- const depth=x=>Math.max(0,600-horizonY(x)),point=(x,f)=>[x,horizonY(x)+depth(x)*f];
- function poly(points,color){ctx.beginPath();ctx.moveTo(...points[0]);for(let k=1;k<points.length;k++)ctx.lineTo(...points[k]);ctx.closePath();ctx.fillStyle=color;ctx.fill()}
- function band(color,f,amp,period,offset){let p=[];for(let x=0;x<=720;x+=8){
-   const zig=Math.abs(Math.sin(x/period+phase+offset))*.65+Math.abs(Math.sin(x/(period*.43)+phase+offset+1.3))*.35;
-   p.push(point(x,f+amp*zig));
-  }p.push([720,bottom],[0,bottom]);poly(p,color)}
- // Warm stone and blue-gray mountains separate this illustration from night sky.
- ctx.fillStyle=water?'#9cb3b5':'#cabca2';ctx.fillRect(0,0,720,600);
- band(water?'#738c99':'#85929a',.01,.15,22,.3);
- // Angular, overlapping far peaks. Every facet and snow cap is below the
- // unchanged astronomical horizon and within the exact clipping polygon.
- const mix=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
- // Unequal peaks share a ridge, with broken shoulders and illuminated facets.
- for(let k=-1;k<7;k++){
-  const left=k*121+14*sin(phase+k*.8),width=158+32*sin(k*2.6+phase),right=left+width;
-  const peak=.025+.18*(.5+.5*sin(k*2.3+phase)),base=water?.52:.62;
-  const x=left+width*(.34+.15*(.5+.5*sin(k*1.7+phase)));
-  const L=point(left,base),shoulder=point(left+width*.18,Math.min(base-.04,peak+.28)),
-        P=point(x,peak),notch=point(x+width*.14,peak+.16),
-        second=point(x+width*.25,Math.min(base-.08,peak+.075+.08*Math.abs(sin(k+phase)))),
-        Rgt=point(right,base),M=point(x+width*.04,base);
-  const light=water?'#597587':'#697b89',shadow=water?'#3b5669':'#495b6b';
-  poly([L,shoulder,P,notch,second,Rgt],light);
-  poly([P,notch,second,Rgt,M],shadow);
-  poly([shoulder,P,M,point(left+width*.26,base)],water?'#4c697b':'#596b7b');
-  // Asymmetrical pale snowline, with short shaded facets and a smaller cap.
-  const sl=mix(P,shoulder,.50),sr=mix(P,notch,.60),s1=mix(P,M,.29),s2=mix(P,M,.18);
-  poly([P,sl,mix(sl,s1,.56),s2,s1,mix(s1,sr,.65),sr],water?'#e6efeb':'#f0e9d4');
-  poly([P,s2,s1,sr],water?'#bacfd6':'#c1d1d9');
-  if(k%3!==1){const t1=mix(second,notch,.52),t2=mix(second,Rgt,.19),tip=mix(second,M,.19);poly([second,t1,tip,t2],water?'#d2e0df':'#e5e0ce')}
- }
- if(water){
-  // A distant coast, then slate-blue water with directional bright reflections.
-  band('#40596a',.49,.045,38,.8);
-  band('#6d929d',.54,.022,55,.7);
-  band('#456e80',.77,.035,26,1.3);
-  for(let row=0;row<5;row++)for(let k=0;k<8;k++){
-    const x=12+k*92+10*sin(phase+row+k),width=15+34*(.5+.5*sin(k*3.1+row*1.2));
-    const f=.57+row*.09;
-    if(depth(x)>13)path([point(x,f),point(x+width*.54,f+.008),point(x+width,f)],row%2?'#c1dddb99':'#b9d1d7cc',Math.max(.7,Math.min(1.5,depth(x)/45)));
-  }
- }else{
-  // Intermediate undulating steppe in muted ochre and a darker foreground.
-  band('#a18d64',.51,.11,32,1.8);
-  band('#816a48',.69,.07,47,.9);
-  band('#5c583f',.84,.05,26,2.8);
-  for(let k=0;k<49;k++){
-   const x=7+k*15+3*sin(k*2.6+phase),d=depth(x);
-   if(d<22)continue;
-   const y=point(x,.86+.09*(.5+.5*sin(k*1.6+phase)))[1],len=Math.max(2,Math.min(9,d*.055)),w=len*.58;
-   path([[x-w,y-len*.55],[x,y],[x+.8,y-len],[x,y],[x+w,y-len*.66]],k%3?'#d7ba7888':'#b7b493aa',Math.max(.65,Math.min(1.35,d*.025)));
-  }
- }
- // Lower the legend into the available ground at the right of the map,
- // where it neither obscures stars nor clashes with the central bearing.
- const legendX=690,available=depth(legendX);
- if(available>21)label(legendX,horizonY(legendX)+Math.min(available*.75,31),water?'Agua':'Tierra','#fff2cf',14,'right');
- ctx.restore();
- path(hz,'#f6d9a7',1.8);
+ ctx.fillStyle='#081527';ctx.fill();
+ path(hz,'#f4ce9c',1.3);
 }
 let cr=[60718,61084,59747,62434],p=pts[0],ax=pts[60718],dx=p[0]-ax[0],dy=p[1]-ax[1],length=Math.hypot(dx,dy);
 const valid=q=>q&&q.every(Number.isFinite)&&q[0]!==-2000&&q[1]!==-2000;
