@@ -27,21 +27,29 @@ function horizon(a,s,c){
  return [Math.asin(up)/R,(Math.atan2(east,north)/R+360)%360]
 }
 let [i,ar,ds,dc]=coords[coords.length-1],[alt,az]=horizon(ar,ds,dc),cen=Math.max(20,alt-8)*R,cc=cos(cen),sc=sin(cen);
-function proj(a,b){
- a*=R;b=(b-az)*R;let ca=cos(a),sa=sin(a),z=sa*sc+ca*cc*cos(b);if(z<.45)return [-2000,-2000];let u=990/(1+z);return [360+u*ca*sin(b),300-u*(sa*cc-ca*sc*cos(b))]
+function proj(a,b,clip=true){
+ a*=R;b=(b-az)*R;let ca=cos(a),sa=sin(a),z=sa*sc+ca*cc*cos(b);if(clip&&z<.45)return [-2000,-2000];let u=990/(1+z);return [360+u*ca*sin(b),300-u*(sa*cc-ca*sc*cos(b))]
 }
 const names=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
 el('bear').textContent=Math.round(az)%360+'° · '+names[Math.round(az/22.5)%16];el('height').textContent=Math.round(alt)+'°';
 let jd=time/864e5-10957.5,g=(357.529+.98560028*jd)*R,L=(280.459+.98564736*jd+1.915*sin(g)+.020*sin(2*g))*R,eps=23.436*R,sd=sin(eps)*sin(L),sol=horizon(Math.atan2(cos(eps)*sin(L),cos(L)),sd,Math.sqrt(1-sd*sd))[0];
 el('dark').textContent=sol>-.85?'Todavía hay luz de día. Usa el control de hora para buscar un cielo más oscuro.':sol>-6?'El cielo está muy claro todavía. Prueba con otro horario.':sol>-12?'Hay luz de crepúsculo. Busca primero las estrellas más brillantes.':sol>-18?'El Sol está a más de 12° bajo el horizonte. Busca un lugar despejado, lejos de luces directas.':'Noche astronómica. Si las nubes y la Luna lo permiten, busca la franja de la Vía Láctea.';
 ctx.setTransform(2,0,0,2,0,0);let sky=ctx.createLinearGradient(0,0,0,600);sky.addColorStop(0,'#060e21');sky.addColorStop(.8,'#133451');sky.addColorStop(1,'#244e67');ctx.fillStyle=sky;ctx.fillRect(0,0,720,600);
-for(let a=10;a<90;a+=10){let arc=[];for(let b=-80;b<=80;b++)arc.push(proj(a,az+b));path(arc,'#bdd8f433',1,[3,6]);const [x,y]=proj(a,az);if(y>48&&y<555)label(21,y+6,a+'°','#adcce2',17,'left')}
+for(let a=10;a<90;a+=10){let arc=[];for(let b=-80;b<=80;b++)arc.push(proj(a,az+b,false));path(arc,'#bdd8f433',1,[3,6]);const [x,y]=proj(a,az);if(y>48&&y<555)label(21,y+6,a+'°','#adcce2',17,'left')}
 let pts={};
 for(let [k,r,s,c,m,B] of coords){let [a,b]=horizon(r,s,c);let [x,y]=proj(a,b);pts[k]=[x,y];if(!k||x<0||x>720||y<0||y>600||a<0)continue;
  let rad=Math.max(.55,4.5*Math.pow(10,-.16*(m-1)));let color=B>1.1?'#ffd09e':B>0.45?'#fff1d1':'#d2edff';
  ctx.globalAlpha=Math.min(1,1.55-.17*m);if(m<2.5){ctx.shadowColor='#94cbff';ctx.shadowBlur=15}circ(x,y,rad,color);ctx.shadowBlur=0;ctx.globalAlpha=1}
-let hz=[];for(let b=-70;b<=70;b++)hz.push(proj(0,az+b));
-if(alt<41){path(hz,'#f4ce9c',1.3);ctx.lineTo(1200,1300);ctx.lineTo(-200,1300);ctx.fillStyle='#081527';ctx.fill()}
+// Draw the visible horizon with continuous projected coordinates (no off-screen
+// sentinel values). Close the ground polygon below its two actual endpoints.
+if(alt<41){
+ let hz=[];for(let b=-90;b<=90;b++)hz.push(proj(0,az+b,false));
+ const first=hz[0],last=hz[hz.length-1],bottom=1300;
+ ctx.beginPath();ctx.moveTo(...first);for(let j=1;j<hz.length;j++)ctx.lineTo(...hz[j]);
+ ctx.lineTo(last[0],bottom);ctx.lineTo(first[0],bottom);ctx.closePath();
+ ctx.fillStyle='#081527';ctx.fill();
+ path(hz,'#f4ce9c',1.3);
+}
 let cr=[60718,61084,59747,62434],p=pts[0],ax=pts[60718],dx=p[0]-ax[0],dy=p[1]-ax[1],length=Math.hypot(dx,dy);
 path([ax,pts[61084]],T,2.6);path([pts[59747],pts[62434]],T,2.6);path([pts[71683],pts[68702],pts[62434]],T,1.7,[5,7]);path([ax,[p[0]-dx*28/length,p[1]-dy*28/length]],C,2,[4,6]);
 for(let k of cr)circk(k);function circk(k){circ(...pts[k],10,T,1.4)}
