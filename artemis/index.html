@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#082035"><title>Mi nombre dio la vuelta a la Luna · Artemis I</title><meta name="description" content="Viaje histórico e interactivo de la misión Artemis I. Un recorrido personal desde Punta Arenas por la historia de Orion."><link rel="canonical" href="https://mapardo.cl/artemis/">
+<style>
+@font-face{font-family:DM;src:url(../enlaces/assets/dm-sans.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../enlaces/assets/fraunces.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--fondo:#071727;--panel:#10283a;--borde:#334b5f;--papel:#fff2da;--muted:#bdcbd5;--gold:#ffc66d;--mint:#94ddd4;--serif:Fraunces,Georgia,serif}
+body{margin:0;background:var(--fondo);color:var(--papel);font:450 1rem/1.57 DM,system-ui,sans-serif}
+main{max-width:970px;margin:auto;padding:24px 20px 64px}
+a{color:var(--mint);text-underline-offset:4px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:24px}
+header a{font-size:.9rem}small,.eyebrow{display:block;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700}
+h1,h2,h3{font-family:var(--serif);font-weight:560;line-height:1.12;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(2.3rem,6.3vw,4.6rem);max-width:14ch}
+h2{font-size:clamp(1.7rem,4vw,2.45rem)}
+h3{font-size:clamp(1.4rem,3.2vw,2.1rem)}
+p{margin:0;color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(22px,4vw,44px);align-items:center}
+.hero p{margin-top:16px;max-width:43rem;font-size:1.07rem}
+.hero h1{margin-top:10px}.hero figure{margin:0;position:relative}.hero img{display:block;width:100%;aspect-ratio:1.35;object-fit:cover;border:1px solid var(--borde);border-radius:15px}
+.hero figcaption{font-size:.75rem;line-height:1.3;color:var(--muted);margin-top:7px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 45px;padding:18px 0;gap:12px;border-block:1px solid var(--borde)}
+.facts div{padding-inline:12px;border-left:1px solid var(--borde)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts strong{display:block;color:var(--papel);font-family:var(--serif);font-size:clamp(1.3rem,3.8vw,2.1rem);line-height:1.2}
+.facts span{display:block;color:var(--muted);font-size:.81rem;margin-top:4px}
+.journey{scroll-margin-top:15px}.journey>p{margin:12px 0 20px}
+.journey-panel{background:linear-gradient(160deg,#0c2034,#0b1b2a);border:1px solid var(--borde);border-radius:16px;padding:clamp(12px,3vw,28px)}
+.map{display:block;width:100%;height:auto;aspect-ratio:760/365}
+.map text{font-family:DM,system-ui,sans-serif;fill:var(--muted)}
+.track{fill:none;stroke:#36516b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 5}
+.track.done{stroke:#65a6b3;stroke-dasharray:none;opacity:.9}
+.track.active{stroke:var(--gold);stroke-width:3;stroke-dasharray:none}
+.node{fill:#0b1d31;stroke:#8ba3b3;stroke-width:1.4}
+.node.done{fill:#6aa6af;stroke:#6aa6af}.node.active{fill:var(--gold);stroke:#fff5dc;stroke-width:2}
+.marker{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:.55}
+.legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:.78rem;border-bottom:1px solid var(--borde);padding:4px 0 15px}
+.legend span{display:inline-flex;gap:7px;align-items:center}.legend i{display:inline-block;width:20px;height:2px;background:var(--gold)}.legend span+span i{background:#65a6b3}
+.stage{min-height:142px;padding-block:21px 17px;display:grid;gap:8px}.stage .date{font-size:.85rem;color:var(--gold);font-weight:700;letter-spacing:.04em}.stage p{max-width:65ch}.stage-counter{color:var(--muted);font-size:.78rem}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:700 .92rem/1.25 DM,system-ui,sans-serif;border:1px solid #536b79;color:var(--papel);background:#142c40;padding:10px 14px;border-radius:9px;min-height:44px;cursor:pointer}
+button.primary{border-color:var(--gold);background:var(--gold);color:#102335}
+button:disabled{cursor:default;opacity:.42}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.slider-wrap{display:flex;gap:10px;align-items:center;flex:1;min-width:200px}.slider-wrap input{min-width:0;width:100%;accent-color:var(--gold)}
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.chapters button{text-align:left;font-size:.78rem;font-weight:600;padding:9px;min-width:0}
+.chapters button span{display:block;font-size:.72rem;color:var(--muted);margin-bottom:3px}
+.chapters button[aria-current="step"]{border-color:var(--gold);color:var(--gold);background:#263341}
+.chapters button[aria-current="step"] span{color:var(--gold)}
+.story,.sources{margin-top:40px;padding-top:24px;border-top:1px solid var(--borde)}
+.story .eyebrow{margin-bottom:8px}.story p{max-width:72ch;margin-top:14px}
+.sources p{font-size:.9rem;line-height:1.6;margin-top:10px}
+.sources h2{font-size:1.4rem}
+footer{margin-top:28px;color:var(--muted);font-size:.76rem}
+@media(max-width:655px){main{padding:16px 15px 45px}header{margin-bottom:22px}header .eyebrow{font-size:.65rem;text-align:right}.hero{grid-template-columns:1fr;gap:19px}.hero figure{max-width:100%}.hero img{aspect-ratio:1.7}.hero p{font-size:1rem}.facts{margin:22px 0 33px;gap:6px;padding:14px 0}.facts div{padding-inline:8px}.facts span{font-size:.75rem}.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{gap:7px}.slider-wrap{min-width:100%;margin-top:6px}.stage{min-height:0}.map{margin:4px 0}.legend{font-size:.71rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><main>
+<header><a href="/#exploraciones">← Volver a Mapardo</a><span class="eyebrow">Un viaje histórico · 2022</span></header>
+<section class="hero" aria-labelledby="titulo"><div><small>Artemis I · NASA</small><h1 id="titulo">Mi nombre dio la vuelta a la Luna</h1><p>El 17 de marzo de 2022 me inscribí para enviar mi nombre al espacio. Meses después, aquel pequeño gesto quedó ligado a una misión real de exploración lunar. Aquí puedo recorrer, paso a paso, la historia de ese viaje.</p></div>
+<figure><img src="orion-luna.webp" width="1440" height="960" alt="Ilustración de Orion en el espacio, con la Tierra y la Luna"><figcaption>Ilustración digital generada con IA, no fotografía de la misión.</figcaption></figure></section>
+<div class="facts" aria-label="La misión en cifras"><div><strong>25,5 días</strong><span>Duración de Artemis I</span></div><div><strong>432.210 km</strong><span>Distancia máxima aproximada de la Tierra</span></div><div><strong>3,4 millones</strong><span>Nombres enviados</span></div></div>
+<section id="recorrido" class="journey" aria-labelledby="recorrido-titulo">
+<h2 id="recorrido-titulo">El recorrido de Orion</h2><p>Desde el despegue hasta el regreso al océano, siguiendo siete hitos históricos de la misión. Usa las fechas, los botones o el deslizador.</p>
+<div class="journey-panel">
+<svg class="map" viewBox="0 0 760 365" role="img" aria-labelledby="mapTitle mapDesc">
+<title id="mapTitle">Esquema histórico de la ruta de Artemis I</title><desc id="mapDesc">La Tierra está a la izquierda y la Luna a la derecha. Siete hitos trazan el viaje de ida, la órbita lunar distante y el regreso a la Tierra. Diagrama conceptual, no representa posiciones reales ni está a escala.</desc>
+<defs><radialGradient id="earth" cx="33%" cy="32%" r="80%"><stop stop-color="#6bb8ce"/><stop offset="1" stop-color="#183d61"/></radialGradient><radialGradient id="moon" cx="32%" cy="26%" r="80%"><stop stop-color="#e7dac5"/><stop offset="1" stop-color="#867e78"/></radialGradient></defs>
+<g opacity=".55" fill="#96b4c4"><circle cx="67" cy="48" r="1.3"/><circle cx="148" cy="74" r="1.1"/><circle cx="307" cy="24" r="1"/><circle cx="416" cy="36" r="1.2"/><circle cx="610" cy="46" r="1"/><circle cx="732" cy="85" r="1.3"/><circle cx="752" cy="221" r="1"/><circle cx="543" cy="298" r="1.3"/><circle cx="206" cy="313" r="1.2"/><circle cx="30" cy="300" r="1.1"/></g>
+<ellipse cx="548" cy="182" rx="154" ry="124" fill="none" stroke="#264558" stroke-width="1" stroke-dasharray="3 6"/>
+<circle cx="111" cy="190" r="69" fill="#233e56" opacity=".35"/><circle cx="111" cy="190" r="57" fill="url(#earth)"/>
+<path d="M82 145q10 1 18-4l14 11 5 21-15 15-14-4-8 14-10-7-4-18 5-18zm49 52 16 1 16 13-9 20-11 8-5-15-11-12zm4-44 15 6 5 12-12 9-13-11z" fill="#91b5a0" opacity=".75"/>
+<circle cx="548" cy="182" r="34" fill="url(#moon)"/><g fill="#756c69" opacity=".37"><circle cx="538" cy="170" r="7"/><circle cx="562" cy="189" r="9"/><circle cx="535" cy="198" r="5"/></g>
+<text x="111" y="276" text-anchor="middle" font-size="16" font-weight="700">TIERRA</text><text x="548" y="233" text-anchor="middle" font-size="16" font-weight="700">LUNA</text>
+<g id="segments"><path data-end="1" class="track" d="M162 157C240 83 420 74 510 134"/><path data-end="2" class="track" d="M510 134C510 105 530 65 610 69"/><path data-end="3" class="track" d="M610 69C680 76 705 128 701 182"/><path data-end="4" class="track" d="M701 182C692 240 646 284 566 292"/><path data-end="5" class="track" d="M566 292C498 294 480 251 519 224"/><path data-end="6" class="track" d="M519 224C423 304 242 311 160 224"/></g>
+<g id="nodes"></g><circle id="marker" cx="162" cy="157" r="13" class="marker"/>
+<text x="288" y="96" font-size="13">IDA</text><text x="294" y="302" font-size="13">REGRESO</text><text x="548" y="17" font-size="13" text-anchor="middle">ÓRBITA LUNAR DISTANTE</text>
+</svg>
+<div class="legend"><span><i></i> Tramo destacado</span><span><i></i> Recorrido anterior</span><span>Esquema conceptual · no a escala · no es seguimiento en vivo</span></div>
+<div class="stage" aria-live="polite"><div id="date" class="date">16 de noviembre de 2022</div><h3 id="stageTitle">Despegue</h3><p id="description">Orion partió del Centro Espacial Kennedy, en Florida, sin tripulación. Comenzaba la primera misión integrada del programa Artemis.</p><span class="stage-counter" id="counter">Hito 1 de 7</span></div>
+<div class="controls"><button id="prev" type="button" aria-label="Hito anterior">Anterior</button><button class="primary" id="play" type="button" aria-pressed="false">Reproducir</button><button id="next" type="button" aria-label="Hito siguiente">Siguiente</button><label class="slider-wrap" for="slider"><span>Hito</span><input id="slider" type="range" min="0" max="6" step="1" value="0" aria-valuetext="Despegue"></label></div>
+<div class="chapters" id="chapters" aria-label="Fechas de la misión"></div>
+<noscript><p>Activa JavaScript para usar el recorrido interactivo. Puedes consultar todos los hitos en la cronología oficial de NASA, enlazada más abajo.</p></noscript>
+</div></section>
+<section class="story" aria-labelledby="contexto"><small>El contexto histórico</small><h2 id="contexto">50 años después de Apolo</h2><p>En diciembre de 1972, Apolo 17 realizó el último alunizaje tripulado del programa Apolo. Casi cincuenta años después, Artemis I volvió a probar las capacidades de exploración lunar de la NASA. Entre el 16 de noviembre y el 11 de diciembre de 2022, Orion viajó sin astronautas alrededor de la Luna y regresó a la Tierra.</p><p>Su objetivo era comprobar cómo funcionaban los sistemas de la nave, la protección térmica durante la reentrada y la recuperación tras el amerizaje, antes de transportar personas. La siguiente misión, <a href="https://www.nasa.gov/mission/artemis-ii/">Artemis II</a>, llevó astronautas alrededor de la Luna en abril de 2026.</p></section>
+<section class="story" aria-labelledby="boleto"><small>Mi historia · 17 de marzo de 2022</small><h2 id="boleto">Un boleto sin asiento</h2><p>Conservo el boleto digital original con fecha 17 de marzo de 2022, recuperado de mi propio correo de respaldo. El documento indicaba que mi nombre viajaría a bordo de Orion. No era una reserva para subir a la nave: era una invitación simbólica, abierta al público, a sentirse parte del regreso del programa espacial estadounidense a la exploración de la Luna.</p><p>La NASA reunió alrededor de 3,4 millones de nombres en una memoria USB que viajó en la nave no tripulada. El 11 de diciembre, Orion volvió a la Tierra tras una misión de 25,5 días. Mi participación fue enviar mi nombre; el boleto es el respaldo de esa inscripción, no una verificación individual del contenido de la memoria USB. El vuelo y la iniciativa colectiva sí están documentados por NASA.</p><p><a href="https://www.nasa.gov/send-your-name-with-artemis/">Conocer la iniciativa de la NASA</a></p></section>
+<section class="sources" aria-labelledby="fuentes"><h2 id="fuentes">Fuentes y cómo leer el mapa</h2><p>Las fechas y los hechos corresponden a la <a href="https://www.nasa.gov/reference/artemis-i-mission-timeline/">cronología oficial de Artemis I</a> y al <a href="https://www.nasa.gov/mission/artemis-i/">resumen de la misión de NASA</a>. Las posiciones dibujadas son una representación esquemática para aprender: no son efemérides ni datos de navegación. Las fechas corresponden al registro histórico y los pasos no representan intervalos temporales iguales.</p></section>
+<footer>Mapardo · Punta Arenas · Chile</footer>
+</main>
+<script>
+(() => {
+const stages=[
+{date:"16 de noviembre de 2022",short:"16 nov",title:"Despegue",text:"Orion partió del Centro Espacial Kennedy, en Florida, sin tripulación. Comenzaba la primera misión integrada del programa Artemis.",x:162,y:157},
+{date:"21 de noviembre de 2022",short:"21 nov",title:"Primer sobrevuelo lunar",text:"La nave pasó cerca de la Luna por primera vez durante la misión, antes de continuar hacia su órbita lunar distante.",x:510,y:134},
+{date:"25 de noviembre de 2022",short:"25 nov",title:"Órbita retrógrada distante",text:"Orion entró en una órbita amplia alrededor de la Luna, alejada de su superficie.",x:610,y:69},
+{date:"28 de noviembre de 2022",short:"28 nov",title:"El punto más lejano",text:"Orion alcanzó su mayor distancia de la Tierra durante Artemis I: 268.563 millas, aproximadamente 432.210 kilómetros.",x:701,y:182},
+{date:"1 de diciembre de 2022",short:"1 dic",title:"Salida de la órbita lunar",text:"La nave abandonó la órbita retrógrada distante y comenzó la etapa de retorno.",x:566,y:292},
+{date:"5 de diciembre de 2022",short:"5 dic",title:"Sobrevuelo de regreso",text:"Orion volvió a pasar cerca de la Luna para continuar su viaje hacia nuestro planeta.",x:519,y:224},
+{date:"11 de diciembre de 2022",short:"11 dic",title:"Regreso a la Tierra",text:"La cápsula amerizó en el océano Pacífico después de 25,5 días de misión, con los nombres simbólicos que llevaba a bordo.",x:160,y:224}
+];
+const $=id=>document.getElementById(id),ns="http://www.w3.org/2000/svg";let i=0,timer=null;
+const nodes=stages.map((s,n)=>{const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",s.x);circle.setAttribute("cy",s.y);circle.setAttribute("r","5.6");circle.classList.add("node");$("nodes").appendChild(circle);return circle;});
+const tabs=stages.map((s,n)=>{const b=document.createElement("button");b.type="button";const date=document.createElement("span");date.textContent=s.short;b.append(date,document.createTextNode(s.title));b.addEventListener("click",()=>{stop();show(n)});$("chapters").appendChild(b);return b});
+function show(n){i=Math.max(0,Math.min(stages.length-1,n));const s=stages[i];$("date").textContent=s.date;$("stageTitle").textContent=s.title;$("description").textContent=s.text;$("counter").textContent="Hito "+(i+1)+" de "+stages.length;$("slider").value=i;$("slider").setAttribute("aria-valuetext",s.date+": "+s.title);$("prev").disabled=i===0;$("next").disabled=i===stages.length-1;$("marker").setAttribute("cx",s.x);$("marker").setAttribute("cy",s.y);
+document.querySelectorAll(".track").forEach(el=>{const to=Number(el.dataset.end);el.classList.toggle("done",to<i);el.classList.toggle("active",to===i)});
+nodes.forEach((node,n)=>{node.classList.toggle("done",n<i);node.classList.toggle("active",n===i)});tabs.forEach((b,n)=>{if(i===n)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});}
+function stop(){if(timer!==null){clearInterval(timer);timer=null}$("play").textContent="Reproducir";$("play").setAttribute("aria-pressed","false")}
+$("prev").addEventListener("click",()=>{stop();show(i-1)});$("next").addEventListener("click",()=>{stop();show(i+1)});$("slider").addEventListener("input",e=>{stop();show(Number(e.target.value))});
+$("play").addEventListener("click",()=>{if(timer!==null){stop();return}if(i===stages.length-1)show(0);$("play").textContent="Pausar";$("play").setAttribute("aria-pressed","true");timer=setInterval(()=>{show(i+1);if(i===stages.length-1)stop()},2400)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});show(0);
+})();
+</script>
+</body></html>
