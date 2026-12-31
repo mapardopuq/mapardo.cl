@@ -88,8 +88,49 @@ if(isManual?viewAlt<45:alt<41){
  const first=hz[0],last=hz[hz.length-1],bottom=1300;
  ctx.beginPath();ctx.moveTo(...first);for(let j=1;j<hz.length;j++)ctx.lineTo(...hz[j]);
  ctx.lineTo(last[0],bottom);ctx.lineTo(first[0],bottom);ctx.closePath();
- ctx.fillStyle='#081527';ctx.fill();
- path(hz,'#f4ce9c',1.3);
+ // The illustration is strictly clipped to the existing geometric ground.
+ // It is inspired by Magallanes, not an actual topographic panorama.
+ ctx.save();
+ ctx.clip();
+ function horizonY(x){
+  let k=1;while(k<hz.length-1&&hz[k][0]<x)k++;
+  const a=hz[k-1],b=hz[k],f=(x-a[0])/(b[0]-a[0]);
+  return a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,f));
+ }
+ const water=cos((viewAz-125)*R)>.38,phase=viewAz*R;
+ const grad=ctx.createLinearGradient(0,0,0,600);
+ grad.addColorStop(0,water?'#648b90':'#879078');
+ grad.addColorStop(.66,water?'#486f76':'#61725e');
+ grad.addColorStop(1,water?'#2d555f':'#384c3b');
+ ctx.fillStyle=grad;ctx.fillRect(0,0,720,600);
+ // Layered vector ridges: small distant ranges, a lower shoreline or steppe.
+ function ripple(x,period,offset){return Math.abs(sin(x/period+phase+offset))}
+ function ridge(color,depth,amplitude,period,offset){
+  ctx.beginPath();for(let x=0;x<=720;x+=8){
+   const y=horizonY(x)+depth+amplitude*(.65*ripple(x,period,offset)+.35*ripple(x,period*.43,offset+1.2));
+   x?ctx.lineTo(x,y):ctx.moveTo(x,y);
+  }
+  ctx.lineTo(720,bottom);ctx.lineTo(0,bottom);ctx.closePath();ctx.fillStyle=color;ctx.fill();
+ }
+ ridge(water?'#3a565a':'#46594d',3,17,33,.7);
+ ridge(water?'#254b57':'#35483a',water?23:30,water?5:19,water?51:43,2.1);
+ if(water){
+  for(let row=0;row<6;row++){
+   let wave=[];for(let x=0;x<=720;x+=9)wave.push([x,horizonY(x)+32+row*17+1.4*sin(x/21+phase+row)]);
+   path(wave,row%2?'#8eb7b655':'#b5d0c64d',1.4);
+  }
+ }else{
+  ridge('#293e32',63,26,52,4.1);
+  // A few short bunches of steppe grass; no animated or invented landmarks.
+  for(let k=0;k<24;k++){
+   const x=13+k*31,y=horizonY(x)+86+(k%4)*13;
+   if(y<595)path([[x-4,y-5],[x,y],[x+2,y-9],[x,y],[x+5,y-3]],'#a5aa795e',1.2);
+  }
+ }
+ const middle=horizonY(360);
+ if(middle<510)label(360,middle+25,water?'Agua · ilustración':'Tierra · ilustración','#f3e4bd',13);
+ ctx.restore();
+ path(hz,'#f4ce9c',1.5);
 }
 let cr=[60718,61084,59747,62434],p=pts[0],ax=pts[60718],dx=p[0]-ax[0],dy=p[1]-ax[1],length=Math.hypot(dx,dy);
 const valid=q=>q&&q.every(Number.isFinite)&&q[0]!==-2000&&q[1]!==-2000;

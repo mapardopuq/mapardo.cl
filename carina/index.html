@@ -38,6 +38,7 @@ input::-webkit-date-and-time-value{text-align:left}
 @media(max-width:420px){main{padding:11px 13px 24px}.inputs input{padding:6px 4px;min-height:44px}.quick{font-size:13px}#now{padding-inline:12px}}
 @media(max-width:355px){.quick{font-size:12px}.inputs{grid-template-columns:1.4fr 1fr auto}.inputs input{font-size:14px}#now{padding-inline:6px}.info small{font-size:9px}}
 .pan-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0}.pan-tools span{color:#8ae0dd;font-size:13px;font-weight:700}.pan-tools button{font-size:13px;font-weight:650;border-radius:22px;min-height:39px;padding:7px 12px;white-space:nowrap}.pan-tools button:not(:disabled){color:#ffdc9a;border-color:#bb9057;background:#20394c}.pan-tools button:disabled{opacity:.55;cursor:default}.pan-tools button:disabled:hover{border-color:#3d5976}#chart{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}#chart.is-dragging{cursor:grabbing}#panHelp{font-size:14px;color:#b4d1df;line-height:1.45;margin:11px 0 5px}#hint{margin-top:6px}@media(max-width:355px){.pan-tools span,.pan-tools button{font-size:12px}.pan-tools button{padding-inline:8px}}
+#landHint{font-size:13px;color:#b8cfda;margin:8px 0 9px;line-height:1.4}
 </style><link rel="stylesheet" href="apuntar.css"></head><body>
 <main>
 <header><a href="/enlaces/">← Mis enlaces</a><span class="sup">PUNTA ARENAS · CHILE</span></header>
@@ -66,7 +67,7 @@ input::-webkit-date-and-time-value{text-align:left}
 <div class="info"><div><small id="bearLabel">RUMBO DESDE EL NORTE</small><b id="bear"></b></div><div><small id="heightLabel">ALTURA EN EL CIELO</small><b id="height"></b></div></div>
 <canvas id="chart" width="1440" height="1200" tabindex="0" aria-describedby="panHelp mapMode" aria-label="Carta estelar interactiva desde Punta Arenas, con Carina marcada en dorado."></canvas>
 <p id="guide" aria-live="polite"></p><p id="dark"></p>
-<p id="panHelp">Arrastra el mapa con el mouse o un dedo para explorar otras direcciones del cielo. También puedes usar las flechas del teclado. Pulsa "Volver a Carina" para seguir su posición.</p><p id="hint">La carta cambia con la hora. En modo exploración se mantiene la dirección que elegiste. El mapa no gira al mover el teléfono.</p><p>Orienta la brújula al <strong>norte verdadero</strong> y gira hacia el rumbo indicado. Mira hacia arriba desde el horizonte. Un puño con el brazo extendido abarca unos 10°. Cuando la marca esté muy alta, mira casi sobre tu cabeza.</p>
+<p id="panHelp">Arrastra el mapa con el mouse o un dedo para explorar otras direcciones del cielo. También puedes usar las flechas del teclado. Pulsa "Volver a Carina" para seguir su posición.</p><p id="hint">La carta cambia con la hora. En modo exploración se mantiene la dirección que elegiste. El mapa no gira al mover el teléfono.</p><p id="landHint">El paisaje bajo el horizonte está inspirado en la estepa, las montañas y el agua de Magallanes. Es una ilustración para distinguir la tierra del cielo, no una representación del relieve real.</p><p>Orienta la brújula al <strong>norte verdadero</strong> y gira hacia el rumbo indicado. Mira hacia arriba desde el horizonte. Un puño con el brazo extendido abarca unos 10°. Cuando la marca esté muy alta, mira casi sobre tu cabeza.</p>
 <article aria-labelledby="origen-pixel"><div class="sup">EL ORIGEN DE ESTE PROYECTO</div><h2 id="origen-pixel">¿Por qué tengo un pedacito de cielo?</h2>
 <p>Para celebrar las primeras imágenes del telescopio espacial Nancy Grace Roman, la NASA creó la iniciativa gratuita <a href="https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/">Adopt a Pixel</a> (adopta un píxel). La NASA me asignó el píxel 02075265 dentro de una imagen de más de mil millones de píxeles de la nebulosa de Carina. Es una adopción simbólica, no un título de propiedad ni la compra de una estrella.</p>
 <p>Carina es una región de nuestra galaxia donde nacen estrellas, a unos 7.500 años luz de la Tierra. Desde Punta Arenas, este visor me permite ubicar en qué dirección mirar para encontrar esa zona del cielo. El píxel individual no puede verse a simple vista.</p>
@@ -85,6 +86,6 @@ input::-webkit-date-and-time-value{text-align:left}
 <footer>Foto y metadatos · <a href="https://science.nasa.gov/asset/roman/carina-nebula-complex/">NASA, STScI, Caltech/IPAC</a>. Procesamiento de Joseph DePasquale, Alyssa Pagan, Robert Hurt, Dario Fadda y Maxime Rizzo. Carta calculada con Skyfield y JPL DE421. Estrellas seleccionadas del <a href="https://github.com/astronexus/HYG-Database">catálogo HYG 4.1 de David Nash</a>. Carta y datos estelares adaptados bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer></article>
 </main>
 <script src="estrellas.js"></script>
-<script src="visor.js?v=explorar-1"></script>
+<script src="visor.js?v=paisaje-1"></script>
 <script src="apuntar.js"></script>
 </body></html>
