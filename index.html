@@ -45,9 +45,7 @@ header{position:relative;z-index:4;border-bottom:1px solid #ffeaca26}
 nav{gap:clamp(16px,2.55vw,42px);font-weight:580;font-size:.98rem}
 nav a,.directo,.segundo,.curriculum,footer a,.atajos a,.corte a{display:inline-flex;align-items:center;min-height:44px}
 .escribir{gap:11px;padding:0 19px;border:1px solid #edbc76a6;color:var(--oro);border-radius:40px}
-.menu,nav .movimiento{display:none}
-.movimiento{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 8px;font-size:.9rem;font-weight:500;cursor:pointer}
-.movimiento input{width:18px;height:18px;margin:0;accent-color:var(--oro)}
+.menu{display:none}
 .hero{overflow:hidden}
 .marco{position:relative;max-width:1780px;margin:auto;isolation:isolate}
 .dibujo{position:absolute;inset:0 0 0 auto;width:69%;display:grid;align-items:center;z-index:-1;pointer-events:none}
@@ -78,7 +76,7 @@ h2 svg{width:.79em;height:.79em;color:#c15327;flex:none}
 .ficha{background:#fffdf7;box-shadow:0 2px 4px #44270909,0 8px 19px -8px #44270921,0 0 0 1px #773a071c;border-radius:17px;overflow:hidden;display:flex;flex-direction:column;align-items:start;scroll-margin-top:22px;position:relative;isolation:isolate}
 .abrir{display:flex;flex-direction:column;flex:auto;width:100%}
 .abrir:focus-visible{outline-offset:-4px;border-radius:16px}
-.abrir img{aspect-ratio:1.51;height:auto;object-fit:cover}
+.abrir img,.abrir video{aspect-ratio:1.51;height:auto;object-fit:cover}
 .texto{padding:20px 19px 8px}
 .ficha h3{font-size:clamp(1.25rem,1.73vw,1.68rem);letter-spacing:-.04em;gap:6px}
 .mas,.cerrar{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:450 1.37rem/1 "DM Sans",sans-serif;border:1px solid var(--borde);padding-bottom:2px}
@@ -163,8 +161,6 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
 }
 @media(max-width:959px){
  #nav{max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);overflow-y:auto}
- nav .movimiento{display:flex;margin-top:9px}
- footer .movimiento{display:none}
  .proyectos{grid-template-columns:1fr 1fr;gap:21px}.texto{padding:19px 18px 7px}.directo{margin-left:18px}.ficha h3{font-size:1.55rem}
  .entrada p{font-size:.98rem}.acciones{gap:14px;font-size:.9rem}
  .dibujo{align-content:start;top:6%;width:67%}
@@ -242,13 +238,13 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
 .libro{grid-template-columns:auto 1fr;gap:6%;padding:32px 8%;margin-bottom:44px;background:radial-gradient(ellipse at 15% 110%,#235172,transparent 65%),var(--noche)}.libro img{width:155px;box-shadow:6px 9px 20px #0007;transform:rotate(-4deg)}.libro p{max-width:51ch}.field .aviso{color:#ffd09e;font-weight:600;font-size:.95rem;margin-top:5px}
 @media(max-width:850px){.reto{grid-template-columns:1fr}.paisaje{aspect-ratio:2}.paisaje svg{object-fit:cover}.libro{padding:28px;gap:26px}.libro img{width:115px}.intro{font-size:1rem}.muestra h2{font-size:1.9rem}.muestra .corte>span{display:none}}
 @media(max-width:530px){.libro{grid-template-columns:1fr;text-align:center;justify-items:center}.juego{padding:22px 18px 26px}.paisaje{aspect-ratio:1.6}.muestra h2{font-size:1.7rem}.muestra h2 svg{display:none}.libro img{width:128px}}
-.paisaje img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:37% 44%}.muestra .intro{max-width:79ch}@media(max-width:850px){.reto .paisaje{aspect-ratio:1.32}}.juego fieldset[hidden]{display:none}.juego #otra{color:var(--oro);text-decoration:underline;margin:12px 0 0}.juego #otra[hidden]{display:none} .relato{display:grid;grid-template-columns:42% 1fr;gap:5%;align-items:center;margin:0 0 clamp(45px,5vw,76px)}.relato h2{display:block;line-height:1.09;letter-spacing:-.04em;text-wrap:balance}.relato em{color:var(--ladrillo)}.relato p{color:var(--gris);font-size:1.12rem;line-height:1.62}.relato p+p{margin-top:.8em}#simbolo{margin-top:16px;color:var(--oro);font:italic 500 1.25rem/1.4 var(--serif)}@media(max-width:850px){.relato{grid-template-columns:1fr;gap:18px}.relato p{font-size:1rem}} #proyectos{scroll-margin-top:24px}
+.paisaje img,.paisaje video{position:absolute;width:100%;height:100%;object-fit:cover;object-position:37% 44%}.muestra .intro{max-width:79ch}@media(max-width:850px){.reto .paisaje{aspect-ratio:1.32}}.juego fieldset[hidden]{display:none}.juego #otra{color:var(--oro);text-decoration:underline;margin:12px 0 0}.juego #otra[hidden]{display:none} .relato{display:grid;grid-template-columns:42% 1fr;gap:5%;align-items:center;margin:0 0 clamp(45px,5vw,76px)}.relato h2{display:block;line-height:1.09;letter-spacing:-.04em;text-wrap:balance}.relato em{color:var(--ladrillo)}.relato p{color:var(--gris);font-size:1.12rem;line-height:1.62}.relato p+p{margin-top:.8em}#simbolo{margin-top:16px;color:var(--oro);font:italic 500 1.25rem/1.4 var(--serif)}@media(max-width:850px){.relato{grid-template-columns:1fr;gap:18px}.relato p{font-size:1rem}} #proyectos{scroll-margin-top:24px}
 @media(max-width:700px){
  .relato{gap:14px;margin-bottom:32px}.relato p+p{margin-top:.6em}
  .proyectos{grid-template-columns:1fr;gap:14px}
  .ficha{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:13px 15px 3px;border-radius:16px}
  .ficha .abrir{display:grid;grid-column:1/-1;grid-row:1;grid-template-columns:clamp(79px,24vw,125px) minmax(0,1fr);align-items:center;gap:14px;padding-bottom:46px}
- .ficha .abrir img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px}
+ .ficha .abrir img,.ficha .abrir video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px}
  .ficha .texto{padding:0}.ficha h3{font-size:clamp(1.17rem,5vw,1.4rem);line-height:1.1}
  .ficha p{font-size:.95rem;line-height:1.36;margin-top:6px}
  .ficha .vermas{left:15px;bottom:3px}
@@ -258,7 +254,8 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
  .libro{margin-bottom:32px}.muestra .intro{margin-bottom:19px}
 }
 @media(max-width:355px){.ficha{padding-inline:11px}.ficha .abrir{gap:11px;grid-template-columns:69px minmax(0,1fr)}.ficha .vermas{left:11px}}
-</style></head>
+</style><style>video.vivo{display:block;width:100%;pointer-events:none}dialog video.vivo{height:auto;aspect-ratio:1.51;object-fit:cover}</style>
+</head>
 <body id="inicio">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol viewBox="0 0 32 32" id="astro"><path d="M16 0l2.3 10.6 8-5-5 8.1L32 16l-10.7 2.3 5 8.1-8-5L16 32l-2.3-10.6-8 5 5-8.1L0 16l10.7-2.3-5-8.1 8 5Z" fill="currentColor"/></symbol>
@@ -267,8 +264,7 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
 <header><div class="ancho cabecera">
 <a class="firma" href="#inicio"><svg aria-hidden="true"><use href="#brujula"/></svg>Miguel Ángel Pardo Pérez</a>
 <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><i></i><i></i></button>
-<nav id="nav" aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a href="#blog">Blog</a><a href="https://mapardo.cl/enlaces/">Mis enlaces ↗</a><a class="escribir" href="#contacto">Escríbeme <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
-<label class="movimiento" hidden><input id="reducir" type="checkbox">Reducir movimiento</label></nav>
+<nav id="nav" aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a href="#blog">Blog</a><a href="https://mapardo.cl/enlaces/">Mis enlaces ↗</a><a class="escribir" href="#contacto">Escríbeme <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a></nav>
 </div></header>
 <main>
 <section class="hero" aria-labelledby="titulo">
@@ -324,26 +320,26 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
 <div class="relato"><h2>Una historia empieza<br> <em>con un gesto</em></h2><div><p>De niño entré a otros mundos con un mando en las manos. En la adolescencia, con un libro. Todavía me cuesta soltar cualquiera de los dos.</p><p>Durante el día reservo un rato para leer con la cabeza despejada. En rituales como ese encuentro la liturgia de lo cotidiano.</p></div></div><div id="proyectos" class="corte"><h2><svg aria-hidden="true"><use href="#astro"/></svg>Lo que me mueve</h2><span></span></div>
 <div class="proyectos"><article class="ficha" id="click">
       <a class="abrir" href="https://www.clickeducativo.cl/" data-id="click" aria-haspopup="dialog">
-      <img src="inicio/click.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Click Educativo</h3><p>Enseño a niños a crear videojuegos y a docentes a usar IA.</p></div><span class="vermas">Ver detalles</span></a>
+      <video class="vivo" width="760" height="504" src="inicio/click.mp4" poster="inicio/click-espera.webp" aria-hidden="true" muted loop playsinline disablepictureinpicture preload="none"></video><div class="texto"><h3>Click Educativo</h3><p>Enseño a niños a crear videojuegos y a docentes a usar IA.</p></div><span class="vermas">Ver detalles</span></a>
       <a class="directo" href="https://www.clickeducativo.cl/" aria-label="Ir al sitio de Click Educativo">Ir al sitio <span aria-hidden="true">↗</span></a>
     </article><article class="ficha" id="atlas">
       <a class="abrir" href="https://atlas.mapardo.cl/" data-id="atlas" aria-haspopup="dialog">
-      <img src="inicio/atlas.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Atlas sonoro</h3><p>Exploro cómo se conectan los géneros musicales.</p></div><span class="vermas">Ver detalles</span></a>
+      <video class="vivo" width="760" height="504" src="inicio/atlas.mp4" poster="inicio/atlas-espera.webp" aria-hidden="true" muted loop playsinline disablepictureinpicture preload="none"></video><div class="texto"><h3>Atlas sonoro</h3><p>Exploro cómo se conectan los géneros musicales.</p></div><span class="vermas">Ver detalles</span></a>
       <a class="directo" href="https://atlas.mapardo.cl/" aria-label="Ir al sitio de Atlas sonoro">Ir al sitio <span aria-hidden="true">↗</span></a>
     </article><article class="ficha" id="kenpo">
       <a class="abrir" href="https://kenpo.mapardo.cl/" data-id="kenpo" aria-haspopup="dialog">
-      <img src="inicio/kenpo.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Atlas de Kenpo</h3><p>Lo que aprendo en el dojo, técnica por técnica.</p></div><span class="vermas">Ver detalles</span></a>
+      <video class="vivo" width="760" height="504" src="inicio/kenpo.mp4" poster="inicio/kenpo-espera.webp" aria-hidden="true" muted loop playsinline disablepictureinpicture preload="none"></video><div class="texto"><h3>Atlas de Kenpo</h3><p>Lo que aprendo en el dojo, técnica por técnica.</p></div><span class="vermas">Ver detalles</span></a>
       <a class="directo" href="https://kenpo.mapardo.cl/" aria-label="Ir al sitio de Atlas de Kenpo">Ir al sitio <span aria-hidden="true">↗</span></a>
     </article><article class="ficha" id="tramante">
       <a class="abrir" href="https://tramante.cl/" data-id="tramante" aria-haspopup="dialog">
-      <img src="inicio/tramante.webp" width="760" height="504" alt="" loading="lazy"><div class="texto"><h3>Tramante</h3><p>Mi estudio de diseño web, apps y videojuegos.</p></div><span class="vermas">Ver detalles</span></a>
+      <video class="vivo" width="760" height="504" src="inicio/tramante.mp4" poster="inicio/tramante-espera.webp" aria-hidden="true" muted loop playsinline disablepictureinpicture preload="none"></video><div class="texto"><h3>Tramante</h3><p>Mi estudio de diseño web, apps y videojuegos.</p></div><span class="vermas">Ver detalles</span></a>
       <a class="directo" href="https://tramante.cl/" aria-label="Ir al sitio de Tramante">Ir al sitio <span aria-hidden="true">↗</span></a>
     </article></div>
 </section>
 <section id="muestra" class="ancho muestra">
 <div class="corte"><h2><svg aria-hidden="true"><use href="#astro"/></svg>Leer entre líneas</h2><span></span></div>
 <p class="intro">Cuando leo ciencia ficción, «un capítulo más» rara vez significa uno solo. En mis clases de Lenguaje suelo preguntar «¿qué parte del texto te hizo pensar eso?». Prueba tú.</p>
-<div class="reto"><div class="paisaje"><img alt="Desde la cubierta de un barco, un faro entre la bruma del estrecho de Magallanes al atardecer." loading="lazy" src="inicio/faro.webp"></div><div class="juego"><small>Lenguaje · Misión de lectura</small><h3>El faro del estrecho</h3>
+<div class="reto"><div class="paisaje"><video class="vivo" src="inicio/faro.mp4" poster="inicio/faro-espera.webp" role="img" aria-label="Desde la cubierta de un barco, un faro entre la bruma del estrecho de Magallanes al atardecer." muted loop playsinline disablepictureinpicture preload="none"></video></div><div class="juego"><small>Lenguaje · Misión de lectura</small><h3>El faro del estrecho</h3>
 <p>«A las ocho, la niebla se tragó el último destello del faro. Papá escribió en la bitácora “falla de la lámpara”. Por la radio entró la voz de la farera. “Aquí arriba sigue encendida”. Papá tomó la goma de borrar».</p>
 <fieldset id="uno"><legend>¿Por qué crees que tomó la goma?</legend>
 <button type="button">Se equivocó al anotar la hora.</button><button type="button">Empezó a dudar de su explicación.</button><button type="button">La farera le pidió borrar la anotación.</button></fieldset>
@@ -397,19 +393,19 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
             <p>Tu mensaje me llegó. Te respondo personalmente lo antes posible.</p>
           </div>
         </form></div></section></main>
-<footer><div class="ancho"><span>© 2026 Miguel Ángel Pardo Pérez</span><label class="movimiento" hidden><input id="reducir-pie" type="checkbox">Reducir movimiento</label><a href="#inicio">Volver arriba ↑</a></div></footer>
+<footer><div class="ancho"><span>© 2026 Miguel Ángel Pardo Pérez</span><a href="#inicio">Volver arriba ↑</a></div></footer>
 <dialog id="d-click" aria-labelledby="t-click"><form method="dialog"><button class="cerrar" aria-label="Cerrar" autofocus>×</button></form>
-      <img src="inicio/click.webp" width="760" height="504" alt="Cody saluda entre plataformas flotantes y monedas doradas." loading="lazy"><div class="detalle"><small>Programación e IA</small><h3 id="t-click">Click Educativo</h3><p>Enseño en vivo y en grupos pequeños. La idea es salir de cada encuentro con algo que ya funciona.</p>
+      <video class="vivo" width="760" height="504" src="inicio/click.mp4" poster="inicio/click-espera.webp" role="img" aria-label="Cody saluda entre plataformas flotantes y monedas doradas." muted loop playsinline disablepictureinpicture preload="none"></video><div class="detalle"><small>Programación e IA</small><h3 id="t-click">Click Educativo</h3><p>Enseño en vivo y en grupos pequeños. La idea es salir de cada encuentro con algo que ya funciona.</p>
 <h4>Para niños y niñas de 8 a 13 años</h4><p>En seis clases de 90 minutos, cada participante diseña y programa su propio videojuego en Roblox Studio. Trabajo con hasta ocho estudiantes por grupo.</p>
 <h4>Para docentes</h4><p>En un taller práctico por Zoom preparamos una planificación y un recurso con IA. Los revisamos juntos antes de usarlos en el aula.</p>
 <p>Para colegios, Aula Lectora y Campus escolar están en desarrollo. Puedes solicitar una demostración.</p>
       <a class="boton" href="https://www.clickeducativo.cl/">Visitar Click Educativo ↗</a></div></dialog><dialog id="d-atlas" aria-labelledby="t-atlas"><form method="dialog"><button class="cerrar" aria-label="Cerrar" autofocus>×</button></form>
-      <img src="inicio/atlas.webp" width="760" height="504" alt="Tornamesa junto al mar bajo el sol de la tarde." loading="lazy"><div class="detalle"><small>Música y cultura</small><h3 id="t-atlas">Atlas sonoro</h3><p>Me pasaba algo curioso. Podía escuchar un disco entero sin saber explicar qué me había atrapado. Empecé a seguir la pista de los artistas que me gustan y a ordenar lo que iba descubriendo.</p><canvas id="ondas" width="560" height="108" aria-label="Ondas que reaccionan al puntero o al tacto"></canvas><p>El atlas reúne una línea de tiempo, fichas de artistas, música de 52 países y listas para escuchar. Para 2027 me propuse recorrer un disco por semana.</p>
+      <video class="vivo" width="760" height="504" src="inicio/atlas.mp4" poster="inicio/atlas-espera.webp" role="img" aria-label="Tornamesa junto al mar bajo el sol de la tarde." muted loop playsinline disablepictureinpicture preload="none"></video><div class="detalle"><small>Música y cultura</small><h3 id="t-atlas">Atlas sonoro</h3><p>Me pasaba algo curioso. Podía escuchar un disco entero sin saber explicar qué me había atrapado. Empecé a seguir la pista de los artistas que me gustan y a ordenar lo que iba descubriendo.</p><canvas id="ondas" width="560" height="108" aria-label="Ondas que reaccionan al puntero o al tacto"></canvas><p>El atlas reúne una línea de tiempo, fichas de artistas, música de 52 países y listas para escuchar. Para 2027 me propuse recorrer un disco por semana.</p>
       <a class="boton" href="https://atlas.mapardo.cl/">Visitar Atlas sonoro ↗</a></div></dialog><dialog id="d-kenpo" aria-labelledby="t-kenpo"><form method="dialog"><button class="cerrar" aria-label="Cerrar" autofocus>×</button></form>
-      <img src="inicio/kenpo.webp" width="760" height="504" alt="Practicante de Kenpo con uniforme negro ante un tigre y un dragón." loading="lazy"><div class="detalle"><small>Artes marciales</small><h3 id="t-kenpo">Atlas de Kenpo</h3><div class="patron"><svg id="patron" viewBox="0 0 220 220" role="img" aria-label="Patrón universal de Kenpo"></svg><div><h4>El patrón universal</h4><p>Repasar con un mapa me ayuda a reconocer las direcciones y los movimientos que comparten distintas técnicas.</p></div></div>
+      <video class="vivo" width="760" height="504" src="inicio/kenpo.mp4" poster="inicio/kenpo-espera.webp" role="img" aria-label="Practicante de Kenpo con uniforme negro ante un tigre y un dragón." muted loop playsinline disablepictureinpicture preload="none"></video><div class="detalle"><small>Artes marciales</small><h3 id="t-kenpo">Atlas de Kenpo</h3><div class="patron"><svg id="patron" viewBox="0 0 220 220" role="img" aria-label="Patrón universal de Kenpo"></svg><div><h4>El patrón universal</h4><p>Repasar con un mapa me ayuda a reconocer las direcciones y los movimientos que comparten distintas técnicas.</p></div></div>
 <p>Organicé 156 técnicas en 18 familias. Puedes explorar el reloj, ver nueve formas animadas y practicar con un juego por turnos.</p><p>Es un complemento para el entrenamiento en el dojo, gratuito y disponible en español e inglés.</p>
       <a class="boton" href="https://kenpo.mapardo.cl/">Visitar Atlas de Kenpo ↗</a></div></dialog><dialog id="d-tramante" aria-labelledby="t-tramante"><form method="dialog"><button class="cerrar" aria-label="Cerrar" autofocus>×</button></form>
-      <img src="inicio/tramante.webp" width="760" height="504" alt="El gato negro de Tramante junto a un computador y una lámpara." loading="lazy"><div class="detalle"><small>Diseño y desarrollo</small><h3 id="t-tramante">Tramante</h3><p>Varias de mis aplicaciones empezaron por algo que quería resolver para mí. Una de ellas nació al buscar cómo ajustar el sonido de mis audífonos.</p><h4>Sitios web</h4><p>Para profesionales, emprendimientos y organizaciones que quieren mostrar lo que hacen.</p><h4>Software y videojuegos</h4><p>Desarrollo herramientas para tareas cotidianas y juegos para explorar nuevas ideas.</p>
+      <video class="vivo" width="760" height="504" src="inicio/tramante.mp4" poster="inicio/tramante-espera.webp" role="img" aria-label="El gato negro de Tramante junto a un computador y una lámpara." muted loop playsinline disablepictureinpicture preload="none"></video><div class="detalle"><small>Diseño y desarrollo</small><h3 id="t-tramante">Tramante</h3><p>Varias de mis aplicaciones empezaron por algo que quería resolver para mí. Una de ellas nació al buscar cómo ajustar el sonido de mis audífonos.</p><h4>Sitios web</h4><p>Para profesionales, emprendimientos y organizaciones que quieren mostrar lo que hacen.</p><h4>Software y videojuegos</h4><p>Desarrollo herramientas para tareas cotidianas y juegos para explorar nuevas ideas.</p>
       <a class="boton" href="https://tramante.cl/">Visitar Tramante ↗</a></div></dialog><script>(()=>{
 const $=s=>document.querySelector(s);
 const menu=$('.menu');
@@ -418,11 +414,11 @@ function toggleMenu(open){
   menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
 }
 menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
-document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!e.target.closest('.movimiento')) toggleMenu(false)});
+document.addEventListener('click',e=>{if(!menu.contains(e.target)) toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}});
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 const words=['programar','leer','escribir','crear','pensar','narrar'];
-const word=$('#rotor-word'),controles=document.querySelectorAll('.movimiento input');
+const word=$('#rotor-word');
 let w=0,i=words[0].length,del=true,timer,paused=media.matches;
 function tick(){
   if (paused || document.hidden) return;
@@ -439,10 +435,8 @@ function run(stop){
    word.textContent=words[w];del=true;i=words[w].length
   }
   document.body.classList.toggle('quieto',paused);
-  controles.forEach(c=>c.checked=paused);
   if(!paused) timer=setTimeout(tick,1800)
 }
-controles.forEach(c=>{c.closest('label').hidden=false;c.onchange=()=>run(c.checked)});
 run(paused);
 media.addEventListener?.('change',()=>run(media.matches));
 document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if(!document.hidden&&!paused) timer=setTimeout(tick,del&&i===words[w].length?1800:95)});
@@ -750,4 +744,14 @@ document.getElementById('form-ok').hidden=true;let first;
       .finally(function(){ sending = false; });
   };
 })();
-</script></body></html>
+</script><script>(()=>{
+/* Videos: corren solos cuando se ven; quietos si el equipo pide reducir el movimiento */
+const calma=matchMedia('(prefers-reduced-motion: reduce)'),vistos=new Set(),todos=document.querySelectorAll('video.vivo');
+const ajusta=v=>{const d=document.querySelector('dialog[open]');if(vistos.has(v)&&!calma.matches&&!document.hidden&&(!d||d.contains(v)))v.play().catch(()=>{});else{v.pause();if(calma.matches&&v.currentTime){v.currentTime=0;v.load()}}};
+const todas=()=>todos.forEach(ajusta);
+const ojo=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vistos.add(e.target):vistos.delete(e.target);ajusta(e.target)}),{threshold:.15});
+todos.forEach(v=>{v.muted=true;ojo.observe(v)});
+calma.addEventListener('change',()=>setTimeout(todas));document.addEventListener('visibilitychange',todas);
+document.querySelectorAll('dialog').forEach(d=>new MutationObserver(todas).observe(d,{attributes:true,attributeFilter:['open']}));
+})();</script>
+</body></html>
