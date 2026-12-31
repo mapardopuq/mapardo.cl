@@ -1,0 +1,67 @@
+<!doctype html><html lang="es-CL"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mi pedacito de cielo · Punta Arenas</title>
+<meta name="theme-color" content="#071425">
+<meta name="description" content="Ubica un píxel de la nebulosa de Carina en el cielo de Punta Arenas. Usa la Cruz del Sur como guía y cambia la hora para seguir su recorrido.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071425;color:#f5f3e9;font:16px/1.45 system-ui,sans-serif;color-scheme:dark}main{max-width:760px;margin:auto;padding:22px 16px 36px}
+h1,h2{font:normal clamp(2rem,7vw,3.3rem)/1.12 Georgia,serif;letter-spacing:-.035em;margin:9px 0 14px}h2{font-size:1.7rem}p{margin:9px 0 13px;color:#d1e0ec}small,.sup,footer{font-size:12px;letter-spacing:1.6px;color:#8ae0dd;font-weight:650}label{display:flex;flex-flow:column;gap:5px;font-size:13px;color:#b9d3de;min-width:0}
+select,button,input{font:inherit;min-width:0;border:1px solid #3d5976;background:#102944;color:#f7f7ec;border-radius:10px;padding:8px 10px;min-height:42px}button{cursor:pointer}button:hover,button:focus-visible{border-color:#ffd087}button:active{background:#275077}.inputs{display:grid;grid-template-columns:1.3fr 1fr auto;gap:8px;align-items:end;font-size:15px}.inputs input{font-size:16px;width:100%}button#now{background:#94dcd4;color:#091c2d;font-weight:bold}.quick{display:flex;gap:7px;flex-wrap:wrap;font-size:14px;padding:10px 0}#chart{width:100%;display:block;aspect-ratio:1.2;border:1px solid #334f71;border-radius:14px}
+.info{display:grid;grid-template-columns:1fr 1fr;padding:12px 0;gap:10px}.info div+div{border-left:1px solid #34516d;padding-left:15px}.info b{display:block;font-weight:500;font-size:clamp(20px,5.2vw,30px);color:#ffda97}.info small{font-size:11px;letter-spacing:1px}#guide{color:#fff2d4;font-size:18px;margin-top:12px}#dark{background:#142b42;font-size:15px;padding:12px 14px;border-radius:8px;margin-top:0}#slider{width:100%;cursor:pointer;accent-color:#f6c27c;padding:0;margin:0;min-height:30px}#range{display:flex;justify-content:space-between;font-size:13px;color:#bfd2e2}.photo{position:relative;line-height:0;margin:16px 0}.photo img{width:100%}.photo svg{position:absolute;inset:0;width:100%;height:100%}article{margin-top:22px;padding-top:18px;border-top:1px solid #30506d}strong{color:#ffda97}footer{letter-spacing:0;font-weight:400;line-height:1.65;color:#b9ccda}a{color:#9ae6df;text-decoration:underline;text-underline-offset:3px}details{margin-top:18px;padding:12px 0}summary{cursor:pointer;color:#8ae0dd}#sw{display:inline-block;vertical-align:middle;width:16px;height:16px;border:1px solid #ffeece;border-radius:3px;background:#877b56}
+@media(max-width:420px){main{padding:15px 12px 25px}input,button{padding:7px 5px}.inputs{gap:5px}.quick{font-size:13px}.quick>*{flex:1}#guide{font-size:16px}.info small{font-size:10px}}
+
+@font-face{font-family:DM;src:url(../enlaces/assets/dm-sans.woff2);font-display:swap;font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(../enlaces/assets/fraunces.woff2);font-display:swap;font-weight:100 900}
+body{background:linear-gradient(170deg,#0b233b 0,#061323 540px);font-family:DM,system-ui,sans-serif}
+main{max-width:690px;padding:18px 15px 36px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500}
+h1{font-size:clamp(28px,7.7vw,48px);margin:8px 0 5px}
+header{display:flex;justify-content:space-between;align-items:center;gap:5px}
+header a{font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:5px 0}
+header .sup{font-size:11px;letter-spacing:1.7px}
+.intro{margin:0 0 14px;font-size:15px;line-height:1.35}
+.info{padding:10px 0 12px;gap:10px}
+.info b{font-size:clamp(21px,5.5vw,27px);font-weight:700;line-height:1.25}
+.info small{letter-spacing:1.25px}
+.quick{padding:9px 0 8px;display:grid;grid-template-columns:repeat(3,1fr);font-size:14px}
+button{touch-action:manipulation;min-height:44px}
+.quick button{border-radius:30px;min-height:40px;padding:6px 4px}
+input{width:100%;max-width:100%;min-width:0}
+input::-webkit-date-and-time-value{text-align:left}
+.inputs{grid-template-columns:minmax(0,1.37fr) minmax(0,1fr) auto}
+#range{font-variant-numeric:tabular-nums}
+#local{font-weight:700;color:#ffe2aa}
+#slider{min-height:30px;display:block}
+#guide{margin-top:12px;line-height:1.45}#dark{border-left:3px solid #80d9d4}
+#chart{width:100%;height:auto}
+:focus-visible{outline:2px solid #f9ca7b;outline-offset:2px}
+#hint{font-size:14px;color:#a8c5dc;margin:12px 0 3px}
+#sw{background:#877b56}
+@media(max-width:420px){main{padding:11px 13px 24px}.inputs input{padding:6px 4px;min-height:44px}.quick{font-size:13px}#now{padding-inline:12px}}
+@media(max-width:355px){.quick{font-size:12px}.inputs{grid-template-columns:1.4fr 1fr auto}.inputs input{font-size:14px}#now{padding-inline:6px}.info small{font-size:9px}}
+</style></head><body>
+<main>
+<header><a href="/enlaces/">← Mis enlaces</a><span class="sup">PUNTA ARENAS · CHILE</span></header>
+<h1>Mi pedacito de cielo</h1>
+<p class="intro">Desde la Cruz del Sur hasta mi píxel en Carina.</p>
+<noscript>Activa JavaScript en tu navegador para ver la carta estelar.</noscript>
+<div class="inputs"><label>Fecha en Magallanes<input id="date" type="date" min="2026-01-01" max="2029-12-31" value="2026-12-31"></label><label>Hora local<input id="clock" type="time" value="01:00"></label><button id="now">Ahora</button></div>
+<div class="quick"><button id="start">Verano</button><button id="winter">Invierno</button><button id="evening">Esta noche</button></div>
+<div id="range"><span>00:00</span><span id="local"></span><span>23:59</span></div>
+<input id="slider" aria-label="Hora local en Punta Arenas" type="range" min="0" max="1439" value="60">
+<div class="info"><div><small>RUMBO DESDE EL NORTE</small><b id="bear"></b></div><div><small>ALTURA EN EL CIELO</small><b id="height"></b></div></div>
+<canvas id="chart" width="1440" height="1200" aria-label="Proyección del cielo hacia Carina vista desde Punta Arenas, con la Cruz del Sur y el píxel marcado en dorado."></canvas>
+<p id="guide" aria-live="polite"></p><p id="dark"></p>
+<p id="hint">La carta se mueve con la hora. Desliza la barra para seguir el recorrido de Carina durante el día. El mapa no gira al mover el teléfono.</p><p>Orienta la brújula al <strong>norte verdadero</strong> y gira hacia el rumbo indicado. Mira hacia arriba desde el horizonte. Un puño con el brazo extendido abarca unos 10°. Cuando la marca esté muy alta, mira casi sobre tu cabeza.</p>
+<article><div class="sup">TELESCOPIO ROMAN &nbsp; / &nbsp; PÍXEL 02075265</div><h2>Un punto en la nebulosa</h2>
+<div class="photo"><img loading="lazy" width="1120" height="697" style="height:auto" alt="Región de la nebulosa de Carina con la burbuja Gum 31 en el centro" src="carina.webp"><svg viewBox="0 0 2000 1244" aria-hidden="true"><g transform="translate(720.6654991243432 992.0118284869394)" fill="none"><g id="pin"><circle r="60"/><path d="M0-94v50M0 94v-50M-94 0h50M94 0h-50"/></g><use href="#pin" stroke="#10131f" stroke-width="15"/><use href="#pin" stroke="#ffda8a" stroke-width="8"/></g></svg></div>
+<p>Mi píxel está marcado en dorado, abajo y a la izquierda de la burbuja <strong>Gum 31</strong>. En el centro de esa burbuja, estrellas jóvenes y muy calientes han empujado el gas y el polvo a su alrededor. Estás mirando hacia una región de nuestra galaxia donde nacen estrellas.</p>
+<p>La fotografía abarca unos 180 años luz de lado a lado. La distancia estimada al complejo es de 7.600 años luz. Esa distancia corresponde a la región en su conjunto. Un píxel puede recoger luz de objetos a distintas distancias.</p>
+<p>En un cielo oscuro tal vez distingas la nebulosa de Carina como una pequeña mancha clara. Los colores de esta foto provienen de varias bandas de luz, entre ellas el infrarrojo. La marca representa la dirección del píxel, que es demasiado pequeño para verlo a simple vista.</p>
+<p><span id="sw"></span> &nbsp;Color del píxel <strong>#877B56</strong> &nbsp;·&nbsp; <a href="https://your-pixel-in-roman.sciencecloud.nasa.gov/">Ver en la NASA</a></p>
+<details><summary>Coordenadas y método</summary><p>Píxel 02075265 · X = 16460, Y = 22652 en el visor de 45.680 × 28.406 píxeles. Dirección estimada ICRS a partir de los metadatos de la imagen de Roman (proyección TAN, eje vertical invertido respecto de la imagen en pantalla).</p>
+<p>Ascensión recta ≈ 10 h 36 min 32 s. Declinación ≈ −58° 48′ 49″. En Punta Arenas la zona es circumpolar. En un día sideral su altura varía entre unos 22° y 84°.</p>
+<p>Carta para 2026–2029 calculada desde 53,16° S y 70,92° O. Hora de Magallanes, UTC−3. Posiciones estelares aparentes de referencia al 31 de diciembre de 2026 y rotación sideral. La precisión es suficiente para orientarse a ojo. La altura solar es aproximada. La carta se centra en el rumbo de Carina y gira con la hora. No simula la nubosidad, la contaminación lumínica, los planetas ni la Luna.</p></details>
+<footer>Foto y metadatos · <a href="https://science.nasa.gov/asset/roman/carina-nebula-complex/">NASA, STScI, Caltech/IPAC</a>. Procesamiento de Joseph DePasquale, Alyssa Pagan, Robert Hurt, Dario Fadda y Maxime Rizzo. Carta calculada con Skyfield y JPL DE421. Estrellas seleccionadas del <a href="https://github.com/astronexus/HYG-Database">catálogo HYG 4.1 de David Nash</a>. Carta y datos estelares adaptados bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer></article>
+</main>
+<script src="estrellas.js"></script>
+<script src="visor.js"></script>
+</body></html>
