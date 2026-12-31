@@ -37,11 +37,25 @@ input::-webkit-date-and-time-value{text-align:left}
 #sw{background:#877b56}
 @media(max-width:420px){main{padding:11px 13px 24px}.inputs input{padding:6px 4px;min-height:44px}.quick{font-size:13px}#now{padding-inline:12px}}
 @media(max-width:355px){.quick{font-size:12px}.inputs{grid-template-columns:1.4fr 1fr auto}.inputs input{font-size:14px}#now{padding-inline:6px}.info small{font-size:9px}}
-</style></head><body>
+</style><link rel="stylesheet" href="apuntar.css"></head><body>
 <main>
 <header><a href="/enlaces/">← Mis enlaces</a><span class="sup">PUNTA ARENAS · CHILE</span></header>
 <h1>Mi pedacito de cielo</h1>
 <p class="intro">Desde la Cruz del Sur hasta mi píxel en Carina.</p>
+<button id="pointSky" aria-haspopup="dialog" aria-describedby="cameraTip"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>Apuntar al cielo</button>
+<p id="cameraTip">En Android, usa la cámara trasera y la brújula desde Punta Arenas, a la hora actual. Sin GPS. El visor no guarda ni envía imágenes.</p>
+<dialog id="aim" aria-labelledby="skyName">
+<video id="rear" autoplay playsinline muted aria-hidden="true"></video>
+<div class="hud">
+<div class="top"><div class="row"><div><div class="where" id="skyTime">Punta Arenas</div><div class="skyTitle" id="skyName">Mi píxel en Carina</div></div><button id="endSky" type="button">Cerrar</button></div>
+<p id="dest"></p></div>
+<div id="ring" aria-hidden="true">
+<svg viewBox="0 0 240 240" fill="none" stroke="currentColor"><circle cx="120" cy="120" r="93" stroke-width="1" stroke-dasharray="2 6" opacity=".85"/><circle cx="120" cy="120" r="23" stroke-width="2"/><path stroke-width="2" d="M120 84v20m0 32v20M84 120h20m32 0h20"/><circle r="3" cx="120" cy="120" fill="currentColor"/></svg>
+<svg id="needle" hidden viewBox="0 0 240 240" fill="currentColor"><path d="M120 5 136 38 120 30 104 38Z"/></svg>
+</div>
+<div class="read"><strong id="motion" role="status">Esperando la cámara…</strong><span id="distance"></span>
+<p id="note">Permite el uso de la cámara. Si el navegador lo pide, permite también los sensores de orientación.</p>
+<button id="returnSky" hidden>Volver al mapa</button></div></div></dialog>
 <noscript>Activa JavaScript en tu navegador para ver la carta estelar.</noscript>
 <div class="inputs"><label>Fecha en Magallanes<input id="date" type="date" min="2026-01-01" max="2029-12-31" value="2026-12-31"></label><label>Hora local<input id="clock" type="time" value="01:00"></label><button id="now">Ahora</button></div>
 <div class="quick"><button id="start">Verano</button><button id="winter">Invierno</button><button id="evening">Esta noche</button></div>
@@ -64,4 +78,5 @@ input::-webkit-date-and-time-value{text-align:left}
 </main>
 <script src="estrellas.js"></script>
 <script src="visor.js"></script>
+<script src="apuntar.js"></script>
 </body></html>
