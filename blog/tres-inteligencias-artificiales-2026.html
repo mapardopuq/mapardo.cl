@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres inteligencias artificiales y un director de orquesta: cómo trabajé este 2026 · Miguel Ángel Pardo</title>
+<meta name="description" content="Una forma de trabajar que me resultó mejor de lo que esperaba: usar tres inteligencias artificiales, cada una en lo suyo, con una que coordina.">
+<link rel="canonical" href="https://mapardo.cl/blog/tres-inteligencias-artificiales-2026.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Tres inteligencias artificiales y un director de orquesta: cómo trabajé este 2026">
+<meta property="og:description" content="Una forma de trabajar que me resultó mejor de lo que esperaba: usar tres inteligencias artificiales, cada una en lo suyo, con una que coordina.">
+<meta property="og:url" content="https://mapardo.cl/blog/tres-inteligencias-artificiales-2026.html">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css?v=2">
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="logo" href="../"><b>MP</b>Miguel Ángel Pardo</a>
+    <ul class="menu"><li><a href="../">Inicio</a></li><li><a href="./">Blog</a></li></ul>
+  </nav>
+</header>
+<main class="wrap narrow">
+<article class="hoja">
+<p class="eyebrow">IA en educación</p>
+<h1>Tres inteligencias artificiales y un director de orquesta: cómo trabajé este 2026</h1>
+<p class="meta"><time datetime="2026-12-31">31 de diciembre de 2026</time> · 4 min de lectura</p>
+<p>Se termina el año, y venía caminando y pensando en cómo he funcionado estos últimos meses. Más que un balance, quiero compartir una forma de trabajar que me resultó mejor de lo que esperaba: usar tres inteligencias artificiales, cada una en lo suyo, con una que coordina.</p>
+<p>La que coordina es Claude. Le cuento lo que necesito, ordena el trabajo y prepara los encargos. Cuando hay que construir o modificar algo, como una página web, me deja escrito lo que Codex tiene que hacer, qué no debe tocar y cómo comprobar que quedó bien. Yo se lo paso a Codex, que trabaja dentro del proyecto y, cuando hace falta, genera imágenes. Después le llevo a Claude lo que Codex respondió, y Claude revisa si cumplió. En ciertos momentos entra Gemini, o Flow, dentro de las herramientas de Google, para hacer videos.</p>
+<p>Visto así parece complicado, pero en la práctica es como trabajar con un pequeño equipo: uno organiza, otro construye y otro pone la imagen en movimiento. Yo hago de puente entre ellos y me quedo con lo que me corresponde: decidir qué quiero, revisar y elegir.</p>
+<p>Esta forma de trabajar me ha servido sobre todo en mis proyectos de páginas web, y también en el aula, preparando clases interactivas y gamificadas, con juegos y dinámicas para que los estudiantes participen.</p>
+<p>También aprendí algunas cosas a la mala. Cada herramienta olvida lo que no le cuentas, así que ahora dejo en cada proyecto un archivo que explica qué es, qué se ha hecho y qué no se toca. Pido siempre una vista previa antes de publicar. Y cada encargo lleva cuatro partes: qué hacer, qué no tocar, cómo comprobarlo y qué informar al final.</p>
+<p>Lo que más valoro no es la velocidad, aunque se nota, sino que puedo dedicar mi energía a lo pedagógico y a lo creativo, y dejar lo repetitivo y lo técnico a herramientas que lo hacen bien. La IA no reemplaza el criterio: lo necesita más que nunca. Alguien tiene que saber qué pedir, revisar lo que llega y decidir si sirve.</p>
+<p>Más abajo dejo los prompts que uso, por si a alguien le sirven para partir. Para el 2027 quiero seguir afinando este sistema y compartir aquí, cada semana, lo que vaya aprendiendo.</p>
+<p>Feliz año nuevo.</p>
+<div class="firma">
+<p>Miguel Ángel Pardo Pérez</p>
+</div>
+<h2>PROMPT 1. Arranque: la IA que coordina</h2>
+<div class="prompt">
+<pre id="prompt-1">Vas a coordinar un proyecto conmigo. Trabajo con tres herramientas:
+- Tú: planificas, investigas, redactas y revisas.
+- Codex: trabaja dentro del proyecto (código, páginas, publicación) y puede generar imágenes.
+- Flow o Gemini: hacen videos cortos.
+
+El proyecto: [qué es, para quién, dónde se publica].
+Lo que quiero lograr: [objetivo].
+Lo que no se puede tocar: [páginas, archivos o datos].
+
+Antes de empezar:
+1. Hazme las preguntas que necesites, máximo cinco.
+2. Propón un plan por pasos y dime qué herramienta hace cada paso.
+3. No avances al paso siguiente hasta que yo apruebe el anterior.
+Cada vez que haya que pasarle algo a otra herramienta, escríbeme el encargo listo para copiar.</pre>
+<button type="button" data-copiar="prompt-1">Copiar el prompt</button>
+</div>
+<h2>PROMPT 2. Encargo para Codex</h2>
+<div class="prompt">
+<pre id="prompt-2">Trabaja sobre el proyecto [nombre], en [carpeta o repositorio]. No cambies de proyecto.
+
+Qué hacer:
+1. [tarea concreta]
+2. [tarea concreta]
+
+Qué no tocar:
+- [páginas, archivos, configuración]
+- No toques contraseñas ni datos personales.
+
+Antes de cambiar nada, dime qué archivos vas a modificar.
+
+Antes de terminar:
+1. Corre las pruebas que existan.
+2. Comprueba que [dirección o función] funciona y que [portada u otra parte] sigue igual.
+3. No publiques hasta que yo vea una vista previa.
+
+Al final, dime: qué archivos cambiaste, qué quedó pendiente y cómo lo pruebo yo.</pre>
+<button type="button" data-copiar="prompt-2">Copiar el prompt</button>
+</div>
+<h2>PROMPT 3. Revisión del resultado</h2>
+<div class="prompt">
+<pre id="prompt-3">Este fue el encargo que le di a Codex:
+[pegar encargo]
+
+Esto es lo que respondió:
+[pegar informe]
+
+Revisa si cumplió cada punto del encargo, qué falta, qué pudo romperse y qué debo probar yo antes de publicar. Si hay que corregir algo, escríbeme el nuevo encargo listo para copiar.</pre>
+<button type="button" data-copiar="prompt-3">Copiar el prompt</button>
+</div>
+</article>
+<a class="volver" href="./">← Todos los artículos</a>
+</main>
+<footer><div class="wrap"><span>© 2026 Miguel Ángel Pardo Pérez</span><span>Punta Arenas · Chile</span></div></footer>
+<script>
+document.querySelectorAll('[data-copiar]').forEach(function(boton){ boton.addEventListener('click', function(){
+  var b = this, p = document.getElementById(b.dataset.copiar);
+  function listo(t){ b.textContent = t; setTimeout(function(){ b.textContent = 'Copiar el prompt'; }, 2500); }
+  function marcar(){ getSelection().selectAllChildren(p); listo('Texto marcado: ya puedes copiarlo'); }
+  if(!navigator.clipboard) return marcar();
+  navigator.clipboard.writeText(p.textContent).then(function(){ listo('Copiado ✓'); }, marcar);
+}); });
+</script>
+</body>
+</html>
