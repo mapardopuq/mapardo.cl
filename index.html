@@ -255,16 +255,20 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
 }
 @media(max-width:355px){.ficha{padding-inline:11px}.ficha .abrir{gap:11px;grid-template-columns:69px minmax(0,1fr)}.ficha .vermas{left:11px}}
 
-/* Exploración personal: Carina; estilos acotados a esta tarjeta. */
+/* Otras curiosidades: notas personales, no catálogo de enlaces. */
 .cielo-exploracion{padding-bottom:clamp(42px,5.5vw,76px)}
-.cielo-tarjeta{max-width:880px;display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);align-items:center;overflow:hidden;border:1px solid var(--borde);border-radius:17px;background:#fffdf7}
-.cielo-tarjeta>img{width:100%;height:100%;min-height:225px;max-height:310px;object-fit:cover}
-.cielo-texto{padding:clamp(20px,3vw,36px);min-width:0}
-.cielo-texto small{color:var(--ladrillo);letter-spacing:.09em}
-.cielo-texto h3{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:8px 0 10px}
-.cielo-texto p{font-size:1rem;color:var(--gris)}
-.cielo-texto .boton{margin-top:18px;min-height:44px;padding:10px 17px;font-size:.92rem}
-@media(max-width:575px){.cielo-tarjeta{grid-template-columns:minmax(0,1fr)}.cielo-tarjeta>img{min-height:0;max-height:none;height:auto;aspect-ratio:16/9;object-fit:cover}.cielo-texto{padding:19px 20px 23px}}
+.cielo-exploracion>.corte{margin-bottom:14px}
+.curiosidades-intro{color:var(--gris);max-width:63ch;margin-bottom:22px}
+.curiosidades-lista{max-width:900px;border-top:1px solid var(--borde)}
+.curiosidad{display:grid;grid-template-columns:minmax(110px,146px) minmax(0,1fr);gap:clamp(17px,2.5vw,32px);align-items:start;padding:22px 0;border-bottom:1px solid var(--borde)}
+.curiosidad-visual{width:100%;aspect-ratio:1.36;object-fit:cover;border-radius:9px;overflow:hidden}
+.curiosidad-luna{display:grid;place-items:center;background:#eee7d9;color:#213a4a}
+.curiosidad-luna svg{width:68%;height:76%}
+.curiosidad small{color:var(--ladrillo);letter-spacing:.09em;font-size:.72rem}
+.curiosidad h3{font-size:clamp(1.35rem,2.2vw,1.75rem);margin:5px 0 7px}
+.curiosidad p{color:var(--gris);font-size:1rem;max-width:65ch}
+.curiosidad .detalle-curiosidad{display:inline-block;margin-top:9px;font-size:.89rem;color:var(--ladrillo);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:575px){.curiosidad{grid-template-columns:76px minmax(0,1fr);gap:13px;padding:18px 0}.curiosidad-visual{aspect-ratio:1}.curiosidad h3{font-size:1.3rem}.curiosidad p{font-size:.96rem}.curiosidades-intro{margin-bottom:16px}}
 </style><style>video.vivo{display:block;width:100%;pointer-events:none}dialog video.vivo{height:auto;aspect-ratio:1.51;object-fit:cover}</style>
 </head>
 <body id="inicio">
@@ -373,11 +377,19 @@ dialog form{position:sticky;top:0;height:0;z-index:1}
 <section class="ancho bitacora" id="blog">
 <div class="corte"><h2><svg aria-hidden="true"><use href="#astro"/></svg>También escribo</h2><span></span><a href="https://mapardo.cl/blog/">Ir al blog ↗</a></div>
 <div class="libro"><img src="inicio/mapa-del-tarot.webp" alt="Portada de Mapa del Tarot"><div><small>Mi libro · Papel y Kindle</small><h3>Mapa del Tarot</h3><p>Me interesa cómo una imagen puede despertar un recuerdo. En el tarot encuentro un lenguaje de símbolos y arquetipos para leer mi propia historia desde otro lugar.</p><a href="https://www.amazon.com/dp/B0HL1PJ2T3">Ver el libro en Amazon ↗</a></div></div><div class="articulos"><a class="post" href="https://mapardo.cl/blog/clases-gamificadas-con-ia.html"><small>16 DIC 2026 · 5 min de lectura</small><h3>Cómo hago clases gamificadas de Lenguaje con IA y pizarra interactiva</h3><p>Las reglas del juego, lo que falló y el prompt que usaría hoy.</p><span>Leer artículo ⟶</span></a><a class="post" href="https://mapardo.cl/blog/planificacion-anual-con-ia.html"><small>16 DIC 2026 · 4 min de lectura</small><h3>Planifiqué un año completo de Lenguaje con IA, de 5.º a 8.º básico. Necesité nueve versiones</h3><p>Qué cambié de una versión a otra y qué aprendí en el camino.</p><span>Leer artículo ⟶</span></a></div></section>
-<section class="ancho cielo-exploracion" id="exploraciones" aria-label="Exploraciones personales">
-  <article class="cielo-tarjeta">
-    <img src="/carina/carina.webp" loading="lazy" width="1120" height="697" alt="Nebulosa de Carina fotografiada por el telescopio espacial Roman de la NASA">
-    <div class="cielo-texto"><small>Exploración personal · Astronomía</small><h3>Mi pedacito de cielo</h3><p>Adopté simbólicamente un píxel de la nebulosa de Carina en una imagen de la NASA: no es una propiedad real. Creé un visor para saber hacia qué parte del cielo mirar desde Punta Arenas.</p><a class="boton" href="https://mapardo.cl/carina/">Explorar el visor</a></div>
-  </article>
+<section class="ancho cielo-exploracion" id="exploraciones" aria-labelledby="titulo-curiosidades">
+  <div class="corte"><h2 id="titulo-curiosidades">Otras curiosidades</h2><span></span></div>
+  <p class="curiosidades-intro">También me gusta mirar más allá de lo cotidiano. Estas dos historias tienen que ver con el cielo y con las ganas de explorarlo.</p>
+  <div class="curiosidades-lista">
+    <article class="curiosidad">
+      <img class="curiosidad-visual" src="/carina/carina.webp" loading="lazy" width="1120" height="697" alt="Nebulosa de Carina fotografiada por el telescopio espacial Roman de la NASA">
+      <div><small>Astronomía</small><h3>Mi pedacito de cielo</h3><p>Adopté simbólicamente un píxel de la nebulosa de Carina en una imagen de la NASA. Me dio curiosidad saber dónde mirar desde Punta Arenas, así que creé un visor para encontrar esa región del cielo.</p><a class="detalle-curiosidad" href="https://mapardo.cl/carina/">Ver la historia y el visor</a></div>
+    </article>
+    <article class="curiosidad">
+      <div class="curiosidad-visual curiosidad-luna" aria-hidden="true"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="79" cy="41" r="23" fill="#e0d9c9"/><path d="M72 24c-9 8-10 23-3 34" opacity=".48"/><circle cx="85" cy="32" r="4" opacity=".5"/><circle cx="90" cy="49" r="6" opacity=".5"/><circle cx="72" cy="47" r="3" opacity=".5"/><path d="M15 65C0 31 45 7 82 11c23 2 32 13 29 24-5 18-38 34-78 36" stroke-dasharray="3 4"/><path d="M20 55l3 11 12 5-8 6-5-5-10 2 2-7z" fill="#213a4a"/></svg></div>
+      <div><small>Marzo de 2022 · Artemis I</small><h3>Mi nombre dio la vuelta a la Luna</h3><p>Me inscribí en una iniciativa de la NASA para enviar mi nombre al espacio. En 2022 viajó junto a otros 3,4 millones de nombres en una memoria USB a bordo de la nave no tripulada Orion, que rodeó la Luna y regresó a la Tierra.</p><a class="detalle-curiosidad" href="https://www.nasa.gov/send-your-name-with-artemis/">Conocer la iniciativa de la NASA</a></div>
+    </article>
+  </div>
 </section>
 <section id="contacto"><div class="ancho doble">
 <div><small>Contacto</small><h2>¿Conversamos?</h2>
